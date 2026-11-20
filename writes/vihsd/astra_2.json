@@ -1,0 +1,38 @@
+{
+ "dataset": "vihsd",
+ "llm": "astra",
+ "k": 2,
+ "agent": "WriteVihsdAstra2",
+ "transcript": "history://WriteVihsdAstra2",
+ "saved": "2026-11-21T00:29:28",
+ "cost_usd": null,
+ "note": "transcript: 2 tool call(s)",
+ "reply": "{\n  \"hidden_units\": [\n    {\"name\":\"vulgar_exclamation\",\"bias\":-0.12,\"weights\":{\"vl\":1.45,\"vcl\":1.9,\"vkl\":1.9,\"vãi\":1.05,\"đm\":1.95,\"dm\":1.65,\"cmn\":1.7,\"cmnr\":1.85,\"clm\":2,\"vc\":0.55,\"cc\":1.35,\"cc gì\":0.85,\"cl\":1.25,\"địt\":1.75,\"địt mẹ\":0.8,\"đụ\":2,\"con mẹ\":1.65,\"mẹ nó\":1.4,\"chết mẹ\":1.75}},\n    {\"name\":\"vulgar_negation\",\"bias\":-0.12,\"weights\":{\"đéo\":1.75,\"éo\":1.2,\"đéo có\":0.3,\"đéo gì\":0.7,\"đéo phải\":0.3,\"đéo biết\":0.35,\"méo\":0.4}},\n    {\"name\":\"crude_body_language\",\"bias\":-0.15,\"weights\":{\"lồn\":2,\"loz\":1.9,\"cái lồn\":0.8,\"cặc\":2.3,\"cứt\":2,\"ỉa\":1.25,\"đái\":1.05,\"đít\":1.15,\"nứng\":2,\"bú\":0.85,\"dâm\":0.75,\"lon\":0.4,\"cười ỉa\":0.35}},\n    {\"name\":\"intelligence_insult\",\"bias\":-0.25,\"weights\":{\"ngu\":1.95,\"ngu như\":1.15,\"óc\":0.95,\"não\":0.85,\"điên\":1.15,\"khùng\":1.6,\"trẻ trâu\":1.85,\"mù\":0.65,\"khôn\":0.25,\"non\":0.25}},\n    {\"name\":\"animalized_target\",\"bias\":-0.65,\"weights\":{\"chó\":1.5,\"con chó\":0.75,\"như chó\":1.55,\"sủa\":2.35,\"súc\":2.1,\"vật\":0.35,\"bò\":0.55,\"con bò\":0.65,\"lợn\":0.85,\"cắn\":0.7,\"như con\":0.55,\"mày\":0.55,\"thằng\":0.55,\"bọn\":0.4,\"lũ\":0.5,\"nuôi\":-0.85,\"mèo\":-0.55,\"ba gà\":-0.65}},\n    {\"name\":\"contemptuous_judgment\",\"bias\":-0.25,\"weights\":{\"mất dạy\":2.35,\"láo\":1.55,\"nhục\":1.2,\"xạo lồn\":1.6,\"xạo\":0.95,\"xàm\":1.1,\"dơ\":1.1,\"thối\":1.2,\"bẩn\":0.85,\"nát\":0.65,\"vô duyên\":0.95,\"mồm\":1,\"gáy\":0.85,\"đú\":0.85,\"lừa\":0.55,\"bậy\":0.5,\"xấu\":0.35}},\n    {\"name\":\"hostile_direct_address\",\"bias\":-0.95,\"weights\":{\"mày\":1.15,\"tao\":0.6,\"chúng mày\":1.15,\"mẹ mày\":2.1,\"m\":0.25,\"thằng\":0.65,\"đồ\":0.4,\"bớt\":0.4,\"im\":0.6,\"biến\":0.55,\"đừng có\":0.3,\"đéo\":0.55,\"địt\":0.55,\"đm\":0.5,\"ngu\":0.85,\"mồm\":0.75,\"chó\":0.7,\"láo\":0.65,\"lồn\":0.6,\"sủa\":0.75,\"óc\":0.5,\"mất dạy\":0.8}},\n    {\"name\":\"singled_out_person\",\"bias\":-0.9,\"weights\":{\"thằng\":0.95,\"thằng này\":0.95,\"thằng nào\":0.6,\"thằng ad\":0.35,\"con này\":1.35,\"con linh\":0.95,\"bà này\":0.8,\"ông này\":0.45,\"chị này\":0.35,\"lão\":0.8,\"loại\":0.7,\"cái mặt\":1.15,\"nhìn mặt\":0.75,\"nó\":0.32,\"nó là\":0.25,\"nhục\":0.55,\"ghét\":0.55,\"xấu\":0.55,\"láo\":0.7,\"điên\":0.6,\"chửi\":0.35,\"ngu\":0.7,\"thối\":0.55,\"đẹp trai\":-0.85,\"dễ thương\":-0.9}},\n    {\"name\":\"collective_denigration\",\"bias\":-0.95,\"weights\":{\"lũ\":1.45,\"bọn\":1,\"bọn nó\":0.6,\"tụi\":0.55,\"tụi nó\":0.5,\"chúng nó\":0.85,\"mấy thằng\":1.35,\"mấy con\":0.85,\"<num> thằng\":0.9,\"mấy đứa\":0.45,\"đám\":0.6,\"toàn\":0.35,\"loại\":0.55,\"dân\":0.15,\"tộc\":0.15,\"bê đê\":0.55,\"đàn bà\":0.4,\"tàu\":0.3,\"dlv\":0.7,\"phản động\":0.65,\"bán nước\":0.7,\"ngu\":0.8,\"chó\":0.75,\"ghét\":0.6,\"súc\":0.65,\"thối\":0.65,\"cứt\":0.5,\"tộc trưởng\":-0.7}},\n    {\"name\":\"hostile_harm\",\"bias\":-0.9,\"weights\":{\"giết\":1.1,\"chết\":0.75,\"đập\":0.8,\"đánh\":0.4,\"bắn\":0.65,\"chém\":0.8,\"chặt\":0.55,\"đáng\":0.5,\"cho nó\":0.7,\"nó đi\":0.5,\"mày\":0.75,\"thằng\":0.6,\"lũ\":0.55,\"bọn\":0.4,\"nó\":0.3,\"cười\":-0.55,\"cười muốn\":-0.65,\"game\":-0.45,\"buồn\":-0.35}},\n    {\"name\":\"argument_and_mockery\",\"bias\":-0.45,\"weights\":{\"chửi\":1,\"cà khịa\":0.65,\"khịa\":0.45,\"khẩu nghiệp\":0.95,\"khẩu\":0.15,\"cay\":0.55,\"ghét\":0.65,\"tức\":0.35,\"chê\":0.35,\"dẹp\":0.6,\"mỏ\":0.6,\"lạy\":0.35,\"rảnh\":0.45,\"đùa\":-0.2,\"chửi nhau\":0.5}},\n    {\"name\":\"affection_and_praise\",\"bias\":-0.1,\"weights\":{\"dễ thương\":1.55,\"đáng yêu\":1.5,\"yêu\":0.7,\"iu\":0.75,\"thương\":0.55,\"thương quá\":0.85,\"yêu cô\":0.8,\"yêu thầy\":0.8,\"mến\":0.9,\"cưng\":0.8,\"cute\":1.05,\"xinh\":0.95,\"đẹp\":0.6,\"đẹp trai\":0.85,\"đẹp quá\":0.95,\"chị đẹp\":0.85,\"giỏi\":0.65,\"hay quá\":0.95,\"hay lắm\":0.75,\"xuất sắc\":1.25,\"tuyệt vời\":1.1,\"đỉnh\":0.7,\"love\":0.8,\"i love\":0.65,\"love you\":0.65}},\n    {\"name\":\"courtesy_support\",\"bias\":-0.1,\"weights\":{\"cảm ơn\":1.5,\"ơn\":0.35,\"xin lỗi\":1.1,\"chào\":0.7,\"dạ\":0.8,\"ạ\":0.65,\"vâng\":0.65,\"nhé\":0.35,\"nha\":0.35,\"bạn ơi\":0.65,\"anh ơi\":0.55,\"chị ơi\":0.55,\"thầy ơi\":0.6,\"cô ơi\":0.6,\"em xin\":0.55,\"chúc\":1,\"chúc mừng\":0.8,\"mừng\":0.35,\"ủng hộ\":1.1,\"cố lên\":1.15,\"cố gắng\":0.65,\"hạnh phúc\":1,\"sức khỏe\":0.95,\"năm mới\":0.85,\"yên tâm\":0.6}},\n    {\"name\":\"fan_memes\",\"bias\":-0.25,\"weights\":{\"thuyết phục\":0.95,\"kì thuyết\":0.5,\"kỳ thuyết\":0.5,\"rất thuyết\":0.55,\"hợp lý\":0.6,\"hợp lí\":0.6,\"sống chậm\":0.8,\"chậm thôi\":0.55,\"tấu hài\":0.55,\"fan cứng\":0.7,\"idol\":0.5,\"tộc trưởng\":0.6,\"anh độ\":0.65,\"anh tôi\":0.4,\"chị ba\":0.45,\"thầy ba\":0.45,\"huyền thoại\":0.55,\"sói said\":0.5,\"hihi\":0.65,\"haha\":0.3,\"kkk\":0.3,\"hahaha\":0.3}},\n    {\"name\":\"routine_inquiries\",\"bias\":-0.3,\"weights\":{\"bao nhiêu\":0.7,\"ở đâu\":0.65,\"khi nào\":0.45,\"có ai\":0.4,\"ai biết\":0.6,\"cho xin\":0.7,\"xin video\":0.65,\"cho mình\":0.5,\"cho em\":0.45,\"ib\":0.55,\"giá\":0.45,\"bán hàng\":0.6,\"sản phẩm\":0.65,\"mua\":0.35,\"<phone>\":0.6,\"<url>\":0.35,\"link\":0.35,\"học sinh\":0.4,\"học trò\":0.35,\"giáo án\":0.5,\"kinh nghiệm\":0.5,\"chương trình\":0.45,\"video\":0.2}},\n    {\"name\":\"discussion_not_endorsement\",\"bias\":-0.45,\"weights\":{\"phân biệt\":0.7,\"ý kiến\":0.65,\"quan tâm\":0.6,\"bảo vệ\":0.85,\"phản\":0.25,\"chống\":0.5,\"cẩn thận\":0.65,\"đừng\":0.45,\"mọi người\":0.45,\"chia\":0.25,\"cộng đồng\":0.55,\"vấn đề\":0.5,\"câu chuyện\":0.4,\"sự thật\":0.4,\"nghe nói\":0.5,\"ý thức\":0.3,\"xã hội\":0.3,\"an toàn\":0.85,\"cùng nhau\":0.8,\"bác sĩ\":0.6,\"xét nghiệm\":0.6,\"khẩu trang\":0.65,\"cách ly\":0.55,\"dịch\":0.25}}\n  ],\n  \"output\":{\n    \"bias\":{\"clean\":1.2,\"offensive\":-0.35,\"hate\":-0.65},\n    \"weights\":{\n      \"clean\":[-0.9,-0.9,-1,-0.95,-0.95,-0.95,-0.7,-0.6,-0.75,-0.7,-0.55,0.85,0.85,0.65,0.65,0.55],\n      \"offensive\":[1.45,1.25,1.4,0.85,0.55,0.95,-0.15,-0.1,0.05,0.15,0.95,-0.25,-0.25,-0.2,-0.2,-0.1],\n      \"hate\":[0.55,0.55,0.55,1.15,1.55,1.05,1.85,1.55,1.8,1.85,0.35,-0.55,-0.55,-0.4,-0.35,-0.4]\n    }\n  }\n}",
+ "status": "ok",
+ "unit_names": [
+  "vulgar_exclamation",
+  "vulgar_negation",
+  "crude_body_language",
+  "intelligence_insult",
+  "animalized_target",
+  "contemptuous_judgment",
+  "hostile_direct_address",
+  "singled_out_person",
+  "collective_denigration",
+  "hostile_harm",
+  "argument_and_mockery",
+  "affection_and_praise",
+  "courtesy_support",
+  "fan_memes",
+  "routine_inquiries",
+  "discussion_not_endorsement"
+ ],
+ "n_written": 310,
+ "n_unknown_terms": 2,
+ "unknown_terms": [
+  "vô duyên",
+  "chửi nhau"
+ ],
+ "terms_touched": 271,
+ "mean_abs_weight": 0.7723225951194763
+}

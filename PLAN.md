@@ -4,7 +4,7 @@ CS114 Machine Learning · **Hướng 1** (own model + application) · **group of
 
 ## Pitch
 
-New scam templates appear before anyone has labelled them. Can a few hundred words of prior knowledge, written by an LLM straight into the first layer of a small classifier, replace hundreds of labels? We train every model with ordinary supervised learning; the LLM only sets where training starts. We test this on four tasks in two languages, so the answer says *when* written priors help, not only *whether*.
+New scam templates appear before anyone has labelled them. Can a few hundred words of prior knowledge, written by an LLM straight into the first layer of a small classifier, replace hundreds of labels? We train every model with ordinary supervised learning; the LLM only drafts the classifier: it sets where training starts and, in the full recipe, also labels a first pool of texts. We test this on nine tasks in two languages, from 2 to 77 classes. The answer therefore says *when* written priors help, not only *whether*, and what they cost compared with paying people to label.
 
 **Framing (important for the lecturer):** present this as *knowledge-based initialization* or *labelled features*, a peer-reviewed line of work: KBANN (Towell & Shavlik, 1994) and generalized expectation on labelled features (Druck, Mann & McCallum, SIGIR 2008). Weight-space programming (Takehi et al., Nov 2026 blog post) is the 2026 source of that knowledge and is cited as **unreviewed**. Drop the legal-citation anecdote, and quote WP-Spam with its caveats (leave-one-source-out; frozen written features with a trained head; in-distribution, 512 labels beat the zero-label draft).
 
@@ -17,6 +17,9 @@ New scam templates appear before anyone has labelled them. Can a few hundred wor
 3. Is a written start a better use of the LLM budget than the obvious alternative, having the LLM pseudo-label unlabelled texts?
 4. Does the gain survive leakage-controlled and out-of-distribution tests (held-out collection batches, a fresh post-August SMS set)?
 5. Does the gain depend on the task and the language? Keyword-driven tasks (scam, news topic) against compositional ones (sentiment, complaints), and Vietnamese against English.
+6. Does the gain grow on harder, many-class tasks (emotion, hate speech, feedback topic, 14-way and 77-way topic/intent)? Pre-registered as P1–P2.
+7. Does a written start reach a given score in fewer optimisation steps, and with less run-to-run spread? Pre-registered as P3 with metrics D1–D4.
+8. Per dollar, does the full recipe (written start + LLM-labelled pool, "B+C") reach a usable classifier more cheaply than human labels alone? Exploratory on the first six panels, pre-registered as P4 on the five new datasets.
 
 ## Datasets (20%): make the data work a contribution
 
@@ -29,6 +32,8 @@ New scam templates appear before anyone has labelled them. Can a few hundred wor
 | [UCI SMS Spam](https://huggingface.co/datasets/ucirvine/sms_spam) | EN | Spam detection | 2 | **Tuning only, never reported as a result** | Fixed train/dev split |
 
 The design is 2 × 2: each language has one keyword-driven task and one subtler task.
+
+**Extension (Nov 21, pre-registered in `docs/PREREG.md` before any run):** five harder sets, all on official splits: [UIT-VSFC](https://huggingface.co/datasets/uitnlp/vietnamese_students_feedback) topic (VI, 4 classes), [UIT-VSMEC](https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC) emotion (VI, 7), [UIT-ViHSD](https://huggingface.co/datasets/ura-hcmut/UIT-ViHSD) hate speech (VI, 3), [Banking77](https://huggingface.co/datasets/PolyAI/banking77) intent (EN, 77) and [DBpedia-14](https://huggingface.co/datasets/fancyzhx/dbpedia_14) (EN, 14, capped at 8k/class train). The pinned revisions are in `src/warmdraft/data.py` and the data cards in `reports/data_cards/`. VSMEC and ViHSD are CC BY-NC-SA mirrors; UIT asks users to request permission.
 
 ### Primary: Vietnamese SMS spam/scam
 
@@ -224,8 +229,8 @@ Never cut: the four datasets' main grid, the shuffled control, paired seeds, the
 As of Nov 21:
 - Setup, the pilot, all 24 writes, the main grid (13,140 runs) and the longer-training check are done.
 - The cost-matched comparison is done (pre-registration in `docs/PREREG.md`; 26 LLM labelling/direct runs; dense grid of 17,460 runs; `reports/economics.md`).
-- Headline: per dollar, LLM labels on a 500-text pool (C) beat LLM-written weights on the Vietnamese sets, while the written start (or B+C) wins on SST-2 and AG News.
-- Findings, numbers and open items are in [docs/PROGRESS.md](docs/PROGRESS.md). Figures: `reports/figures/learning_curves.png` and `cost_curves.png`.
+- Extension done: five harder datasets (30 more writes, 30 labelling/direct runs), a training-dynamics trace on all nine datasets, and a 4× training robustness check. Reports: `reports/extension.md`, `reports/dynamics.md`, `reports/longtrain_ext.md`.
+- Findings, numbers and open items are in [docs/PROGRESS.md](docs/PROGRESS.md). Figures: `reports/figures/learning_curves{,_ext}.png`, `cost_curves.png`, `headline_cost.png`, `dynamics_{64,all}.png`.
 
 Deviations from the plan, all logged in PROGRESS.md:
 - LR baseline uses `class_weight="balanced"`; tuning grids were widened once.

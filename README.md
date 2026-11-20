@@ -1,6 +1,6 @@
 # WarmDraft-VN
 
-CS114 Machine Learning final project (UIT), Hướng 1. Does an LLM-written starting point for a small bag-of-words classifier save labels? The plan is in [PLAN.md](PLAN.md); progress and current findings are in [docs/PROGRESS.md](docs/PROGRESS.md).
+CS114 Machine Learning final project (UIT), Hướng 1. An LLM drafts the classifier: it writes the first-layer weights of a small bag-of-words network and labels a first pool of texts, and normal supervised training does the rest. We measure how many human labels and how much money that saves, and how it changes training. The plan is in [PLAN.md](PLAN.md); progress and current findings are in [docs/PROGRESS.md](docs/PROGRESS.md). Every rule is pre-registered in [docs/PREREG.md](docs/PREREG.md).
 
 ## Setup
 
@@ -24,6 +24,12 @@ Grids run in worker processes. Each worker imports CUDA PyTorch, which reserves 
 | Longer training | `uv run python scripts/experiment.py --tag longtrain_x4 --train-mult 4 --arms random written --budgets 16 64 256 512 all --seeds 0 1 2 3 4` | `results/longtrain_x4.csv` |
 | Summaries | `uv run python scripts/summarize.py <tag>` | `reports/<tag>.md` |
 | Figure + analysis tables | `uv run python scripts/figures.py` | `reports/figures/learning_curves.png`, `reports/analysis.md` |
+| LLM pool labels + direct batches (inside the omp session) | `uv run python scripts/llm_batches.py make [dataset ...]`, then `bash scripts/collect_llm_batches.sh LabelViOcd1OpusS ...` | `llm/<dataset>/` |
+| LLM token costs from the session logs | `uv run python scripts/llm_costs.py <session dir>` | `results/llm_costs.csv` |
+| Dense cost grid (strategies A/B/C/B+C/S) | `uv run python scripts/experiment.py --tag dense_ext --datasets vsfc_topic ... --arms random written pseudo written_pseudo select --budgets 0 8 12 18 27 40 60 90 135 200 300 450 675 1024 all` | `results/dense*.csv` |
+| Cost comparison + headline | `uv run python scripts/economics.py` | `reports/economics.md`, `reports/figures/{cost_curves,headline_cost}.png` |
+| Training dynamics (loss + checkpointed F1) | `uv run python scripts/experiment.py --tag dynamics --arms random written --budgets 16 64 256 all --trace`, then `uv run python scripts/dynamics.py` | `results/dynamics*.csv`, `reports/dynamics.md` |
+| Five harder datasets: P1/P2 + curves | `uv run python scripts/experiment.py --tag main_ext --datasets vsfc_topic vsmec vihsd banking77 dbpedia14`, then `uv run python scripts/extension.py` | `results/main_ext.csv`, `reports/extension.md` |
 
 Raw dataset files download to `data/raw/` (git-ignored) at pinned Hugging Face revisions. Split files store IDs only, never text.
 
