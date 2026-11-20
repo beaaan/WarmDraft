@@ -221,9 +221,14 @@ Never cut: the four datasets' main grid, the shuffled control, paired seeds, the
 
 ## Progress
 
-As of the night of Nov 20: Nov 20–22 setup, the pilot, all 24 writes, the main grid (13,140 runs) and the longer-training check are done, ahead of schedule. Findings, numbers and open items are in [docs/PROGRESS.md](docs/PROGRESS.md); the learning-curve figure is `reports/figures/learning_curves.png`.
+As of Nov 21:
+- Setup, the pilot, all 24 writes, the main grid (13,140 runs) and the longer-training check are done.
+- The cost-matched comparison is done (pre-registration in `docs/PREREG.md`; 26 LLM labelling/direct runs; dense grid of 17,460 runs; `reports/economics.md`).
+- Headline: per dollar, LLM labels on a 500-text pool (C) beat LLM-written weights on the Vietnamese sets, while the written start (or B+C) wins on SST-2 and AG News.
+- Findings, numbers and open items are in [docs/PROGRESS.md](docs/PROGRESS.md). Figures: `reports/figures/learning_curves.png` and `cost_curves.png`.
 
 Deviations from the plan, all logged in PROGRESS.md:
 - LR baseline uses `class_weight="balanced"`; tuning grids were widened once.
 - The batch probe uses a custom permutation null; sklearn's grouped permutation is degenerate here.
 - The label-savings target (90% of random-start full-data F1) was fixed after the main grid ran.
+- The economic redesign (strategies A/B/C/B+C/S/D, cost to target) was added on Nov 21 and pre-registered before its runs. Two post-hoc items are logged in PREREG.

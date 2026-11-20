@@ -98,6 +98,24 @@ Written start minus random start, same seeds, with 95% bootstrap CI:
 - **On VI SMS, more training only removes the penalty on the dedup split.** On the held-out batches the wrong priors still cost 3–6 points.
 - Longer training does not help the random start at "all" (AG News 0.878 vs 0.884), so the tuned short schedule was not starving the baseline.
 
+## Cost-matched comparison (Nov 21; rules in `docs/PREREG.md`, full tables in `reports/economics.md`)
+
+Strategies: A human labels only, B LLM-written start, C LLM labels a 500-text pool, B+C both, S pick the start by 4-fold CV on 16 labels, D LLM classifies every message. Costs are real agent $ (harness included); labels cost 1,000 VND = $0.04. Dense grid: `results/dense.csv`, 17,460 runs; figure `reports/figures/cost_curves.png`.
+
+- **LLM unit costs:** a write costs $0.16–0.23 (rejected writes charged in). Labelling the 500-text pool costs $0.32–0.73, at 92–99% agreement with the gold labels.
+- **C is the cheapest way to T90 on every Vietnamese panel, at every label price** ($0.49–0.73, zero human labels). On VI SMS heldout_batch, C with no human labels (0.907) is within 0.01 of 1,024 human labels (0.917), and the written start never reaches T90 below "all".
+- **The written start pays on English:**
+  - SST-2: B is cheapest to T90 at all four prices ($27 vs $2,694 for A).
+  - AG News: B+C is cheapest ($8.87 vs $4,800 for A).
+  - Value of one write in human labels: ~650 on AG News and SST-2, ~120–210 on ViOCD, ~20 on VI SMS official, ~0 on VI SMS heldout_batch.
+- **D beats bag-of-words on quality** (200-text sample):
+  - It ties on VI SMS official (0.921 vs the best BoW, 0.916).
+  - It wins elsewhere by 0.035–0.16.
+  - The pre-registered break-even (B within 0.02 of D) never triggers.
+  - Secondary reading, added after seeing this: the cheapest T90 build costs as much as running D on 410–500 Vietnamese messages, 7.5k AG News or 30k SST-2 messages. Above that volume the BoW model is cheaper, at a quality loss.
+- **Rule S does not pay for its 16 CV labels.** It picks the written start in 58–98% of runs, but on average lands 0.001–0.022 below the better of A and B.
+- **Process:** the first 26 labelling agents saw batches in file order, which is grouped by class. They were discarded unscored and rerun on shuffled batches (logged in PREREG).
+
 ## Process notes
 
 - **Writes:**
@@ -113,8 +131,7 @@ Written start minus random start, same seeds, with 95% bootstrap CI:
 - **Longer-training check:** done (above).
 - **Fresh SMS set** (member A, from today): at least 100 messages, two annotators, κ.
 - **Tier 2/3 work still to do:**
-  - pseudo-label baseline at equal API cost;
-  - the LLM classifying directly;
+  - ~~pseudo-label baseline at equal API cost~~ and ~~the LLM classifying directly~~: done (above);
   - prior-regularisation experiment;
   - PhoBERT / DistilBERT few-shot (GPU);
   - tokenisation and robustness ablations;
