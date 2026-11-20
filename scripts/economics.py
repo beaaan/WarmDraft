@@ -209,6 +209,10 @@ def headline_section(h: pd.DataFrame, panels: list[tuple[str, str]], means: pd.S
             "schedule a random start trained on ≤1,024 labels (A) or on the 500-text pool (C) never reaches T90, so A "
             "is charged for the whole training set. Large ratios therefore compare a drafted classifier with an "
             "undertrained random one under this protocol; `reports/longtrain_ext.md` checks this with 4× training.",
+            "- \"A needs all labels\" only means A misses T90 at 1,024, the largest dense budget. Measured crossings "
+            "(`reports/prospective.md`, T1): A reaches T90 at 2,048 labels on AG News and SST-2 (frozen schedule) and "
+            "at 1,536 on VSFC and VSMEC (4× training). At those crossings A costs $81.92 or $61.44, so the ratios "
+            "fall to about 9× (AG News), 3× (SST-2), 82× (VSFC) and 84× (VSMEC; B+C costs from the frozen schedule).",
             "- Where the written start cannot reach T90 below all labels (ViHSD, Banking77), B+C costs A plus the LLM spend.",
             "- With enough human labels A overtakes B+C on some panels (ceiling table), and D (the LLM "
             "classifying every message) is more accurate than any bag-of-words model.", "",

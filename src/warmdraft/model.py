@@ -73,6 +73,7 @@ class TrainConfig:
     min_steps: int = 300
     epochs: int = 5
     batch_size: int = 256
+    class_weight: bool = False  # weight class c by n / (C * count_c) in the loss (PREREG part 3, T4)
 
     def steps(self, n: int) -> int:
         return max(self.min_steps, self.epochs * math.ceil(n / self.batch_size))
@@ -86,10 +87,12 @@ def _dense(X: sp.csr_matrix) -> torch.Tensor:
 
 
 def train(model: BowMLP, X: sp.csr_matrix, y: np.ndarray, cfg: TrainConfig, seed: int, freeze_hidden: bool = False,
-          trace: Trace | None = None) -> BowMLP:
+          trace: Trace | None = None, fixed_mask: torch.Tensor | None = None) -> BowMLP:
     """Cross-entropy + Adam (L2 via weight_decay). Full batch when n <= batch_size, else shuffled minibatches.
 
     With `trace`, records the loss of every step and scores the model at `checkpoint_steps`.
+    `fixed_mask` (bool, shape of the first-layer weight) marks entries reset to their starting
+    values after every optimiser step, so they never move (PREREG part 3, T7).
     """
     n = X.shape[0]
     if n == 0:
@@ -97,6 +100,11 @@ def train(model: BowMLP, X: sp.csr_matrix, y: np.ndarray, cfg: TrainConfig, seed
     params = model.out.parameters() if freeze_hidden else model.parameters()
     opt = torch.optim.Adam(params, lr=cfg.lr, weight_decay=cfg.weight_decay)
     yt = torch.from_numpy(np.asarray(y, dtype=np.int64))
+    weight = None
+    if cfg.class_weight:
+        counts = np.bincount(np.asarray(y), minlength=model.out.out_features).astype(np.float32)
+        weight = torch.from_numpy(np.divide(n, len(counts) * counts, out=np.zeros_like(counts), where=counts > 0))
+    held = model.hidden.weight.detach().clone() if fixed_mask is not None else None
     rng = np.random.default_rng(seed)
     full = _dense(X) if n <= cfg.batch_size else None
     order, pos = rng.permutation(n), 0
@@ -115,9 +123,12 @@ def train(model: BowMLP, X: sp.csr_matrix, y: np.ndarray, cfg: TrainConfig, seed
             pos += cfg.batch_size
             xb, yb = _dense(X[idx]), yt[idx]
         opt.zero_grad(set_to_none=True)
-        loss = nn.functional.cross_entropy(model(xb), yb)
+        loss = nn.functional.cross_entropy(model(xb), yb, weight=weight)
         loss.backward()
         opt.step()
+        if held is not None:
+            with torch.no_grad():
+                model.hidden.weight.copy_(torch.where(fixed_mask, held, model.hidden.weight))
         if trace is not None:
             trace.losses.append(float(loss.detach()))
             if step in checks:

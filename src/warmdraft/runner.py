@@ -87,17 +87,24 @@ def run_mlp_random(prep: Prepared, budget, seed: int, cfg: TrainConfig) -> dict:
     return evaluate(prep.y_test, predict_proba(model, prep.X_test))
 
 
+def _all_classes(prep: Prepared, clf) -> np.ndarray:
+    """Test probabilities with one column per class; classes absent from the label sample get 0."""
+    proba = np.zeros((prep.X_test.shape[0], prep.n_classes), dtype=np.float64)
+    proba[:, clf.classes_] = clf.predict_proba(prep.T_test)
+    return proba
+
+
 def run_lr(prep: Prepared, budget, seed: int, params: dict) -> dict:
     """`params`: LogisticRegression kwargs, e.g. {"C": 100.0, "class_weight": "balanced"}."""
     idx = labelled(prep, budget, seed)
     clf = LogisticRegression(max_iter=3000, **params).fit(prep.T_train[idx], prep.y_train[idx])
-    return evaluate(prep.y_test, clf.predict_proba(prep.T_test))
+    return evaluate(prep.y_test, _all_classes(prep, clf))
 
 
 def run_nb(prep: Prepared, budget, seed: int, alpha: float) -> dict:
     idx = labelled(prep, budget, seed)
     clf = MultinomialNB(alpha=alpha).fit(prep.T_train[idx], prep.y_train[idx])
-    return evaluate(prep.y_test, clf.predict_proba(prep.T_test))
+    return evaluate(prep.y_test, _all_classes(prep, clf))
 
 
 FROZEN = data.ROOT / "configs" / "frozen.json"

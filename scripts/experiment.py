@@ -6,6 +6,8 @@ Arms (all share the model, the frozen TrainConfig and the paired label samples):
   shuffled        written weights with vocabulary columns permuted within frequency bins
   sign_only       written weights replaced by sign x mean magnitude
   frozen_head     written first layer frozen, only the output layer trained
+  name_init       control: a start built only from the class-name words (writer.name_init), no LLM
+  support_only    written start; first-layer entries the LLM left unwritten stay at their starting values
   pseudo          random init; trained on the LLM-labelled 500-text pool plus the human labels
                   (human label wins on overlap); one run per labelling LLM
   written_pseudo  written init + the same pool, labelled by the write's own LLM
@@ -15,7 +17,8 @@ Budget 0 evaluates the starting point without training (pseudo arms: pool only).
 
 --trace logs training dynamics (docs/PREREG.md, extension): test macro-F1 at checkpoint steps
 (`trace_steps`, `trace_f1`), `n_steps`, `final_loss` and `loss_jitter`. The trajectory never
-stops training or selects a model.
+stops training or selects a model. --lr-mult and --class-weight change the training config
+(PREREG part 3); --save-proba DIR saves each run's test probabilities as .npz.
 
 Usage:
   python scripts/experiment.py --tag pilot --datasets vi_sms --schemes official \
@@ -34,17 +37,20 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
+import torch
 from sklearn.metrics import f1_score
 from sklearn.model_selection import StratifiedKFold
 
 from warmdraft import data, runner, writer
 from warmdraft.budgets import BUDGETS, SEEDS
 from warmdraft.metrics import evaluate
-from warmdraft.model import Trace, predict_proba, random_init, train
+from warmdraft.model import Trace, hidden_for, predict_proba, random_init, train
 
 WRITES = data.ROOT / "writes"
 LLM = data.ROOT / "llm"
-ARMS = ("random", "written", "shuffled", "sign_only", "frozen_head", "pseudo", "written_pseudo", "select")
+ARMS = ("random", "written", "shuffled", "sign_only", "frozen_head", "pseudo", "written_pseudo", "select",
+        "name_init", "support_only")
+NO_WRITE = ("random", "name_init")  # arms that do not use an LLM write
 LABELERS = ("opus", "astra")
 SELECT_N = 16
 _CACHE: dict = {}
@@ -96,6 +102,9 @@ def _pool(prep, llm: str) -> tuple[np.ndarray, np.ndarray]:
 
 
 def _init(prep, write: str, seed: int, arm: str):
+    if arm == "name_init":
+        names = data.SPECS[prep.name].label_names
+        return writer.build_model(writer.name_init(names, prep.vocab, hidden_for(prep.n_classes)), seed)
     if not write:
         return random_init(len(prep.vocab), prep.n_classes, seed)
     w = _written(write, prep)
@@ -130,7 +139,7 @@ def _jitter(losses: list[float]) -> float:
 
 
 def _job(args):
-    name, scheme, arm, write, budget, seed, cfg, traced = args
+    name, scheme, arm, write, budget, seed, cfg, traced, save = args
     prep = _prep(name, scheme)
     idx = runner.labelled(prep, budget, seed)
     chosen = ""
@@ -151,9 +160,16 @@ def _job(args):
             model = _init(prep, write if use else "", seed, "written")
         else:
             model = _init(prep, "" if arm == "random" else write, seed, arm)
+        mask = torch.from_numpy(_written(write, prep).W1 == 0) if arm == "support_only" else None
         if len(idx):
-            train(model, prep.X_train[idx], prep.y_train[idx], cfg, seed, freeze_hidden=arm == "frozen_head", trace=trace)
-    m = evaluate(prep.y_test, predict_proba(model, prep.X_test))
+            train(model, prep.X_train[idx], prep.y_train[idx], cfg, seed, freeze_hidden=arm == "frozen_head", trace=trace,
+                  fixed_mask=mask)
+    proba = predict_proba(model, prep.X_test)
+    m = evaluate(prep.y_test, proba)
+    if save:
+        stem = Path(write).stem if write and arm != "pseudo" else write or "none"
+        np.savez_compressed(Path(save) / f"{name}__{scheme}__{arm}__{stem}__{budget}__{seed}.npz",
+                            proba=proba.astype(np.float16))
     label = write if arm == "pseudo" else (Path(write).stem if write else "")
     row = {"dataset": name, "scheme": scheme, "arm": arm, "write": label, "chosen": chosen,
            "budget": str(budget), "seed": seed, **m}
@@ -176,34 +192,45 @@ def main() -> None:
     ap.add_argument("--train-mult", type=int, default=1,
                     help="multiply min_steps and epochs of the frozen config (longer-training check)")
     ap.add_argument("--trace", action="store_true", help="log training dynamics (slower: evaluates at checkpoints)")
+    ap.add_argument("--lr-mult", type=float, default=1.0, help="multiply the frozen learning rate")
+    ap.add_argument("--class-weight", action="store_true", help="balanced class weights in the loss")
+    ap.add_argument("--save-proba", default="", help="directory for per-run test probabilities (.npz)")
     a = ap.parse_args()
     budgets = [b if b == "all" else int(b) for b in a.budgets]
     cfg = runner.frozen()["mlp"]
     if a.train_mult != 1:
         cfg = dataclasses.replace(cfg, min_steps=cfg.min_steps * a.train_mult, epochs=cfg.epochs * a.train_mult)
+    if a.lr_mult != 1:
+        cfg = dataclasses.replace(cfg, lr=cfg.lr * a.lr_mult)
+    if a.class_weight:
+        cfg = dataclasses.replace(cfg, class_weight=True)
+    if a.save_proba:
+        Path(a.save_proba).mkdir(parents=True, exist_ok=True)
     print("train config:", cfg)
 
     jobs = []
     for name in a.datasets:
         schemes = (a.schemes or list(data.SCHEMES["vi_sms"])) if name == "vi_sms" else ["official"]
         files = [str(f) for f in write_files(name) if a.writes is None or f.stem in a.writes]
-        if not files and any(arm != "random" for arm in a.arms):
+        if not files and any(arm not in NO_WRITE for arm in a.arms):
             raise SystemExit(f"no accepted writes for {name}")
         for scheme in schemes:
             runner.prepare(name, scheme)
             for b in budgets:
                 for s in a.seeds:
                     for arm in a.arms:
-                        if arm == "random":
-                            jobs.append((name, scheme, arm, "", b, s, cfg, a.trace))
+                        job = (name, scheme, arm)
+                        tail = (b, s, cfg, a.trace, a.save_proba)
+                        if arm in NO_WRITE:
+                            jobs.append((*job, "", *tail))
                         elif arm == "pseudo":
-                            jobs += [(name, scheme, arm, llm, b, s, cfg, a.trace) for llm in LABELERS]
+                            jobs += [(*job, llm, *tail) for llm in LABELERS]
                         elif arm == "frozen_head" and b == 0:  # identical to written at budget 0
                             continue
                         elif arm == "select" and (b == "all" or b < SELECT_N):
                             continue  # rule S needs 16 labels; at "all" there is nothing to save
                         else:
-                            jobs += [(name, scheme, arm, f, b, s, cfg, a.trace) for f in files]
+                            jobs += [(*job, f, *tail) for f in files]
     big = {"dbpedia14", "ag_news", "sst2"}  # long "all" runs first, so workers finish together
     jobs.sort(key=lambda j: (j[0] not in big, j[4] != "all"))
     print(f"{len(jobs)} runs on {runner.MAX_WORKERS} workers")

@@ -22,6 +22,7 @@ import torch
 from ..data import Spec
 from ..features import Vocab
 from ..model import HIDDEN, BowMLP
+from ..text import ngrams
 
 _HERE = Path(__file__).parent
 SCHEMA = json.loads((_HERE / "schema.json").read_text(encoding="utf-8"))
@@ -174,3 +175,23 @@ def sign_only(w: Written) -> Written:
     nz = w.W1 != 0
     scale = np.abs(w.W1[nz]).mean() if nz.any() else 0.0
     return Written((np.sign(w.W1) * scale).astype(np.float32), w.b1.copy(), w.W2.copy(), w.b2.copy(), list(w.unit_names))
+
+
+NAME_WEIGHT = 2.0  # class-name control (PREREG part 3, T2)
+
+
+def name_init(label_names: tuple[str, ...], vocab: Vocab, hidden: int) -> Written:
+    """Control: unit c weights NAME_WEIGHT on the in-vocabulary unigrams and bigrams of class c's name.
+
+    Output layer NAME_WEIGHT x identity on the class units, all biases 0. No LLM is involved, so
+    this is what a free rule built from the class names alone gives.
+    """
+    C, index = len(label_names), vocab.index
+    W1 = np.zeros((hidden, len(vocab)), dtype=np.float32)
+    for c, name in enumerate(label_names):
+        for g in ngrams(name.replace("_", " ")):
+            if g in index:
+                W1[c, index[g]] = NAME_WEIGHT
+    W2 = np.zeros((C, hidden), dtype=np.float32)
+    W2[np.arange(C), np.arange(C)] = NAME_WEIGHT
+    return Written(W1, np.zeros(hidden, np.float32), W2, np.zeros(C, np.float32), list(label_names) + [""] * (hidden - C))

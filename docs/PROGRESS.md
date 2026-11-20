@@ -78,7 +78,7 @@ Written start minus random start, same seeds, with 95% bootstrap CI:
 5. **With many labels, the written start can hurt on VI SMS,** especially on the held-out batches (−0.06). LLM priors such as "a link means scam" conflict with this dataset, where links are mostly ham. Training was short (tuned: lr 3e-3, at least 30 steps, 5 epochs), so wrong priors may not be unlearned. The longer-training check tests exactly this; see below.
 6. **Freezing the written layer (WP-Spam style) gives a strong flat line.** It is the best arm at 8 labels on AG News and SST-2, but never improves, and loses badly with more labels. A warm start beats frozen written features.
 7. **Writers:**
-   - At zero labels, Opus is ahead on the English sets (AG News 0.76 vs 0.74, SST-2 0.70 vs 0.67).
+   - At zero labels, Opus is ahead on the original English sets (AG News 0.76 vs 0.74, SST-2 0.70 vs 0.67). This does not generalise to English: on DBpedia and Banking77 Astra is ahead (+0.021, +0.019).
    - Astra is ahead on the Vietnamese sets (ViOCD 0.82 vs 0.73, VI SMS official 0.63 vs 0.54).
    - Both writers improve with training.
 8. **English vs Vietnamese:** the largest gains are on the famous English benchmarks. Per the plan, this fits memorisation but is confounded with language. The held-out VI SMS batches show the smallest and least stable gain.
@@ -129,8 +129,8 @@ New sets, all on official splits: VSFC topic (VI, 4 classes), VSMEC emotion (VI,
 | P1a: written > random at 8 labels on all five | ✅ confirmed | +0.22 to +0.73; every CI above 0 |
 | P1b: largest on Banking77/DBpedia, smallest on VSMEC/ViHSD | ✅ confirmed | order ViHSD < VSMEC < VSFC < Banking77 < DBpedia |
 | P2: gain at 8 labels rises with the number of classes (9 datasets) | ✅ confirmed | Spearman ρ = +0.91, p = 0.001 |
-| P3: at ≤256 labels the written start is faster *and* steadier | ⚠️ 4 of 11 panels | confirmed on AG News, DBpedia, VSFC, VSMEC; "faster" holds on 9 of 11 (all except VI SMS) |
-| P4: B+C cheaper than A to T90 on every new dataset | ❌ 3 of 5 | VSFC 610×, VSMEC 305×, DBpedia 3,938×; ViHSD and Banking77 tie (B+C never reaches T90 below "all") |
+| P3: at ≤256 labels the written start is faster *and* steadier | ⚠️ 4 of 11 panels | confirmed on AG News, DBpedia, VSFC, VSMEC; "faster" holds on 8 of 11 (all except the three VI SMS splits) |
+| P4: B+C cheaper than A to T90 on every new dataset | ❌ 3 of 5 | VSFC 610×, VSMEC 305×, DBpedia 3,938×; on ViHSD and Banking77 B+C is slightly dearer than A ($962.62 vs $961.92, $401.18 vs $400.12) because neither reaches T90 below "all" |
 
 **Written − random macro-F1** (official splits, 10 seeds, written averaged over 6 writes; `reports/main_ext.md`):
 
@@ -143,7 +143,7 @@ New sets, all on official splits: VSFC topic (VI, 4 classes), VSMEC emotion (VI,
 | ViHSD | **+0.22** [0.21, 0.22] | +0.22 | +0.21 | −0.026 |
 
 **What it means:**
-1. **Harder, many-class tasks are where drafting the classifier pays most.** The gain at 8 labels tracks the number of classes, and with 8 labels the written start beats what the random start reaches with 512 labels on every new dataset. Figure: `reports/figures/learning_curves_ext.png`.
+1. **Harder, many-class tasks are where drafting the classifier pays most.** The gain at 8 labels tracks the number of classes, and with 8 labels the written start beats what the random start reaches with 512 labels on every new dataset (frozen schedule). Even with zero labels it beats a random start given 512 labels and 4× training on all five (e.g. Banking77 0.596 vs 0.544, ViHSD 0.532 vs 0.410). Figure: `reports/figures/learning_curves_ext.png`.
 2. **Knowledge, not scale, again.** On DBpedia and Banking77 the shuffled-words start falls below random as labels grow, reaching −0.53 and −0.39 at 512 labels. The signs-only start keeps most of the gain. On ViHSD and VSMEC, shuffling still gives +0.01 to +0.04, so a small part of the gain there comes from scale and bias rather than word choice.
 3. **The short frozen schedule flatters the low-budget gap.** Under it, the written curve is nearly flat from 8 to 512 labels, and the random start sits near chance on ViHSD/VSMEC. With 4× training (`reports/longtrain_ext.md`), the random start improves a lot at 64–1,024 labels: at 256 labels, VSFC goes from 0.38 to 0.57 and DBpedia from 0.73 to 0.80. The written start still leads at every budget below "all": VSFC 0.654 vs 0.567 at 256, Banking77 0.744 vs 0.689 at 1,024.
 4. **With all labels the written start does not hurt much:** −0.026 (ViHSD) to +0.040 (VSMEC). Under 4× training, VSMEC flips to −0.010.
@@ -151,13 +151,38 @@ New sets, all on official splits: VSFC topic (VI, 4 classes), VSMEC emotion (VI,
 **Training dynamics** (D1–D4, `reports/dynamics.md`, figures `dynamics_{64,all}.png`):
 - On every new dataset at 16/64/256 labels, the written start begins above the random start's final F1 (D1 = 0 steps). At 30 steps the random start is still far behind: Banking77 0.17 vs 0.61 at 64 labels, DBpedia 0.50 vs 0.89.
 - Spread across seeds (D3, per-write SD ratio written/random): 0.06–0.08 on DBpedia, 0.18–0.45 on VSFC, 0.44–0.50 on VSMEC. ViHSD is not clearly steadier. Banking77 at 16 labels is *less* steady (2.03×): with 16 labels for 77 classes, some classes get no example.
-- Loss jitter (D4) is lower for the written start at 16–256 labels on every new set: 7–14× on DBpedia, 4–5× on Banking77, 3–4× on VSFC and ViHSD, 1.3–2× on VSMEC. With all labels it is similar or higher; the written start begins at a larger loss scale.
+- Loss jitter (D4) is lower for the written start at 16–256 labels on every new set: 7–14× on DBpedia, 4–5× on Banking77, 3.3–4.3× on VSFC, 2.5–3.2× on ViHSD, 1.3–2× on VSMEC. At these budgets training is full-batch (n ≤ 256), so D4 measures how much the loss is still moving late in training, not minibatch noise; the same drop appears on VI SMS, where the written start does not help. With all labels (real minibatches) written jitter is higher on 10 of 11 panels. For "steadier", cite D3.
 - VI SMS: no speed-up. With all labels, the written start never reaches the random start's final F1 on the official split, consistent with the wrong "link = scam" prior.
 
 **Cost** (`reports/economics.md`; LLM unit costs: a write $0.33–0.66, the pool $0.35–0.68):
 - Pool-label accuracy is lower on the new sets: 0.99 DBpedia, 0.87 VSFC/Banking77, 0.85 ViHSD, 0.68 VSMEC. C alone never reaches T90 under the frozen schedule, so on the new sets the saving comes from the written start (B), unlike the Vietnamese originals.
 - 4× robustness check: VSFC (610×) and VSMEC (305×) keep their ratios because the random start still needs all labels. **DBpedia falls from 3,938× to 18×**: with 4× training, A reaches T90 at 512 labels, so that headline number was mostly the short schedule.
 - D, the LLM classifying directly, beats every BoW model on VSMEC (0.66 vs 0.44), VSFC and DBpedia. It ties on ViHSD and is slightly behind on Banking77 (0.868 vs 0.882).
+
+## Part 3: tests proposed by outside reviewers (Nov 21; rules in `docs/PREREG.md` part 3, results in `reports/prospective.md`)
+
+GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claims that could fail. The rules were registered before any of these runs, and all 10 verdicts are reported: 8 passed, 2 failed.
+
+| Test | Claim | Verdict | Key numbers |
+|---|---|---|---|
+| T1 | Random start reaches T90 by 2,048 labels (headline ratios partly grid artefacts) | ✅ | A crosses at 1,536 (VSFC, VSMEC, 4× training) and 2,048 (AG News, SST-2). Ratios fall to ~9× AG News, 3× SST-2, 82× VSFC, 84× VSMEC |
+| T2 | Written start beats a class-name-only start | ✅ | at 8 labels: +0.46 AG News, +0.52 DBpedia, +0.32 Banking77 |
+| T3 | A gentle schedule (lr × 0.1, 4× steps) lets labels improve the draft | ✅ (5 of 8, minimum needed) | at 256 labels: +0.024 AG News, +0.036 Banking77; ~0 on VSFC and VSMEC; +0.11 to +0.25 on VI SMS |
+| T4 | Untuned written start beats the best of 18 tuned random-start configs | ✅ 15/15 cells | at 256 labels: +0.24 Banking77, +0.09 DBpedia, +0.06 VSFC; at 1,024 the tuned random start ties or wins on Banking77 (−0.011) |
+| T4b | Gain survives up to 16× more training for random (fresh seeds 20–39) | ✅ | pooled +0.19, lower bound +0.19, 5 of 5 |
+| T5 | Written beats TF-IDF over 8–512 labels on the new datasets | ✅ | area +0.18 to +0.40; zero-label written beats the best TF-IDF trained on 256 labels on 5 of 5 |
+| T5b | Written beats both TF-IDF models at 256 labels (fresh seeds) | ✅ | pooled +0.126; DBpedia smallest (+0.042) |
+| T6 | Written network is more than an additive keyword table | ❌ | pooled +0.0115 < 0.015. Non-additive only on Banking77 (+0.033) and ViHSD (+0.018); elsewhere the network acts like a weighted keyword list |
+| T7 | Training learns useful links the writer never wrote | ✅ | +0.021 AG News, +0.031 Banking77, +0.013 VSFC |
+| T8 | All-label ensemble with written starts beats all-random | ❌ | 0 of 9 panels better; VI SMS worse (−0.017). At 64 labels, averaging the 6 writes helps on 7 of 9 (+0.014 to +0.048) |
+
+**What it changes:**
+- **Defensible now:** the low-label gain is not an artefact of an undertrained or untuned baseline (T4, T4b), not class-name string matching (T2), and holds against TF-IDF on the new datasets (T5, T5b).
+- **Training does add something:** with a gentler schedule the draft improves from labels (T3), and the network learns links the writer never wrote (T7). The improvement is small below 256 labels on most panels.
+- **Retract or soften:**
+  - The cost multipliers (610×, 541×, …) are mostly grid artefacts; quote the T1 ratios instead.
+  - "The network does more than keywords" is not supported at zero labels (T6).
+  - "A better final model via ensembles" is still not supported (T8).
 
 ## Process notes
 
@@ -177,7 +202,8 @@ New sets, all on official splits: VSFC topic (VI, 4 classes), VSMEC emotion (VI,
 - **Tier 2/3 work still to do:**
   - ~~pseudo-label baseline at equal API cost~~ and ~~the LLM classifying directly~~: done (above);
   - prior-regularisation experiment;
-  - PhoBERT / DistilBERT few-shot (GPU);
+  - PhoBERT / DistilBERT few-shot (GPU; R2 proposed a design, listed as not run in PREREG part 3);
+  - fresh post-registration news set (R2) and prospective SMS collection (R1);
   - tokenisation and robustness ablations;
   - error analysis;
   - Gradio demo.
