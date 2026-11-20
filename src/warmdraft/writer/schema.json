@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WarmDraft written weights",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hidden_units", "output"],
+  "properties": {
+    "hidden_units": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "bias", "weights"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "maxLength": 80},
+          "bias": {"type": "number", "minimum": -1, "maximum": 1},
+          "weights": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 60,
+            "additionalProperties": {"type": "number", "minimum": -3, "maximum": 3}
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bias", "weights"],
+      "properties": {
+        "bias": {"type": "object", "additionalProperties": {"type": "number", "minimum": -3, "maximum": 3}},
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 16,
+            "maxItems": 16,
+            "items": {"type": "number", "minimum": -3, "maximum": 3}
+          }
+        }
+      }
+    }
+  }
+}
