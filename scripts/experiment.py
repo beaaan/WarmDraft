@@ -13,6 +13,10 @@ Arms (all share the model, the frozen TrainConfig and the paired label samples):
                   or random init, then trains on all `budget` labels; budgets >= 16 only
 Budget 0 evaluates the starting point without training (pseudo arms: pool only).
 
+--trace logs training dynamics (docs/PREREG.md, extension): test macro-F1 at checkpoint steps
+(`trace_steps`, `trace_f1`), `n_steps`, `final_loss` and `loss_jitter`. The trajectory never
+stops training or selects a model.
+
 Usage:
   python scripts/experiment.py --tag pilot --datasets vi_sms --schemes official \
       --arms random written shuffled --budgets 16 64 256 --seeds 0 1 2 3 4
@@ -36,7 +40,7 @@ from sklearn.model_selection import StratifiedKFold
 from warmdraft import data, runner, writer
 from warmdraft.budgets import BUDGETS, SEEDS
 from warmdraft.metrics import evaluate
-from warmdraft.model import predict_proba, random_init, train
+from warmdraft.model import Trace, predict_proba, random_init, train
 
 WRITES = data.ROOT / "writes"
 LLM = data.ROOT / "llm"
@@ -119,11 +123,19 @@ def _select_written(prep, write: str, idx: np.ndarray, seed: int, cfg) -> bool:
     return float(np.mean(scores[True])) > float(np.mean(scores[False]))
 
 
+def _jitter(losses: list[float]) -> float:
+    """D4: mean |delta loss| between consecutive steps over the second half of training."""
+    half = np.asarray(losses[len(losses) // 2 :])
+    return float(np.abs(np.diff(half)).mean()) if len(half) > 1 else float("nan")
+
+
 def _job(args):
-    name, scheme, arm, write, budget, seed, cfg = args
+    name, scheme, arm, write, budget, seed, cfg, traced = args
     prep = _prep(name, scheme)
     idx = runner.labelled(prep, budget, seed)
     chosen = ""
+    trace = Trace(lambda m: f1_score(prep.y_test, predict_proba(m, prep.X_test).argmax(1), average="macro",
+                                     zero_division=0)) if traced else None
     if arm in ("pseudo", "written_pseudo"):
         llm = write if arm == "pseudo" else Path(write).stem.split("_")[0]
         model = _init(prep, "" if arm == "pseudo" else write, seed, arm)
@@ -131,7 +143,7 @@ def _job(args):
         keep = ~np.isin(rows, idx)  # human label wins where both exist
         X = sp.vstack([prep.X_train[idx], prep.X_train[rows[keep]]]).tocsr()
         y = np.concatenate([prep.y_train[idx], ylab[keep]])
-        train(model, X, y, cfg, seed)
+        train(model, X, y, cfg, seed, trace=trace)
     else:
         if arm == "select":
             use = _select_written(prep, write, idx, seed, cfg)
@@ -140,11 +152,16 @@ def _job(args):
         else:
             model = _init(prep, "" if arm == "random" else write, seed, arm)
         if len(idx):
-            train(model, prep.X_train[idx], prep.y_train[idx], cfg, seed, freeze_hidden=arm == "frozen_head")
+            train(model, prep.X_train[idx], prep.y_train[idx], cfg, seed, freeze_hidden=arm == "frozen_head", trace=trace)
     m = evaluate(prep.y_test, predict_proba(model, prep.X_test))
     label = write if arm == "pseudo" else (Path(write).stem if write else "")
-    return {"dataset": name, "scheme": scheme, "arm": arm, "write": label, "chosen": chosen,
-            "budget": str(budget), "seed": seed, **m}
+    row = {"dataset": name, "scheme": scheme, "arm": arm, "write": label, "chosen": chosen,
+           "budget": str(budget), "seed": seed, **m}
+    if trace is not None:
+        row.update(n_steps=len(trace.losses), loss_jitter=_jitter(trace.losses),
+                   final_loss=trace.losses[-1] if trace.losses else float("nan"),
+                   trace_steps=json.dumps(trace.steps), trace_f1=json.dumps([round(s, 5) for s in trace.scores]))
+    return row
 
 
 def main() -> None:
@@ -158,6 +175,7 @@ def main() -> None:
     ap.add_argument("--writes", nargs="*", default=None, help="write stems to use (default: all accepted)")
     ap.add_argument("--train-mult", type=int, default=1,
                     help="multiply min_steps and epochs of the frozen config (longer-training check)")
+    ap.add_argument("--trace", action="store_true", help="log training dynamics (slower: evaluates at checkpoints)")
     a = ap.parse_args()
     budgets = [b if b == "all" else int(b) for b in a.budgets]
     cfg = runner.frozen()["mlp"]
@@ -177,16 +195,17 @@ def main() -> None:
                 for s in a.seeds:
                     for arm in a.arms:
                         if arm == "random":
-                            jobs.append((name, scheme, arm, "", b, s, cfg))
+                            jobs.append((name, scheme, arm, "", b, s, cfg, a.trace))
                         elif arm == "pseudo":
-                            jobs += [(name, scheme, arm, llm, b, s, cfg) for llm in LABELERS]
+                            jobs += [(name, scheme, arm, llm, b, s, cfg, a.trace) for llm in LABELERS]
                         elif arm == "frozen_head" and b == 0:  # identical to written at budget 0
                             continue
                         elif arm == "select" and (b == "all" or b < SELECT_N):
                             continue  # rule S needs 16 labels; at "all" there is nothing to save
                         else:
-                            jobs += [(name, scheme, arm, f, b, s, cfg) for f in files]
-    jobs.sort(key=lambda j: (j[0] != "ag_news", j[0] != "sst2", j[4] != "all"))
+                            jobs += [(name, scheme, arm, f, b, s, cfg, a.trace) for f in files]
+    big = {"dbpedia14", "ag_news", "sst2"}  # long "all" runs first, so workers finish together
+    jobs.sort(key=lambda j: (j[0] not in big, j[4] != "all"))
     print(f"{len(jobs)} runs on {runner.MAX_WORKERS} workers")
     with Pool(runner.MAX_WORKERS, initializer=runner.single_thread) as pool:
         rows = pool.map(_job, jobs, chunksize=2)

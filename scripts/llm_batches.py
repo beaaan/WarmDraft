@@ -1,6 +1,6 @@
 """LLM labelling batches for strategies C (pool labelling) and D (direct classification).
 
-  python scripts/llm_batches.py make
+  python scripts/llm_batches.py make [dataset ...]
       Samples (seed 0) 500 shared-train-pool texts per dataset -> 2 label batches of 250, and
       200 test texts per target -> 1 direct batch. Writes prompts to runs/llm_batches/ (they
       contain dataset text, so they are not committed) and ID manifests to llm/<target>/.
@@ -28,7 +28,8 @@ PROMPTS = data.ROOT / "runs" / "llm_batches"
 TEMPLATE = (data.ROOT / "src" / "warmdraft" / "writer" / "label_prompt.md").read_text(encoding="utf-8")
 POOL, POOL_BATCH, DIRECT = 500, 250, 200
 DIRECT_TARGETS = [("vi_sms", "official"), ("vi_sms", "heldout_batch"), ("vi_ocd", "official"),
-                  ("sst2", "official"), ("ag_news", "official")]
+                  ("sst2", "official"), ("ag_news", "official"), ("vsfc_topic", "official"), ("vsmec", "official"),
+                  ("vihsd", "official"), ("banking77", "official"), ("dbpedia14", "official")]
 
 
 def target_name(name: str, scheme: str) -> str:
@@ -50,17 +51,17 @@ def write_batch(target: str, name: str, kind: str, k: int, ids: list[str], texts
     print(f"{target}/{kind}_{k}: {len(ids)} texts")
 
 
-def make() -> None:
+def make(names: list[str]) -> None:
     # Samples stay in random order: the source files are grouped by label (VI SMS by collection
     # batch), and keeping file order would let the LLM read the class off the position.
-    for name in data.EVAL_DATASETS:
+    for name in names:
         pool = data.shared_pool(name)
         pick = np.random.default_rng(0).choice(len(pool), size=min(POOL, len(pool)), replace=False)
         sample = pool.iloc[pick]
         for k, start in enumerate(range(0, len(sample), POOL_BATCH), 1):
             part = sample.iloc[start : start + POOL_BATCH]
             write_batch(name, name, "label", k, part["id"].tolist(), part["text"].tolist())
-    for name, scheme in DIRECT_TARGETS:
+    for name, scheme in (t for t in DIRECT_TARGETS if t[0] in names):
         test = data.load(name, scheme).test
         pick = np.random.default_rng(0).choice(len(test), size=min(DIRECT, len(test)), replace=False)
         part = test.iloc[pick]
@@ -101,7 +102,8 @@ def save(a) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("make")
+    m = sub.add_parser("make")
+    m.add_argument("datasets", nargs="*", help="default: every evaluation dataset")
     s = sub.add_parser("save")
     for arg in ("target", "kind"):
         s.add_argument(arg)
@@ -111,7 +113,7 @@ def main() -> None:
     s.add_argument("--agent", required=True)
     s.add_argument("--reject", default=None)
     a = ap.parse_args()
-    make() if a.cmd == "make" else save(a)
+    make(a.datasets or list(data.EVAL_DATASETS)) if a.cmd == "make" else save(a)
 
 
 if __name__ == "__main__":

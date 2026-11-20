@@ -1,4 +1,4 @@
-"""Data cards for all five datasets, plus the deep audit of the Vietnamese SMS set.
+"""Data cards for the registered datasets, plus the deep audit of the Vietnamese SMS set.
 
 Writes reports/data_cards/<name>.md and reports/data_cards/vi_sms_audit.md.
 Run after scripts/make_splits.py.
@@ -6,6 +6,7 @@ Run after scripts/make_splits.py.
 
 from __future__ import annotations
 
+import argparse
 import json
 
 import numpy as np
@@ -27,33 +28,58 @@ def md(df: pd.DataFrame, index: bool = True) -> str:
     return df.to_markdown(index=index, floatfmt=".3g")
 
 
+def cross_near_hits(train: pd.Series, test: pd.Series) -> np.ndarray:
+    """Keep the existing detector but bound the number of train shingle sets held at once."""
+    hits = np.zeros(len(test), dtype=bool)
+    chunk = 30_000
+    for start in range(0, len(train), chunk):
+        missing = np.flatnonzero(~hits)
+        if not len(missing):
+            break
+        hits[missing] = cross_near_dups(train.iloc[start:start + chunk].tolist(), test.iloc[missing].tolist())
+    return hits
+
+
 def card(name: str) -> str:
     spec = data.SPECS[name]
     split = data.load(name, "tune" if name == "en_sms" else "official")
-    vocab = fit_vocab(data.vocab_pool(name))
+    pool = data.vocab_pool(name) if name == "vi_sms" else split.train["text"]
+    vocab = fit_vocab(pool)
     vset = set(vocab.terms)
     names = list(spec.label_names)
     parts = {"train": split.train, "test (dev for en_sms)" if name == "en_sms" else "test": split.test}
 
     rows = []
+    balance = pd.DataFrame(index=pd.Index(names, name="class"))
     for label, df in parts.items():
         lens = df["text"].map(lambda t: len(tokens(t)))
-        grams = df["text"].map(ngrams)
-        hits = grams.map(lambda g: sum(x in vset for x in g))
-        row = {"split": label, "n": len(df)}
-        row.update({f"% {n}": 100 * (df["label"] == i).mean() for i, n in enumerate(names)})
+        total_grams = total_hits = no_hits = 0
+        for text in df["text"]:
+            grams = ngrams(text)
+            hits = sum(g in vset for g in grams)
+            total_grams += len(grams)
+            total_hits += hits
+            no_hits += hits == 0
+        counts = np.bincount(df["label"], minlength=len(names))
+        balance[label] = counts
+        balance[f"{label} %"] = 100 * counts / len(df)
+        row = {"split": label, "n": len(df), "empty/whitespace texts": int(df["text"].str.strip().eq("").sum())}
         row.update({"tokens mean": lens.mean(), "tokens median": lens.median(), "tokens p95": lens.quantile(0.95),
-                    "% n-grams in vocab": 100 * hits.sum() / max(1, grams.map(len).sum()),
-                    "% texts with no vocab hit": 100 * (hits == 0).mean()})
+                    "% n-grams in vocab": 100 * total_hits / max(1, total_grams),
+                    "% texts with no vocab hit": 100 * no_hits / len(df)})
         if spec.language == "vi":
             row["% without diacritics"] = 100 * (~df["text"].map(has_vi_diacritics)).mean()
         rows.append(row)
     stats = pd.DataFrame(rows).set_index("split")
 
     tr_keys = split.train["text"].map(exact_key)
-    exact_cross = split.test["text"].map(exact_key).isin(set(tr_keys))
+    te_keys = split.test["text"].map(exact_key)
+    exact_cross = te_keys.isin(set(tr_keys))
+    labels = pd.concat([split.train["label"], split.test["label"]], ignore_index=True)
+    keys = pd.concat([tr_keys, te_keys], ignore_index=True)
+    conflicting_keys = int(labels.groupby(keys).nunique().gt(1).sum())
     templ_cross = split.test["text"].map(norm_key).isin(set(split.train["text"].map(norm_key)))
-    near_cross = cross_near_dups(split.train["text"].tolist(), split.test["text"].tolist())
+    near_cross = cross_near_hits(split.train["text"], split.test["text"])
     dup = pd.DataFrame({
         "check": ["exact duplicates within train (rows beyond the first; case and whitespace ignored)",
                   "test rows with an exact duplicate in train",
@@ -66,9 +92,21 @@ def card(name: str) -> str:
     lines = [f"# Data card: {name}", "",
              f"- Source: [{spec.repo}](https://huggingface.co/datasets/{spec.repo}) at revision `{spec.revision[:12]}`",
              f"- Language: {spec.language} · classes: {', '.join(names)} · role: {spec.role}",
-             f"- Vocabulary: {len(vocab)} uni/bigrams (min df 2) fitted on {len(data.vocab_pool(name))} unlabelled train texts",
-             "", "## Size, balance, length, coverage", "", md(stats.round(2)), "",
-             "## Duplicates and leakage", "", md(dup.round(2), index=False), ""]
+             f"- Vocabulary: {len(vocab)} uni/bigrams (min df 2) fitted on {len(pool)} unlabelled train texts",
+             "", "## Size, balance, length, coverage", "", stats.round(2).to_markdown(floatfmt="g"), "",
+             balance.round(2).to_markdown(floatfmt="g"), "",
+             "## Duplicates and leakage", "", md(dup.round(2), index=False), "",
+             f"Distinct exact-text keys with conflicting labels across the combined train and test rows: {conflicting_keys}.",
+             "Near matches use MinHash candidates verified by exact Jaccard; candidates can be missed. "
+             "Cross-split counts are test rows, not pairs. Duplicate rows are retained.", ""]
+    if name in {"vsmec", "vihsd"}:
+        lines += ["Licence/access: the mirror lists CC BY-NC-SA 4.0. The [original UIT provider]"
+                  "(https://nlp.uit.edu.vn/datasets) asks users to request permission; do not treat the "
+                  "mirror as blanket authorisation.", ""]
+    if name == "dbpedia14":
+        lines += ["The official train and test sets are capped separately with seed 0 (8,000 train and 1,000 "
+                  "test rows per class). Frozen row IDs: `data/splits/dbpedia14/official.json`. "
+                  "Input text is the title followed by a period and the description.", ""]
     if name == "sst2":
         lines += ["Note: SST-2 train holds phrases from the parse trees, so short sub-phrases of validation sentences can "
                   "appear in train. Test = the 872-sentence validation split; Hub test labels are hidden.", ""]
@@ -195,14 +233,19 @@ def vi_sms_audit() -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--datasets", nargs="+", choices=data.SPECS, default=list(data.SPECS),
+                        help="Generate only these cards (default: all)")
+    datasets = parser.parse_args().datasets
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in data.SPECS:
+    for name in datasets:
         text = card(name)
         (OUT / f"{name}.md").write_text(text, encoding="utf-8")
         print(text, "\n")
-    audit = vi_sms_audit()
-    (OUT / "vi_sms_audit.md").write_text(audit, encoding="utf-8")
-    print(audit)
+    if "vi_sms" in datasets:
+        audit = vi_sms_audit()
+        (OUT / "vi_sms_audit.md").write_text(audit, encoding="utf-8")
+        print(audit)
 
 
 if __name__ == "__main__":

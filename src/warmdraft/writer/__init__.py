@@ -1,8 +1,11 @@
 """LLM weight writer: prompt rendering, parsing/validation, and the written starting points.
 
-A write is the LLM's JSON reply (see schema.json). `parse` turns it into dense arrays
-aligned with the vocabulary; `build_model` turns those arrays into a BowMLP starting point.
-The control arms (frequency-binned shuffle, sign-only) are transforms of a parsed write.
+A write is the LLM's JSON reply. With at most 16 classes it follows schema.json (16 named
+hidden units plus a written output layer). With more classes it follows schema_per_class.json:
+one hidden unit per class and a fixed output layer, PER_CLASS_OUT x identity (docs/PREREG.md,
+extension). `parse` turns a reply into dense arrays aligned with the vocabulary; `build_model`
+turns those into a BowMLP starting point. The control arms (frequency-binned shuffle,
+sign-only) are transforms of a parsed write.
 """
 
 from __future__ import annotations
@@ -23,14 +26,27 @@ from ..model import HIDDEN, BowMLP
 _HERE = Path(__file__).parent
 SCHEMA = json.loads((_HERE / "schema.json").read_text(encoding="utf-8"))
 PROMPT = (_HERE / "prompt.md").read_text(encoding="utf-8")
+SCHEMA_PER_CLASS = json.loads((_HERE / "schema_per_class.json").read_text(encoding="utf-8"))
+PROMPT_PER_CLASS = (_HERE / "prompt_per_class.md").read_text(encoding="utf-8")
+PER_CLASS_OUT = 2.0  # fixed output weight of unit c on class c in the per-class protocol
 NOISE_SCALE = 0.1  # unwritten first-layer weights: 0.1 x PyTorch's default init, seeded
+
+
+def per_class(n_classes: int) -> bool:
+    return n_classes > HIDDEN
 
 
 def render_prompt(spec: Spec, vocab: Vocab) -> str:
     names = list(spec.label_names)
+    class_list = ", ".join(f"`{n}`" for n in names)
+    if per_class(len(names)):
+        return PROMPT_PER_CLASS.format(
+            description=spec.description, n_classes=len(names), class_list=class_list,
+            vocab_size=len(vocab), example_class=json.dumps(names[0]), vocab="\n".join(vocab.terms),
+        )
     return PROMPT.format(
         description=spec.description,
-        class_list=", ".join(f"`{n}`" for n in names),
+        class_list=class_list,
         vocab_size=len(vocab),
         bias_example=json.dumps({n: 0.0 for n in names}),
         weights_example=json.dumps({n: [0.0] * HIDDEN for n in names}),
@@ -40,9 +56,9 @@ def render_prompt(spec: Spec, vocab: Vocab) -> str:
 
 @dataclass
 class Written:
-    W1: np.ndarray  # (HIDDEN, V)
-    b1: np.ndarray  # (HIDDEN,)
-    W2: np.ndarray  # (C, HIDDEN)
+    W1: np.ndarray  # (H, V)
+    b1: np.ndarray  # (H,)
+    W2: np.ndarray  # (C, H)
     b2: np.ndarray  # (C,)
     unit_names: list[str]
     unknown_terms: list[str] = field(default_factory=list)
@@ -66,27 +82,52 @@ def extract_json(reply: str) -> dict:
         raise WriteError(f"reply is not valid JSON: {e}") from e
 
 
-def parse(reply: str, vocab: Vocab, label_names: tuple[str, ...]) -> Written:
-    obj = extract_json(reply)
+def _validate(obj: dict, schema: dict) -> None:
     try:
-        jsonschema.validate(obj, SCHEMA)
+        jsonschema.validate(obj, schema)
     except jsonschema.ValidationError as e:
         raise WriteError(f"schema violation at {list(e.absolute_path)}: {e.message}") from e
-    out = obj["output"]
-    for part in ("bias", "weights"):
-        if set(out[part]) != set(label_names):
-            raise WriteError(f"output.{part} classes {sorted(out[part])} != {sorted(label_names)}")
 
-    index = vocab.index
-    W1 = np.zeros((HIDDEN, len(vocab)), dtype=np.float32)
+
+def _fill(units: list[dict], vocab: Vocab) -> tuple[np.ndarray, list[str]]:
+    """First-layer matrix from a list of {"weights": {term: w}} units; unknown terms are collected."""
+    W1 = np.zeros((len(units), len(vocab)), dtype=np.float32)
     unknown: list[str] = []
-    for j, unit in enumerate(obj["hidden_units"]):
+    for j, unit in enumerate(units):
         for term, w in unit["weights"].items():
-            i = index.get(term.strip().lower())
+            i = vocab.index.get(term.strip().lower())
             if i is None:
                 unknown.append(term)
             else:
                 W1[j, i] = w
+    return W1, unknown
+
+
+def parse(reply: str, vocab: Vocab, label_names: tuple[str, ...]) -> Written:
+    obj = extract_json(reply)
+    if per_class(len(label_names)):
+        _validate(obj, SCHEMA_PER_CLASS)
+        got = obj["class_units"]
+        if set(got) != set(label_names):
+            missing, extra = sorted(set(label_names) - set(got)), sorted(set(got) - set(label_names))
+            raise WriteError(f"class_units keys differ: missing {missing[:5]}, extra {extra[:5]}")
+        units = [got[c] for c in label_names]
+        W1, unknown = _fill(units, vocab)
+        C = len(label_names)
+        return Written(
+            W1=W1,
+            b1=np.array([u["bias"] for u in units], dtype=np.float32),
+            W2=(PER_CLASS_OUT * np.eye(C)).astype(np.float32),
+            b2=np.zeros(C, dtype=np.float32),
+            unit_names=list(label_names),
+            unknown_terms=unknown,
+        )
+    _validate(obj, SCHEMA)
+    out = obj["output"]
+    for part in ("bias", "weights"):
+        if set(out[part]) != set(label_names):
+            raise WriteError(f"output.{part} classes {sorted(out[part])} != {sorted(label_names)}")
+    W1, unknown = _fill(obj["hidden_units"], vocab)
     return Written(
         W1=W1,
         b1=np.array([u["bias"] for u in obj["hidden_units"]], dtype=np.float32),
@@ -100,7 +141,7 @@ def parse(reply: str, vocab: Vocab, label_names: tuple[str, ...]) -> Written:
 def build_model(w: Written, seed: int) -> BowMLP:
     """Written weights where given; unwritten first-layer weights get small seeded noise so they still train."""
     torch.manual_seed(seed)
-    model = BowMLP(w.W1.shape[1], w.W2.shape[0])
+    model = BowMLP(w.W1.shape[1], w.W2.shape[0], hidden=w.W1.shape[0])
     with torch.no_grad():
         noise = model.hidden.weight * NOISE_SCALE
         written = torch.from_numpy(w.W1)

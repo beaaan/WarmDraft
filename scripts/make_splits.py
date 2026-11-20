@@ -7,10 +7,12 @@
   label and grouped by template, so no template appears on both sides.
 - vi_sms/heldout_batch.json: test = whole collection batches 2026-07-05 and 2026-07-18;
   train = all other rows minus any message sharing a template group with the test set.
+- dbpedia14/official.json: seed-0 stratified cap of 8,000 train and 1,000 test rows per class.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 
 import numpy as np
@@ -38,7 +40,7 @@ def grouped_80_20(labels: np.ndarray, groups: np.ndarray) -> tuple[np.ndarray, n
 
 
 def en_sms() -> None:
-    frame = data._parquet_frame("en_sms", data.SPECS["en_sms"].files[0], "sms", "train")
+    frame = data._labelled_frame("en_sms", data.SPECS["en_sms"].files[0], "sms", "train")
     groups = near_dup_groups(frame["text"].tolist())
     tr, dev = grouped_80_20(frame["label"].to_numpy(), groups)
     save("en_sms", "tune", {"train": frame["id"].iloc[tr].tolist(), "test": frame["id"].iloc[dev].tolist()})
@@ -65,8 +67,23 @@ def vi_sms() -> None:
                                      "dropped_train_template_overlap": full["id"][leaky].tolist()})
 
 
+def dbpedia14() -> None:
+    name = "dbpedia14"
+    data.download(name)
+    rng = np.random.default_rng(SEED)
+    ids = {}
+    for side, file, cap in zip(("train", "test"), data.SPECS[name].files, (8000, 1000), strict=True):
+        labels = pd.read_parquet(data.raw_path(name, file), columns=["label"])["label"].to_numpy()
+        selected = [rng.choice(np.flatnonzero(labels == i), size=cap, replace=False)
+                    for i in range(len(data.SPECS[name].label_names))]
+        ids[side] = [f"{side}:{i}" for i in np.sort(np.concatenate(selected))]
+    save(name, "official", ids)
+
+
 if __name__ == "__main__":
-    for n in data.SPECS:
-        data.download(n)
-    en_sms()
-    vi_sms()
+    builders = {"en_sms": en_sms, "vi_sms": vi_sms, "dbpedia14": dbpedia14}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dataset", nargs="?", choices=builders, help="Build just this split (default: all)")
+    name = parser.parse_args().dataset
+    for build in ([builders[name]] if name else builders.values()):
+        build()

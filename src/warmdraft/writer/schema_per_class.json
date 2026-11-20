@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WarmDraft written weights, one unit per class (C > 16)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["class_units"],
+  "properties": {
+    "class_units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bias", "weights"],
+        "properties": {
+          "bias": {"type": "number", "minimum": -1, "maximum": 1},
+          "weights": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 30,
+            "additionalProperties": {"type": "number", "minimum": -3, "maximum": 3}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,14 +1,16 @@
 """The bag-of-words MLP and its training loop.
 
-Architecture: binary BoW (V) -> Linear -> ReLU -> 16 hidden units -> Linear -> C logits.
-Every first-layer weight belongs to one vocabulary term and one named hidden unit, which is
-what lets an LLM write it. All starting points share this model and this training loop.
+Architecture: binary BoW (V) -> Linear -> ReLU -> H hidden units -> Linear -> C logits, with
+H = max(16, C) (docs/PREREG.md, extension). Every first-layer weight belongs to one vocabulary
+term and one named hidden unit, which is what lets an LLM write it. All starting points share
+this model and this training loop.
 """
 
 from __future__ import annotations
 
 import math
-from dataclasses import asdict, dataclass
+from collections.abc import Callable
+from dataclasses import asdict, dataclass, field
 
 import numpy as np
 import scipy.sparse as sp
@@ -18,9 +20,15 @@ from torch import nn
 HIDDEN = 16
 
 
+def hidden_for(n_classes: int) -> int:
+    """Hidden width: 16, or one unit per class when there are more than 16 classes."""
+    return max(HIDDEN, n_classes)
+
+
 class BowMLP(nn.Module):
-    def __init__(self, vocab_size: int, n_classes: int, hidden: int = HIDDEN):
+    def __init__(self, vocab_size: int, n_classes: int, hidden: int | None = None):
         super().__init__()
+        hidden = hidden_for(n_classes) if hidden is None else hidden
         self.hidden = nn.Linear(vocab_size, hidden)  # weight: (hidden, vocab)
         self.out = nn.Linear(hidden, n_classes)  # weight: (classes, hidden)
 
@@ -32,6 +40,30 @@ def random_init(vocab_size: int, n_classes: int, seed: int) -> BowMLP:
     """PyTorch's default Linear initialisation (Kaiming-uniform), seeded for paired comparisons."""
     torch.manual_seed(seed)
     return BowMLP(vocab_size, n_classes)
+
+
+def checkpoint_steps(total: int) -> list[int]:
+    """Steps at which a traced run is evaluated (PREREG extension): a fixed early grid, every 300, the last."""
+    early = [0, 5, 10, 20, 30, 50, 100, 200, 300]
+    return sorted({s for s in early + list(range(600, total, 300)) + [total] if s <= total})
+
+
+@dataclass
+class Trace:
+    """Training-dynamics log: the loss at every step and `score(model)` at checkpoint steps.
+
+    `score` only describes the run; it never stops training or selects a model.
+    """
+
+    score: Callable[[nn.Module], float]
+    losses: list[float] = field(default_factory=list)
+    steps: list[int] = field(default_factory=list)
+    scores: list[float] = field(default_factory=list)
+
+    def check(self, model: nn.Module, step: int) -> None:
+        self.steps.append(step)
+        self.scores.append(self.score(model))
+        model.train()
 
 
 @dataclass(frozen=True)
@@ -53,8 +85,12 @@ def _dense(X: sp.csr_matrix) -> torch.Tensor:
     return torch.from_numpy(X.toarray())
 
 
-def train(model: BowMLP, X: sp.csr_matrix, y: np.ndarray, cfg: TrainConfig, seed: int, freeze_hidden: bool = False) -> BowMLP:
-    """Cross-entropy + Adam (L2 via weight_decay). Full batch when n <= batch_size, else shuffled minibatches."""
+def train(model: BowMLP, X: sp.csr_matrix, y: np.ndarray, cfg: TrainConfig, seed: int, freeze_hidden: bool = False,
+          trace: Trace | None = None) -> BowMLP:
+    """Cross-entropy + Adam (L2 via weight_decay). Full batch when n <= batch_size, else shuffled minibatches.
+
+    With `trace`, records the loss of every step and scores the model at `checkpoint_steps`.
+    """
     n = X.shape[0]
     if n == 0:
         return model
@@ -64,8 +100,12 @@ def train(model: BowMLP, X: sp.csr_matrix, y: np.ndarray, cfg: TrainConfig, seed
     rng = np.random.default_rng(seed)
     full = _dense(X) if n <= cfg.batch_size else None
     order, pos = rng.permutation(n), 0
+    total = cfg.steps(n)
+    checks = set(checkpoint_steps(total)) if trace is not None else set()
     model.train()
-    for _ in range(cfg.steps(n)):
+    if 0 in checks:
+        trace.check(model, 0)
+    for step in range(1, total + 1):
         if full is not None:
             xb, yb = full, yt
         else:
@@ -75,8 +115,13 @@ def train(model: BowMLP, X: sp.csr_matrix, y: np.ndarray, cfg: TrainConfig, seed
             pos += cfg.batch_size
             xb, yb = _dense(X[idx]), yt[idx]
         opt.zero_grad(set_to_none=True)
-        nn.functional.cross_entropy(model(xb), yb).backward()
+        loss = nn.functional.cross_entropy(model(xb), yb)
+        loss.backward()
         opt.step()
+        if trace is not None:
+            trace.losses.append(float(loss.detach()))
+            if step in checks:
+                trace.check(model, step)
     return model
 
 

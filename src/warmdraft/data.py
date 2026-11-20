@@ -2,7 +2,7 @@
 
 Every dataset loads as a `Split`: a train pool and a test set, each a DataFrame with
 columns `id` (stable string), `text` and `label` (int 0..C-1). Split membership for the
-non-official schemes is stored as ID lists under data/splits/, never as text.
+non-official schemes and the capped DBpedia split is stored as ID lists under data/splits/.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ SPLITS = ROOT / "data" / "splits"
 @dataclass(frozen=True)
 class Spec:
     repo: str
-    revision: str  # pinned commit sha, recorded 2026-11-20
+    revision: str  # pinned commit SHA
     files: tuple[str, ...]
     language: str
     label_names: tuple[str, ...]
@@ -83,6 +83,98 @@ SPECS: dict[str, Spec] = {
             "technology, internet, computing)."
         ),
     ),
+    "vsfc_topic": Spec(
+        repo="uitnlp/vietnamese_students_feedback",
+        revision="2d76906157232f87e9883fa37ebfc91ffdee1f83",
+        files=("default/train/0000.parquet", "default/test/0000.parquet"),
+        language="vi",
+        label_names=("lecturer", "training_program", "facility", "others"),
+        role="eval",
+        description=(
+            "Vietnamese student feedback about university courses. Class 'lecturer': the instructor or their "
+            "teaching; 'training_program': course content, curriculum or course organisation; 'facility': "
+            "classrooms, equipment or other physical resources; 'others': feedback outside these three topics."
+        ),
+    ),
+    "vsmec": Spec(
+        repo="ura-hcmut/UIT-VSMEC",
+        revision="ab642b189eff31fdb781cca7c4c34dee3ee0f1de",
+        files=("train.csv", "test.csv"),
+        language="vi",
+        label_names=("enjoyment", "sadness", "anger", "fear", "disgust", "surprise", "other"),
+        role="eval",
+        description=(
+            "Vietnamese social media comments classified by the emotion expressed. 'enjoyment' means pleasure "
+            "or amusement; 'sadness', sorrow or disappointment; 'anger', irritation or rage; 'fear', anxiety "
+            "or alarm; 'disgust', revulsion or strong aversion; 'surprise', astonishment at the unexpected; "
+            "'other', no identifiable emotion from these six."
+        ),
+    ),
+    "vihsd": Spec(
+        repo="ura-hcmut/UIT-ViHSD",
+        revision="16c4f67cf509d4f9f36ca5b63c5503c7c8830557",
+        files=("ViHSD_train.csv", "ViHSD_test.csv"),
+        language="vi",
+        label_names=("clean", "offensive", "hate"),
+        role="eval",
+        description=(
+            "Vietnamese social media comments. Class 'clean': neither offensive nor hateful; 'offensive': "
+            "insulting, abusive or profane language without a targeted hateful attack; 'hate': language that "
+            "attacks or demeans a targeted person or group."
+        ),
+    ),
+    "banking77": Spec(
+        repo="PolyAI/banking77",
+        revision="1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+        files=("data/train-00000-of-00001.parquet", "data/test-00000-of-00001.parquet"),
+        language="en",
+        label_names=(
+            "activate_my_card", "age_limit", "apple_pay_or_google_pay", "atm_support", "automatic_top_up",
+            "balance_not_updated_after_bank_transfer", "balance_not_updated_after_cheque_or_cash_deposit",
+            "beneficiary_not_allowed", "cancel_transfer", "card_about_to_expire", "card_acceptance", "card_arrival",
+            "card_delivery_estimate", "card_linking", "card_not_working", "card_payment_fee_charged",
+            "card_payment_not_recognised", "card_payment_wrong_exchange_rate", "card_swallowed",
+            "cash_withdrawal_charge", "cash_withdrawal_not_recognised", "change_pin", "compromised_card",
+            "contactless_not_working", "country_support", "declined_card_payment", "declined_cash_withdrawal",
+            "declined_transfer", "direct_debit_payment_not_recognised", "disposable_card_limits",
+            "edit_personal_details", "exchange_charge", "exchange_rate", "exchange_via_app", "extra_charge_on_statement",
+            "failed_transfer", "fiat_currency_support", "get_disposable_virtual_card", "get_physical_card",
+            "getting_spare_card", "getting_virtual_card", "lost_or_stolen_card", "lost_or_stolen_phone",
+            "order_physical_card", "passcode_forgotten", "pending_card_payment", "pending_cash_withdrawal",
+            "pending_top_up", "pending_transfer", "pin_blocked", "receiving_money", "Refund_not_showing_up",
+            "request_refund", "reverted_card_payment?", "supported_cards_and_currencies", "terminate_account",
+            "top_up_by_bank_transfer_charge", "top_up_by_card_charge", "top_up_by_cash_or_cheque", "top_up_failed",
+            "top_up_limits", "top_up_reverted", "topping_up_by_card", "transaction_charged_twice",
+            "transfer_fee_charged", "transfer_into_account", "transfer_not_received_by_recipient", "transfer_timing",
+            "unable_to_verify_identity", "verify_my_identity", "verify_source_of_funds", "verify_top_up",
+            "virtual_card_not_working", "visa_or_mastercard", "why_verify_identity", "wrong_amount_of_cash_received",
+            "wrong_exchange_rate_for_cash_withdrawal",
+        ),
+        role="eval",
+        description=(
+            "English customer-support messages sent to a digital bank's chat. The class names describe the "
+            "customer's intent; choose the one that most specifically describes their request or problem."
+        ),
+    ),
+    "dbpedia14": Spec(
+        repo="fancyzhx/dbpedia_14",
+        revision="9abd46cf7fc8b4c64290f26993c540b92aa145ac",
+        files=("dbpedia_14/train-00000-of-00001.parquet", "dbpedia_14/test-00000-of-00001.parquet"),
+        language="en",
+        label_names=("company", "educational_institution", "artist", "athlete", "office_holder",
+                     "mean_of_transportation", "building", "natural_place", "village", "animal",
+                     "plant", "album", "film", "written_work"),
+        role="eval",
+        description=(
+            "English encyclopedia titles and short descriptions. Classify the entity described: 'company' "
+            "(business organisation), 'educational_institution' (school or university), 'artist' (creator or "
+            "performer), 'athlete' (sportsperson), 'office_holder' (person holding public office), "
+            "'mean_of_transportation' (vehicle or transport type), 'building' (constructed structure), "
+            "'natural_place' (geographical feature), 'village' (settlement), 'animal' (animal species or "
+            "taxon), 'plant' (plant species or taxon), 'album' (recorded music release), 'film' (motion "
+            "picture), 'written_work' (book, publication or other literary work)."
+        ),
+    ),
     "en_sms": Spec(
         repo="ucirvine/sms_spam",
         revision="cae486f927c250fe1d4a5b55f11357964ed1646c",
@@ -97,8 +189,17 @@ SPECS: dict[str, Spec] = {
     ),
 }
 
-EVAL_DATASETS = ("vi_sms", "vi_ocd", "sst2", "ag_news")
+EVAL_DATASETS = ("vi_sms", "vi_ocd", "sst2", "ag_news", "vsfc_topic", "vsmec", "vihsd", "banking77", "dbpedia14")
 SCHEMES = {"vi_sms": ("official", "dedup_grouped", "heldout_batch")}
+
+# Official two-file splits with row-number IDs: source text and label columns.
+_OFFICIAL_COLUMNS = {
+    "ag_news": ("text", "label"),
+    "banking77": ("text", "label"),
+    "vsfc_topic": ("sentence", "topic"),
+    "vsmec": ("Sentence", "Emotion"),
+    "vihsd": ("free_text", "label_id"),
+}
 
 
 def raw_path(name: str, file: str) -> Path:
@@ -165,9 +266,29 @@ def _vi_ocd_frame(file: str) -> pd.DataFrame:
     })
 
 
-def _parquet_frame(name: str, file: str, text_col: str, prefix: str) -> pd.DataFrame:
+def _row_ids(prefix: str, n: int) -> list[str]:
+    return [f"{prefix}:{i}" for i in range(n)]
+
+
+def _labelled_frame(name: str, file: str, text_col: str, prefix: str, label_col: str = "label") -> pd.DataFrame:
     df = _read(name, file)
-    return pd.DataFrame({"id": [f"{prefix}:{i}" for i in range(len(df))], "text": df[text_col], "label": df["label"].astype(int)})
+    labels = df[label_col]
+    if name == "vsmec":
+        labels = labels.str.strip().str.lower().map({v: i for i, v in enumerate(SPECS[name].label_names)})
+    return pd.DataFrame({"id": _row_ids(prefix, len(df)), "text": df[text_col], "label": labels.astype(int)})
+
+
+def _dbpedia_split(name: str, scheme: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    frames = []
+    for prefix, file in zip(("train", "test"), SPECS[name].files, strict=True):
+        df = _read(name, file)
+        df["id"] = _row_ids(prefix, len(df))
+        frames.append(df)
+    train, test = _id_split(pd.concat(frames, ignore_index=True), name, scheme)
+    for df in (train, test):
+        df["text"] = (df.pop("title").str.strip() + ". " + df.pop("content").str.strip()).str.strip()
+        df["label"] = df["label"].astype(int)
+    return train[["id", "text", "label"]], test[["id", "text", "label"]]
 
 
 def _id_split(frame: pd.DataFrame, name: str, scheme: str) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -189,13 +310,16 @@ def load(name: str, scheme: str = "official") -> Split:
         train, test = _vi_ocd_frame("train.csv"), _vi_ocd_frame("test.csv")
     elif name == "sst2":
         # Test labels are hidden on the Hub, so the validation split is our test set.
-        train = _parquet_frame(name, spec.files[0], "sentence", "train")
-        test = _parquet_frame(name, spec.files[1], "sentence", "validation")
-    elif name == "ag_news":
-        train = _parquet_frame(name, spec.files[0], "text", "train")
-        test = _parquet_frame(name, spec.files[1], "text", "test")
+        train = _labelled_frame(name, spec.files[0], "sentence", "train")
+        test = _labelled_frame(name, spec.files[1], "sentence", "validation")
+    elif name in _OFFICIAL_COLUMNS:
+        text_col, label_col = _OFFICIAL_COLUMNS[name]
+        train = _labelled_frame(name, spec.files[0], text_col, "train", label_col)
+        test = _labelled_frame(name, spec.files[1], text_col, "test", label_col)
+    elif name == "dbpedia14":
+        train, test = _dbpedia_split(name, scheme)
     elif name == "en_sms":
-        frame = _parquet_frame(name, spec.files[0], "sms", "train")
+        frame = _labelled_frame(name, spec.files[0], "sms", "train")
         train, test = _id_split(frame, name, "tune")  # test = fixed dev split used only for tuning
     else:
         raise KeyError(name)

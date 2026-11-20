@@ -5,7 +5,8 @@
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p runs/replies
-declare -A TARGET=([AgNews]=ag_news [Sst2]=sst2 [ViOcd]=vi_ocd [ViSms]=vi_sms [ViSmsHeldoutBatch]=vi_sms__heldout_batch)
+declare -A TARGET=([AgNews]=ag_news [Sst2]=sst2 [ViOcd]=vi_ocd [ViSms]=vi_sms [ViSmsHeldoutBatch]=vi_sms__heldout_batch
+                   [VsfcTopic]=vsfc_topic [Vsmec]=vsmec [Vihsd]=vihsd [Banking77]=banking77 [Dbpedia14]=dbpedia14)
 for name in "$@"; do
   if [[ ! "$name" =~ ^(Direct|Label)(.+)([0-9])(Opus|Astra)S$ ]]; then echo "skip $name"; continue; fi
   kind="${BASH_REMATCH[1],,}"; target="${TARGET[${BASH_REMATCH[2]}]}"; k="${BASH_REMATCH[3]}"; llm="${BASH_REMATCH[4],,}"
