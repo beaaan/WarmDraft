@@ -202,15 +202,20 @@ def load(name: str, scheme: str = "official") -> Split:
     return Split(name, scheme, train.reset_index(drop=True), test.reset_index(drop=True), spec)
 
 
-def vocab_pool(name: str) -> list[str]:
-    """Unlabelled text the vocabulary is fitted on.
+def shared_pool(name: str) -> pd.DataFrame:
+    """Train rows (id, text) that are in the train pool under every split scheme of a dataset.
 
-    For vi_sms it is the messages that are in the train pool under all three schemes, so one
-    vocabulary (and one set of LLM writes) serves every split without any test text leaking in.
+    For vi_sms that is the intersection of the three schemes' train sets, so anything built
+    from it (vocabulary, LLM writes, the LLM-labelled pool) never touches any scheme's test set.
     """
     if name != "vi_sms":
-        return load(name).train["text"].tolist()
+        return load(name).train[["id", "text"]]
     splits = [load("vi_sms", s) for s in SCHEMES["vi_sms"]]
     common = set.intersection(*(set(s.train["id"]) for s in splits))
     train = splits[0].train
-    return train.loc[train["id"].isin(common), "text"].tolist()
+    return train.loc[train["id"].isin(common), ["id", "text"]].reset_index(drop=True)
+
+
+def vocab_pool(name: str) -> list[str]:
+    """Unlabelled text the vocabulary is fitted on (see shared_pool)."""
+    return shared_pool(name)["text"].tolist()

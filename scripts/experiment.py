@@ -1,12 +1,17 @@
 """Train the BoW MLP from every starting point and record test metrics.
 
 Arms (all share the model, the frozen TrainConfig and the paired label samples):
-  random       PyTorch default init
-  written      LLM-written weights, then full training
-  shuffled     written weights with vocabulary columns permuted within frequency bins
-  sign_only    written weights replaced by sign x mean magnitude
-  frozen_head  written first layer frozen, only the output layer trained
-Budget 0 evaluates the starting point without training.
+  random          PyTorch default init
+  written         LLM-written weights, then full training
+  shuffled        written weights with vocabulary columns permuted within frequency bins
+  sign_only       written weights replaced by sign x mean magnitude
+  frozen_head     written first layer frozen, only the output layer trained
+  pseudo          random init; trained on the LLM-labelled 500-text pool plus the human labels
+                  (human label wins on overlap); one run per labelling LLM
+  written_pseudo  written init + the same pool, labelled by the write's own LLM
+  select          rule S (docs/PREREG.md): 4-fold CV on the first 16 human labels picks written
+                  or random init, then trains on all `budget` labels; budgets >= 16 only
+Budget 0 evaluates the starting point without training (pseudo arms: pool only).
 
 Usage:
   python scripts/experiment.py --tag pilot --datasets vi_sms --schemes official \
@@ -22,7 +27,11 @@ import json
 from multiprocessing import Pool
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+import scipy.sparse as sp
+from sklearn.metrics import f1_score
+from sklearn.model_selection import StratifiedKFold
 
 from warmdraft import data, runner, writer
 from warmdraft.budgets import BUDGETS, SEEDS
@@ -30,8 +39,24 @@ from warmdraft.metrics import evaluate
 from warmdraft.model import predict_proba, random_init, train
 
 WRITES = data.ROOT / "writes"
-ARMS = ("random", "written", "shuffled", "sign_only", "frozen_head")
+LLM = data.ROOT / "llm"
+ARMS = ("random", "written", "shuffled", "sign_only", "frozen_head", "pseudo", "written_pseudo", "select")
+LABELERS = ("opus", "astra")
+SELECT_N = 16
 _CACHE: dict = {}
+
+
+def pool_labels(name: str, llm: str) -> dict[str, int]:
+    """LLM labels of the 500-text pool: {row id: class index}, from llm/<name>/label_*_<llm>.json."""
+    out: dict[str, int] = {}
+    for f in sorted(LLM.glob(f"{name}/label_*_{llm}.json")):
+        rec = json.loads(f.read_text(encoding="utf-8"))
+        if rec["status"] != "ok":
+            raise SystemExit(f"{f} is {rec['status']}: {rec.get('reason')}")
+        out.update(rec["labels"])
+    if not out:
+        raise SystemExit(f"no LLM pool labels for {name}/{llm}")
+    return out
 
 
 def write_files(name: str) -> list[Path]:
@@ -55,23 +80,70 @@ def _written(path: str, prep) -> writer.Written:
     return _CACHE[key]
 
 
+def _pool(prep, llm: str) -> tuple[np.ndarray, np.ndarray]:
+    """Train-row indices and LLM labels of the pool, in this split's row order."""
+    key = ("p", prep.name, prep.scheme, llm)
+    if key not in _CACHE:
+        labels = pool_labels(prep.name, llm)
+        pos = {i: k for k, i in enumerate(prep.ids_train)}
+        rows = np.array([pos[i] for i in labels], dtype=np.int64)
+        _CACHE[key] = (rows, np.array(list(labels.values()), dtype=np.int64))
+    return _CACHE[key]
+
+
+def _init(prep, write: str, seed: int, arm: str):
+    if not write:
+        return random_init(len(prep.vocab), prep.n_classes, seed)
+    w = _written(write, prep)
+    if arm == "shuffled":
+        w = writer.shuffled(w, prep.vocab, seed)
+    elif arm == "sign_only":
+        w = writer.sign_only(w)
+    return writer.build_model(w, seed)
+
+
+def _select_written(prep, write: str, idx: np.ndarray, seed: int, cfg) -> bool:
+    """Rule S: on the first SELECT_N labelled rows, stratified CV; True if the written start wins."""
+    first = idx[:SELECT_N]
+    y = prep.y_train[first]
+    k = min(4, int(np.bincount(y).min()))
+    if k < 2:
+        return False
+    scores = {False: [], True: []}
+    for tr, va in StratifiedKFold(k, shuffle=True, random_state=seed).split(first, y):
+        for use_written in (False, True):
+            model = _init(prep, write if use_written else "", seed, "written")
+            train(model, prep.X_train[first[tr]], y[tr], cfg, seed)
+            pred = predict_proba(model, prep.X_train[first[va]]).argmax(1)
+            scores[use_written].append(f1_score(y[va], pred, average="macro", zero_division=0))
+    return float(np.mean(scores[True])) > float(np.mean(scores[False]))
+
+
 def _job(args):
     name, scheme, arm, write, budget, seed, cfg = args
     prep = _prep(name, scheme)
-    if arm == "random":
-        model = random_init(len(prep.vocab), prep.n_classes, seed)
-    else:
-        w = _written(write, prep)
-        if arm == "shuffled":
-            w = writer.shuffled(w, prep.vocab, seed)
-        elif arm == "sign_only":
-            w = writer.sign_only(w)
-        model = writer.build_model(w, seed)
     idx = runner.labelled(prep, budget, seed)
-    if len(idx):
-        train(model, prep.X_train[idx], prep.y_train[idx], cfg, seed, freeze_hidden=arm == "frozen_head")
+    chosen = ""
+    if arm in ("pseudo", "written_pseudo"):
+        llm = write if arm == "pseudo" else Path(write).stem.split("_")[0]
+        model = _init(prep, "" if arm == "pseudo" else write, seed, arm)
+        rows, ylab = _pool(prep, llm)
+        keep = ~np.isin(rows, idx)  # human label wins where both exist
+        X = sp.vstack([prep.X_train[idx], prep.X_train[rows[keep]]]).tocsr()
+        y = np.concatenate([prep.y_train[idx], ylab[keep]])
+        train(model, X, y, cfg, seed)
+    else:
+        if arm == "select":
+            use = _select_written(prep, write, idx, seed, cfg)
+            chosen = "written" if use else "random"
+            model = _init(prep, write if use else "", seed, "written")
+        else:
+            model = _init(prep, "" if arm == "random" else write, seed, arm)
+        if len(idx):
+            train(model, prep.X_train[idx], prep.y_train[idx], cfg, seed, freeze_hidden=arm == "frozen_head")
     m = evaluate(prep.y_test, predict_proba(model, prep.X_test))
-    return {"dataset": name, "scheme": scheme, "arm": arm, "write": Path(write).stem if write else "",
+    label = write if arm == "pseudo" else (Path(write).stem if write else "")
+    return {"dataset": name, "scheme": scheme, "arm": arm, "write": label, "chosen": chosen,
             "budget": str(budget), "seed": seed, **m}
 
 
@@ -106,7 +178,13 @@ def main() -> None:
                     for arm in a.arms:
                         if arm == "random":
                             jobs.append((name, scheme, arm, "", b, s, cfg))
-                        elif not (arm == "frozen_head" and b == 0):  # identical to written at budget 0
+                        elif arm == "pseudo":
+                            jobs += [(name, scheme, arm, llm, b, s, cfg) for llm in LABELERS]
+                        elif arm == "frozen_head" and b == 0:  # identical to written at budget 0
+                            continue
+                        elif arm == "select" and (b == "all" or b < SELECT_N):
+                            continue  # rule S needs 16 labels; at "all" there is nothing to save
+                        else:
                             jobs += [(name, scheme, arm, f, b, s, cfg) for f in files]
     jobs.sort(key=lambda j: (j[0] != "ag_news", j[0] != "sst2", j[4] != "all"))
     print(f"{len(jobs)} runs on {runner.MAX_WORKERS} workers")

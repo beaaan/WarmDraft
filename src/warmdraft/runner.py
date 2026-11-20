@@ -45,10 +45,12 @@ class Prepared:
     T_test: sp.csr_matrix
     y_train: np.ndarray
     y_test: np.ndarray
+    ids_train: np.ndarray  # dataset row IDs, aligned with X_train rows
+    ids_test: np.ndarray
 
 
 def prepare(name: str, scheme: str = "official") -> Prepared:
-    path = CACHE / f"{name}__{scheme}.pkl"
+    path = CACHE / f"{name}__{scheme}.v2.pkl"
     if path.exists():
         return pickle.loads(path.read_bytes())
     split = data.load(name, scheme)
@@ -61,6 +63,7 @@ def prepare(name: str, scheme: str = "official") -> Prepared:
         featurise(tr, vocab), featurise(te, vocab),
         tfidf.transform(tr).tocsr(), tfidf.transform(te).tocsr(),
         split.train["label"].to_numpy(), split.test["label"].to_numpy(),
+        split.train["id"].to_numpy(), split.test["id"].to_numpy(),
     )
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(pickle.dumps(prep))
