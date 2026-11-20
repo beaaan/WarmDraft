@@ -1,0 +1,37 @@
+{
+ "dataset": "vi_sms",
+ "llm": "opus",
+ "k": 3,
+ "agent": "WriteViSmsOpus3",
+ "transcript": "history://WriteViSmsOpus3",
+ "saved": "2026-11-20T22:47:08",
+ "cost_usd": null,
+ "note": "transcript: 1 tool call(s)",
+ "reply": "{\"hidden_units\":[\n{\"name\":\"otp_code\",\"bias\":0.0,\"weights\":{\"otp\":2.0,\"ma otp\":2.0,\"otp <num>\":1.5,\"<num> hieu\":1.0,\"hieu luc\":1.2,\"luc <time>\":1.0}},\n{\"name\":\"bank_transfer_notice\",\"bias\":0.0,\"weights\":{\"so tien\":1.2,\"tien <money>\":1.0,\"den tk\":1.2,\"tk nguoi\":1.2,\"nguoi nhan\":1.0,\"chuyen tien\":1.0,\"hien chuyen\":1.0,\"<money> ma\":1.0}},\n{\"name\":\"carrier_data_notice\",\"bias\":0.0,\"weights\":{\"data\":1.0,\"mb data\":1.2,\"<num> mb\":1.0,\"<num> gb\":1.0,\"gb\":0.8,\"data <time>\":1.2,\"gói cước\":1.0,\"cuoc <money>\":1.0}},\n{\"name\":\"lawful_ad_optout\",\"bias\":0.0,\"weights\":{\"từ chối\":1.5,\"chối qc\":1.5,\"qc soạn\":1.5,\"soạn tc\":1.5,\"tc <num>\":1.2,\"<qc>\":1.0,\"qc\":1.0}},\n{\"name\":\"carrier_brand\",\"bias\":0.0,\"weights\":{\"viettel\":1.5,\"vinaphone\":1.5,\"cskh\":1.0,\"cskh <number>\":1.0,\"<time> cskh\":1.0,\"thue bao\":0.8}},\n{\"name\":\"polite_service\",\"bias\":0.0,\"weights\":{\"quy khach\":0.8,\"quý khách\":0.8,\"tran trong\":1.0,\"trân trọng\":1.0,\"dich vu\":0.6,\"dang thuc\":0.8,\"khach dang\":0.8}},\n{\"name\":\"suspicious_link\",\"bias\":0.0,\"weights\":{\"<url>\":1.2,\"link\":1.8,\"truy cap\":1.0,\"truy cập\":1.0,\"tại <url>\":0.6,\"tai <url>\":0.6}},\n{\"name\":\"prize_gift\",\"bias\":0.0,\"weights\":{\"quà\":1.5,\"tặng\":1.2,\"tang\":1.2,\"trúng\":0,\"hội\":0.5,\"tham gia\":1.0,\"nhất\":0.6}},\n{\"name\":\"account_locked_scam\",\"bias\":0.0,\"weights\":{\"bị\":1.2,\"tài khoản\":0.8,\"tai khoan\":0.8,\"xac\":1.0,\"cập\":0.8,\"cap\":0.8,\"hết\":0.6,\"hạn\":0.6}},\n{\"name\":\"loan_money_fast\",\"bias\":0.0,\"weights\":{\"tien nhanh\":1.8,\"nhanh <num>\":1.5,\"nhanh\":1.0,\"tiền\":0.8,\"nạp\":0.5,\"lh\":0.8,\"lh <num>\":1.0}},\n{\"name\":\"job_earn\",\"bias\":0.0,\"weights\":{\"công\":0.8,\"cong\":0.8,\"nam\":0.5,\"thu\":0.6,\"hoac\":0.5,\"liên\":0.8,\"k\":0.8}},\n{\"name\":\"promo_free\",\"bias\":0.0,\"weights\":{\"miễn phí\":1.2,\"mien phi\":1.2,\"ưu đãi\":1.0,\"uu dai\":1.0,\"khuyến\":1.0,\"cao\":0.6}},\n{\"name\":\"call_contact\",\"bias\":0.0,\"weights\":{\"gọi\":1.0,\"điện\":0.8,\"thoại\":0.8,\"liên\":0.8,\"<phone>\":0,\"lh <number>\":1.0}},\n{\"name\":\"unaccented_text\",\"bias\":0.0,\"weights\":{\"ban\":0.8,\"cua ban\":1.0,\"duoc\":0.6,\"khong\":0.6,\"vui long\":0.8,\"de dang\":1.0}},\n{\"name\":\"sms_subscription\",\"bias\":0.0,\"weights\":{\"soan\":1.0,\"gui <num>\":1.2,\"<num> gui\":1.0,\"gửi <num>\":1.2,\"dang ky\":1.0,\"đăng ký\":1.0,\"gia hạn\":0.8}},\n{\"name\":\"bank_balance_terms\",\"bias\":0.0,\"weights\":{\"tk\":1.0,\"thẻ\":1.0,\"<money> <time>\":1.2,\"giao\":1.0,\"<date>\":0.6,\"<money> <num>\":0.8}}\n],\n\"output\":{\"bias\":{\"ham\":0.3,\"spam_or_scam\":-0.3},\n\"weights\":{\n\"ham\":[2.0,2.0,1.5,1.5,1.2,1.0,-1.0,-1.5,-1.5,-2.0,-1.2,-0.3,-0.5,-0.5,1.0,1.2],\n\"spam_or_scam\":[-2.0,-1.5,-1.0,-1.2,-1.0,-0.5,1.8,2.0,2.0,2.2,1.5,0.5,1.0,0.8,-0.5,-0.8]}}}",
+ "status": "ok",
+ "unit_names": [
+  "otp_code",
+  "bank_transfer_notice",
+  "carrier_data_notice",
+  "lawful_ad_optout",
+  "carrier_brand",
+  "polite_service",
+  "suspicious_link",
+  "prize_gift",
+  "account_locked_scam",
+  "loan_money_fast",
+  "job_earn",
+  "promo_free",
+  "call_contact",
+  "unaccented_text",
+  "sms_subscription",
+  "bank_balance_terms"
+ ],
+ "n_written": 106,
+ "n_unknown_terms": 1,
+ "unknown_terms": [
+  "<phone>"
+ ],
+ "terms_touched": 105,
+ "mean_abs_weight": 1.0028302669525146
+}

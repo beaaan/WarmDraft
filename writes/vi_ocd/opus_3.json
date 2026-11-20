@@ -1,0 +1,38 @@
+{
+ "dataset": "vi_ocd",
+ "llm": "opus",
+ "k": 3,
+ "agent": "WriteViOcdOpus3",
+ "transcript": "history://WriteViOcdOpus3",
+ "saved": "2026-11-20T22:47:17",
+ "cost_usd": null,
+ "note": "transcript: 1 tool call(s)",
+ "reply": "{\"hidden_units\":[\n{\"name\":\"defect_error\",\"bias\":0.0,\"weights\":{\"lỗi\":2.0,\"bị\":1.5,\"hỏng\":2.0,\"tệ\":2.0,\"khó\":1.0,\"mất\":1.0}},\n{\"name\":\"negation_not\",\"bias\":0.0,\"weights\":{\"không được\":1.5,\"không thể\":1.5,\"không có\":0.8,\"chưa\":1.0,\"mà không\":1.2}},\n{\"name\":\"disappointment\",\"bias\":0.0,\"weights\":{\"thất vọng\":2.5,\"vọng\":1.5,\"chán\":2.0,\"tệ\":1.5,\"kém\":2.0}},\n{\"name\":\"contrast_but\",\"bias\":0.0,\"weights\":{\"nhưng\":1.2,\"hơi\":1.0,\"mà\":0.5,\"lại\":0.6}},\n{\"name\":\"praise_quality\",\"bias\":0.0,\"weights\":{\"đẹp\":1.5,\"tốt\":1.5,\"rất tốt\":2.0,\"chất lượng\":0.8,\"tuyệt\":2.0,\"ok\":1.0,\"ổn\":1.0}},\n{\"name\":\"satisfaction_thanks\",\"bias\":0.0,\"weights\":{\"hài lòng\":2.0,\"cảm ơn\":1.2,\"thích\":1.5,\"ủng hộ\":1.5,\"vui\":1.2,\"yêu\":1.2}},\n{\"name\":\"fast_delivery\",\"bias\":0.0,\"weights\":{\"giao hàng\":0.8,\"hàng nhanh\":2.0,\"nhanh\":1.2,\"đóng gói\":1.2,\"cẩn thận\":1.5}},\n{\"name\":\"shop_template_review\",\"bias\":0.0,\"weights\":{\"đầy đủ\":1.5,\"bài đánh\":1.5,\"giá đầy\":1.5,\"star\":0.8,\"<num> star\":1.0}},\n{\"name\":\"app_update_problem\",\"bias\":0.0,\"weights\":{\"cập nhật\":1.2,\"tải\":0.8,\"đăng\":0.8,\"nhập\":1.0,\"tài khoản\":1.2,\"admin\":1.0}},\n{\"name\":\"request_fix\",\"bias\":0.0,\"weights\":{\"mong\":1.0,\"sửa\":1.5,\"admin\":1.0,\"giúp\":1.0,\"xem\":0.5,\"sao\":0.8}},\n{\"name\":\"money_loss\",\"bias\":0.0,\"weights\":{\"tiền\":1.2,\"mất\":1.2,\"nạp\":1.5,\"trừ\":1.5}},\n{\"name\":\"wrong_item_size\",\"bias\":0.0,\"weights\":{\"không giống\":2.0,\"giống\":0.5,\"sai\":2.0,\"cỡ\":0.8,\"nhỏ\":0.8,\"rộng\":0.8}},\n{\"name\":\"slow_service\",\"bias\":0.0,\"weights\":{\"lâu\":1.5,\"chậm\":2.0,\"phản hồi\":1.0,\"nhắn\":0.8,\"mãi\":1.5}},\n{\"name\":\"game_fun\",\"bias\":0.0,\"weights\":{\"rất hay\":2.0,\"hay\":1.0,\"game này\":0.8,\"chơi\":0.5,\"tuyệt\":1.0}},\n{\"name\":\"quality_bad_material\",\"bias\":0.0,\"weights\":{\"mỏng\":1.5,\"vải\":0.5,\"phai\":1.5,\"rách\":2.0,\"bung\":2.0,\"xấu\":2.0}},\n{\"name\":\"recommend_positive\",\"bias\":0.0,\"weights\":{\"nên mua\":2.0,\"mọi người\":0.8,\"đáng\":1.2,\"rẻ\":1.0,\"giá\":0.3}}\n],\n\"output\":{\"bias\":{\"non_complaint\":0.2,\"complaint\":-0.2},\n\"weights\":{\"non_complaint\":[-1.5,-1.0,-2.0,-0.6,1.5,1.8,1.2,1.2,-0.8,-0.8,-1.0,-1.5,-1.2,1.5,-1.5,1.5],\n\"complaint\":[1.5,1.0,2.0,0.6,-1.5,-1.8,-1.2,-1.2,0.8,0.8,1.0,1.5,1.2,-1.5,1.5,-1.5]}}}",
+ "status": "ok",
+ "unit_names": [
+  "defect_error",
+  "negation_not",
+  "disappointment",
+  "contrast_but",
+  "praise_quality",
+  "satisfaction_thanks",
+  "fast_delivery",
+  "shop_template_review",
+  "app_update_problem",
+  "request_fix",
+  "money_loss",
+  "wrong_item_size",
+  "slow_service",
+  "game_fun",
+  "quality_bad_material",
+  "recommend_positive"
+ ],
+ "n_written": 84,
+ "n_unknown_terms": 2,
+ "unknown_terms": [
+  "hỏng",
+  "phai"
+ ],
+ "terms_touched": 80,
+ "mean_abs_weight": 1.2761904001235962
+}

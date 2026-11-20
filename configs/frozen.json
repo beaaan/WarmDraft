@@ -1,0 +1,20 @@
+{
+ "mlp": {
+  "lr": 0.003,
+  "weight_decay": 0.0001,
+  "min_steps": 30,
+  "epochs": 5,
+  "batch_size": 256
+ },
+ "lr": {
+  "C": 10000.0,
+  "class_weight": "balanced"
+ },
+ "nb_alpha": 0.01,
+ "selection": "mean dev macro-F1 over budgets 16/64/256/all x seeds 0-4 on en_sms/tune",
+ "scores": {
+  "mlp": 0.8395,
+  "lr": 0.7309,
+  "nb": 0.9002
+ }
+}

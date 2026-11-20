@@ -1,0 +1,37 @@
+{
+ "dataset": "vi_sms",
+ "llm": "astra",
+ "k": 2,
+ "agent": "WriteViSmsAstra2",
+ "transcript": "history://WriteViSmsAstra2",
+ "saved": "2026-11-20T22:48:28",
+ "cost_usd": null,
+ "note": "transcript: 1 tool call(s)",
+ "reply": "{\n  \"hidden_units\": [\n    {\"name\":\"transaction_otp\",\"bias\":-0.35,\"weights\":{\"otp\":1.05,\"ma otp\":0.95,\"otp <num>\":1.1,\"hieu luc\":0.85,\"<num> hieu\":0.55,\"luc <time>\":0.45,\"dang thuc\":0.55,\"khach dang\":0.35,\"<url>\":-1.45,\"link\":-0.9}},\n    {\"name\":\"transfer_receipt\",\"bias\":-0.45,\"weights\":{\"nguoi nhan\":1.05,\"nhan <name>\":1.05,\"<name> so\":0.85,\"tk nguoi\":1.2,\"den tk\":1.1,\"so tien\":0.6,\"tien <money>\":0.55,\"hien chuyen\":0.85,\"tien nhanh\":0.4,\"<money> tran\":0.75,\"<money> <time>\":0.7,\"<url>\":-1.0}},\n    {\"name\":\"carrier_usage\",\"bias\":-0.5,\"weights\":{\"data\":0.45,\"gb\":0.55,\"<num> mb\":0.8,\"mb data\":0.75,\"data <time>\":0.95,\"cuoc <money>\":1.05,\"thue bao\":0.4,\"<tb>\":1.05,\"bao <number>\":0.5,\"viettel\":0.35,\"vinaphone\":0.45,\"gói cước\":0.65,\"gia hạn\":0.55,\"cước\":0.35}},\n    {\"name\":\"shortcode_subscription\",\"bias\":-0.55,\"weights\":{\"soan\":0.45,\"soạn\":0.45,\"gui <num>\":0.85,\"gửi <num>\":0.85,\"gui <number>\":0.8,\"<num> gui\":0.6,\"<num> gửi\":0.6,\"<number> soan\":0.65,\"dang ky\":0.35,\"đăng ký\":0.35,\"gói\":0.4,\"dich vu\":0.3,\"link\":-0.65}},\n    {\"name\":\"advertising_disclosure\",\"bias\":-0.15,\"weights\":{\"<qc>\":2.0,\"qc\":1.2,\"từ chối\":0.9,\"chối qc\":1.4,\"soạn tc\":1.3,\"qc soạn\":1.3,\"tc <num>\":1.25,\"tc\":0.45}},\n    {\"name\":\"official_service_footer\",\"bias\":-0.6,\"weights\":{\"cskh\":0.8,\"cskh <number>\":1.1,\"<time> cskh\":1.05,\"tran trong\":0.65,\"trân trọng\":0.65,\"tiết lh\":0.55,\"lh <num>\":0.25,\"lh <number>\":0.2,\"chi tiết\":0.25,\"quy khach\":0.25,\"quý khách\":0.25}},\n    {\"name\":\"carrier_promotion\",\"bias\":-0.8,\"weights\":{\"nạp\":0.75,\"thẻ\":0.25,\"khuyến\":0.7,\"tặng\":0.4,\"ưu đãi\":0.4,\"miễn phí\":0.35,\"viettel\":0.65,\"vinaphone\":0.65,\"tb\":0.5,\"data\":0.55,\"gói\":0.45,\"<num> gb\":0.55,\"uu dai\":0.3,\"mien phi\":0.3}},\n    {\"name\":\"personal_conversation\",\"bias\":-0.85,\"weights\":{\"k\":0.85,\"bạn\":0.25,\"moi\":0.2,\"nha\":0.45,\"choi\":0.4,\"này\":0.2,\"với\":0.25,\"n ay\":0.0,\"<url>\":-1.3,\"<money>\":-0.55,\"link\":-0.8}},\n    {\"name\":\"external_link\",\"bias\":-0.25,\"weights\":{\"<url>\":1.15,\"link\":1.1,\"tại <url>\":0.3,\"tai <url>\":0.3,\"truy cập\":0.45,\"truy cap\":0.45,\"cskh\":-0.7,\"<qc>\":-1.8,\"qc\":-1.05,\"soạn tc\":-1.1,\"vinaphone\":-0.55,\"data\":-0.4}},\n    {\"name\":\"account_verification_lure\",\"bias\":-0.95,\"weights\":{\"tài khoản\":0.85,\"tai khoan\":0.85,\"bị\":0.75,\"bảo\":0.4,\"thông tin\":0.5,\"xac\":0.55,\"cần\":0.4,\"cấp\":0.25,\"<url>\":0.8,\"link\":0.75,\"otp <num>\":-1.55,\"nguoi nhan\":-1.0,\"<money> <time>\":-0.8,\"hieu luc\":-0.95}},\n    {\"name\":\"prize_redemption\",\"bias\":-0.95,\"weights\":{\"quà\":1.05,\"trị\":0.45,\"nhận\":0.45,\"nhan\":0.3,\"của bạn\":0.3,\"may\":0.35,\"<money>\":0.3,\"<url>\":0.55,\"link\":0.55,\"ngay\":0.2,\"khuyến\":-0.45,\"qc\":-1.15,\"<qc>\":-1.5,\"soạn\":-0.45,\"cskh\":-0.55}},\n    {\"name\":\"money_offer\",\"bias\":-1.0,\"weights\":{\"tiền\":0.45,\"tien\":0.35,\"cao\":0.7,\"nhanh\":0.35,\"<money>\":0.4,\"chỉ\":0.3,\"phí\":0.2,\"lh\":0.4,\"liên\":0.3,\"<url>\":0.55,\"so tien\":-0.9,\"ma otp\":-1.25,\"cuoc <money>\":-0.95,\"cskh\":-0.65,\"qc\":-0.85}},\n    {\"name\":\"recruitment_pitch\",\"bias\":-1.0,\"weights\":{\"công\":0.55,\"ngày\":0.25,\"cao\":0.75,\"thu\":0.3,\"hội\":0.35,\"tham gia\":0.45,\"liên\":0.4,\"hệ\":0.3,\"<money>\":0.45,\"<url>\":0.3,\"cskh\":-0.65,\"qc\":-0.85,\"<qc>\":-1.25}},\n    {\"name\":\"impersonation_pressure\",\"bias\":-1.0,\"weights\":{\"bị\":1.05,\"sẽ\":0.45,\"cần\":0.45,\"ngay\":0.25,\"hạn\":0.3,\"thông báo\":0.25,\"quý khách\":0.15,\"thông tin\":0.35,\"truy cập\":0.45,\"<url>\":0.5,\"gia hạn\":-0.85,\"gói\":-0.6,\"cước\":-0.55}},\n    {\"name\":\"gaming_invitation\",\"bias\":-0.95,\"weights\":{\"choi\":0.8,\"tham gia\":0.55,\"nạp\":0.35,\"nhận\":0.3,\"tặng\":0.3,\"<money>\":0.4,\"<url>\":0.55,\"link\":0.45,\"<qc>\":-1.35,\"qc\":-1.0,\"data\":-0.65,\"vinaphone\":-0.65}},\n    {\"name\":\"unsolicited_contact\",\"bias\":-0.95,\"weights\":{\"lh\":0.65,\"lh <number>\":0.3,\"liên\":0.35,\"hệ\":0.35,\"nhắn\":0.4,\"gọi\":0.3,\"<number>\":0.25,\"nhanh\":0.25,\"<money>\":0.3,\"link\":0.6,\"cskh\":-1.1,\"chi tiết\":-0.55,\"tiết lh\":-0.9,\"<qc>\":-1.25,\"qc\":-0.85}}\n  ],\n  \"output\":{\"bias\":{\"ham\":0.16,\"spam_or_scam\":-0.16},\"weights\":{\"ham\":[0.8,0.65,0.6,0.6,0.9,0.55,0.43,0.3,-0.65,-0.68,-0.54,-0.49,-0.44,-0.54,-0.5,-0.4],\"spam_or_scam\":[-0.8,-0.65,-0.6,-0.6,-0.9,-0.55,-0.43,-0.3,0.65,0.68,0.54,0.49,0.44,0.54,0.5,0.4]}}\n}",
+ "status": "ok",
+ "unit_names": [
+  "transaction_otp",
+  "transfer_receipt",
+  "carrier_usage",
+  "shortcode_subscription",
+  "advertising_disclosure",
+  "official_service_footer",
+  "carrier_promotion",
+  "personal_conversation",
+  "external_link",
+  "account_verification_lure",
+  "prize_redemption",
+  "money_offer",
+  "recruitment_pitch",
+  "impersonation_pressure",
+  "gaming_invitation",
+  "unsolicited_contact"
+ ],
+ "n_written": 201,
+ "n_unknown_terms": 1,
+ "unknown_terms": [
+  "n ay"
+ ],
+ "terms_touched": 123,
+ "mean_abs_weight": 0.6370646953582764
+}
