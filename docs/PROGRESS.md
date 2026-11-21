@@ -161,7 +161,7 @@ New sets, all on official splits: VSFC topic (VI, 4 classes), VSMEC emotion (VI,
 
 ## Part 3: tests proposed by outside reviewers (Nov 21; rules in `docs/PREREG.md` part 3, results in `reports/prospective.md`)
 
-GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claims that could fail. The rules were registered before any of these runs, and all 10 verdicts are reported: 8 passed, 2 failed.
+GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claims that could fail. The rules were registered before any of these runs, and all 11 verdicts are reported: 8 passed, 3 failed.
 
 | Test | Claim | Verdict | Key numbers |
 |---|---|---|---|
@@ -175,6 +175,7 @@ GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claim
 | T6 | Written network is more than an additive keyword table | ❌ | pooled +0.0115 < 0.015. Non-additive only on Banking77 (+0.033) and ViHSD (+0.018); elsewhere the network acts like a weighted keyword list |
 | T7 | Training learns useful links the writer never wrote | ✅ | +0.021 AG News, +0.031 Banking77, +0.013 VSFC |
 | T8 | All-label ensemble with written starts beats all-random | ❌ | 0 of 9 panels better; VI SMS worse (−0.017). At 64 labels, averaging the 6 writes helps on 7 of 9 (+0.014 to +0.048) |
+| T9 | Zero-label written model beats few-shot fine-tuned encoders (DistilBERT / PhoBERT-base-v2) at 16 and 64 labels | ❌ (16: 7 of 9 ✓; 64: 4 of 9, needed 5) | At 16 labels it wins on all except VI SMS (−0.16) and ViOCD (tie). At 64 it still wins on Banking77 (+0.47), VSFC (+0.18), VSMEC (+0.11) and ViHSD (+0.10). The encoder overtakes it at 64 on AG News, SST-2, ViOCD and DBpedia (0.949 vs 0.887), and at 256 on VSFC (and, not significantly, VSMEC: 0.403 vs 0.398). It never does on ViHSD or Banking77 within 256 |
 
 **What it changes:**
 - **Defensible now:** the low-label gain is not an artefact of an undertrained or untuned baseline (T4, T4b), not class-name string matching (T2), and holds against TF-IDF on the new datasets (T5, T5b).
@@ -183,6 +184,7 @@ GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claim
   - The cost multipliers (610×, 541×, …) are mostly grid artefacts; quote the T1 ratios instead.
   - "The network does more than keywords" is not supported at zero labels (T6).
   - "A better final model via ensembles" is still not supported (T8).
+- **Against pretrained encoders (T9):** the written draft's niche is ≤ 16 labels, many-class tasks, and Vietnamese tasks with implicit cues. There it beats a fine-tuned 66–135M-parameter encoder using a 2,000-word bag-of-words MLP on CPU. With 64+ labels the encoder wins on most English sets and the easier Vietnamese ones. PhoBERT used `pyvi` segmentation, not VnCoreNLP, which may understate it slightly.
 
 ## Process notes
 
@@ -202,7 +204,7 @@ GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claim
 - **Tier 2/3 work still to do:**
   - ~~pseudo-label baseline at equal API cost~~ and ~~the LLM classifying directly~~: done (above);
   - prior-regularisation experiment;
-  - PhoBERT / DistilBERT few-shot (GPU; R2 proposed a design, listed as not run in PREREG part 3);
+  - ~~PhoBERT / DistilBERT few-shot~~: done (T9 above);
   - fresh post-registration news set (R2) and prospective SMS collection (R1);
   - tokenisation and robustness ablations;
   - error analysis;

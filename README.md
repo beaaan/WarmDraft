@@ -31,6 +31,7 @@ Grids run in worker processes. Each worker imports CUDA PyTorch, which reserves 
 | Training dynamics (loss + checkpointed F1) | `uv run python scripts/experiment.py --tag dynamics --arms random written --budgets 16 64 256 all --trace`, then `uv run python scripts/dynamics.py` | `results/dynamics*.csv`, `reports/dynamics.md` |
 | Five harder datasets: P1/P2 + curves | `uv run python scripts/experiment.py --tag main_ext --datasets vsfc_topic vsmec vihsd banking77 dbpedia14`, then `uv run python scripts/extension.py` | `results/main_ext.csv`, `reports/extension.md` |
 | Part 3: prospective tests T1–T8 from outside reviewers | `bash scripts/p3_queue.sh`, `uv run python scripts/keyword_probe.py`, then `uv run python scripts/prospective.py` | `results/p3_*.csv`, `reports/prospective.md` |
+| Few-shot encoders (T9; GPU, one job) | `uv run python scripts/encoders.py`, then `uv run python scripts/prospective.py` | `results/encoders.csv`, `reports/prospective.md` |
 
 Raw dataset files download to `data/raw/` (git-ignored) at pinned Hugging Face revisions. Split files store IDs only, never text.
 

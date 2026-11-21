@@ -355,6 +355,39 @@ def t8() -> tuple[str, list[str]]:
     return verdict(ok), out
 
 
+# --------------------------------------------------------------------------- T9
+
+
+def t9() -> tuple[str, list[str]]:
+    enc = load("encoders").set_index(["dataset", "budget", "seed"]).macro_f1.sort_index()
+    w = per_seed(load("main", "main_ext").query("arm == 'written' and scheme == 'official' and seed < 5"))
+    rows, cross_rows, n16, n64 = [], [], 0, 0
+    for name in data.EVAL_DATASETS:
+        w0 = w.loc[(name, "official", "written", "0")]
+        cross = "> 256"
+        for b in ("16", "64", "256"):
+            eb = enc.loc[(name, b)]
+            m, lo, _, txt = ci_text((w0 - eb).to_numpy())
+            wb = w.loc[(name, "official", "written", b)]
+            n16 += b == "16" and lo > 0
+            n64 += b == "64" and lo > 0
+            if cross == "> 256" and eb.mean() > w0.mean():
+                cross = b
+            rows.append({"dataset": name, "budget": b, "encoder F1": f"{eb.mean():.3f}", "written@0": f"{w0.mean():.3f}",
+                         "written@0 − encoder": txt, "written@b": f"{wb.mean():.3f}",
+                         "written@b − encoder": ci_text((wb - eb).to_numpy())[3]})
+        cross_rows.append({"dataset": name, "first budget where the encoder beats written@0": cross})
+    ok = n16 >= 7 and n64 >= 5
+    out = ["## T9. Zero-label written model vs few-shot fine-tuned encoders (R2)", "",
+           "DistilBERT (English) and PhoBERT-base-v2 (Vietnamese, `pyvi` segmentation); fixed recipe in `docs/PREREG.md`; "
+           "seeds 0–4 on the same label samples. 95% seed CI.", "",
+           "Pass rule: written@0 − encoder@b has CI > 0 on ≥ 7 of 9 datasets at 16 labels and ≥ 5 of 9 at 64.", "",
+           pd.DataFrame(rows).to_markdown(index=False), "",
+           pd.DataFrame(cross_rows).to_markdown(index=False), "",
+           f"Verdict: {verdict(ok)} (CI > 0 at 16: {n16} of 9; at 64: {n64} of 9)", ""]
+    return verdict(ok), out
+
+
 TESTS = {
     "T1": ("Random start reaches T90 by 2,048 labels (cost ratios partly grid artefacts)", t1),
     "T2": ("Written start beats a class-name-only start", t2),
@@ -366,6 +399,7 @@ TESTS = {
     "T6": ("Written network is more than an additive keyword table", t6),
     "T7": ("Supervision teaches useful links the writer never wrote", t7),
     "T8": ("Mixing written starts into an all-label ensemble beats an all-random ensemble", t8),
+    "T9": ("Zero-label written model beats few-shot fine-tuned encoders (16 and 64 labels)", t9),
 }
 
 

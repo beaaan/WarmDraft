@@ -173,3 +173,27 @@ They stay team items and are not scored here.
   - Passed: T1, T2, T3, T4, T4b, T5, T5b, T7.
   - Failed: T6 (pooled gain +0.0115 < 0.015) and T8 (0 of 9 panels with CI > 0; VI SMS CI < 0).
 - **2026-11-21, after T1 (descriptive, post hoc):** the cost-ratio numbers implied by the measured T1 crossings were added to the "Limits" list in `reports/economics.md`. The registered headline table is unchanged.
+
+## T9: few-shot fine-tuned encoders (registered 2026-11-21, before any encoder run)
+
+R2 proposed this test; it was listed above as not run. The rule below is R2's, with the changes marked.
+
+- **Models:**
+  - `distilbert/distilbert-base-uncased` for the English sets (SST-2, AG News, Banking77, DBpedia14).
+  - `vinai/phobert-base-v2` for the Vietnamese sets (VI SMS, ViOCD, VSFC topic, VSMEC, ViHSD).
+  - PhoBERT expects word-segmented input. The official segmenter (VnCoreNLP) needs Java, which is not installed, so texts are segmented with `pyvi`. This is a known mismatch that may cost PhoBERT a little accuracy, and it is stated in the report.
+  - Input is the raw text, truncated to 128 tokens.
+- **Runs:**
+  - The 9 official splits, budgets 16, 64 and 256, seeds 0–4.
+  - Each run uses the same nested label sample as every other arm (`runner.labelled`).
+- **Fixed recipe, not tuned:**
+  - AdamW, lr 2e-5, weight decay 0.01, batch 16, fp16 autocast.
+  - Linear decay with 10% warm-up; the final weights are used. There is no dev set and no early stopping.
+  - **Change from R2:** steps = max(20 epochs, 200 steps). R2's 20 epochs would give only 20 steps at 16 labels, so the floor is added to favour the encoder.
+- **Pass rule (R2):** compare the zero-label written model (mean over writes) with encoder@b on the same seed, using a 95% seed-bootstrap CI.
+  - Passes if the CI > 0 at b = 16 on at least 7 of 9 datasets, and at b = 64 on at least 5 of 9.
+  - The crossover budget per dataset (the first budget where the encoder's mean beats written@0) is reported either way.
+- **Secondary, descriptive:** the written start trained at the same budget (`main`/`main_ext`, seeds 0–4) minus encoder@b.
+- **2026-11-21, after the encoder runs:** T9 scored exactly as registered. **FAIL**:
+  - at 16 labels the CI is > 0 on 7 of 9 datasets (the 16-label condition holds);
+  - at 64 labels it is > 0 on only 4 of 9 (the pass needs 5).

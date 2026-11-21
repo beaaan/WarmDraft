@@ -2,18 +2,19 @@
 
 Rules registered in `docs/PREREG.md` (part 3) before any of these runs. Every verdict is reported.
 
-| test   | claim                                                                         | verdict   |
-|:-------|:------------------------------------------------------------------------------|:----------|
-| T1     | Random start reaches T90 by 2,048 labels (cost ratios partly grid artefacts)  | **PASS**  |
-| T2     | Written start beats a class-name-only start                                   | **PASS**  |
-| T3     | A gentle schedule lets labels improve on the draft                            | **PASS**  |
-| T4     | Untuned written start beats the best-tuned random start (15 cells)            | **PASS**  |
-| T4b    | Low-label gain survives up to 16× more optimisation for random                | **PASS**  |
-| T5     | Written start beats TF-IDF over 8–512 labels on the new datasets              | **PASS**  |
-| T5b    | Written start beats both TF-IDF models at 256 labels                          | **PASS**  |
-| T6     | Written network is more than an additive keyword table                        | **FAIL**  |
-| T7     | Supervision teaches useful links the writer never wrote                       | **PASS**  |
-| T8     | Mixing written starts into an all-label ensemble beats an all-random ensemble | **FAIL**  |
+| test   | claim                                                                          | verdict   |
+|:-------|:-------------------------------------------------------------------------------|:----------|
+| T1     | Random start reaches T90 by 2,048 labels (cost ratios partly grid artefacts)   | **PASS**  |
+| T2     | Written start beats a class-name-only start                                    | **PASS**  |
+| T3     | A gentle schedule lets labels improve on the draft                             | **PASS**  |
+| T4     | Untuned written start beats the best-tuned random start (15 cells)             | **PASS**  |
+| T4b    | Low-label gain survives up to 16× more optimisation for random                 | **PASS**  |
+| T5     | Written start beats TF-IDF over 8–512 labels on the new datasets               | **PASS**  |
+| T5b    | Written start beats both TF-IDF models at 256 labels                           | **PASS**  |
+| T6     | Written network is more than an additive keyword table                         | **FAIL**  |
+| T7     | Supervision teaches useful links the writer never wrote                        | **PASS**  |
+| T8     | Mixing written starts into an all-label ensemble beats an all-random ensemble  | **FAIL**  |
+| T9     | Zero-label written model beats few-shot fine-tuned encoders (16 and 64 labels) | **FAIL**  |
 
 ## T1. Pinning the T90 crossing (R2)
 
@@ -226,3 +227,53 @@ Secondary, descriptive: at 64 labels, the ensemble of the 6 writes vs the mean s
 | vihsd      |                  0.544 |                   0.527 | +0.017 [+0.015, +0.020] |
 | banking77  |                  0.652 |                   0.609 | +0.043 [+0.041, +0.045] |
 | dbpedia14  |                  0.903 |                   0.889 | +0.014 [+0.014, +0.015] |
+
+## T9. Zero-label written model vs few-shot fine-tuned encoders (R2)
+
+DistilBERT (English) and PhoBERT-base-v2 (Vietnamese, `pyvi` segmentation); fixed recipe in `docs/PREREG.md`; seeds 0–4 on the same label samples. 95% seed CI.
+
+Pass rule: written@0 − encoder@b has CI > 0 on ≥ 7 of 9 datasets at 16 labels and ≥ 5 of 9 at 64.
+
+| dataset    |   budget |   encoder F1 |   written@0 | written@0 − encoder     |   written@b | written@b − encoder     |
+|:-----------|---------:|-------------:|------------:|:------------------------|------------:|:------------------------|
+| vi_sms     |       16 |        0.742 |       0.583 | -0.159 [-0.180, -0.128] |       0.685 | -0.056 [-0.073, -0.036] |
+| vi_sms     |       64 |        0.792 |       0.583 | -0.210 [-0.254, -0.156] |       0.717 | -0.075 [-0.134, -0.017] |
+| vi_sms     |      256 |        0.886 |       0.583 | -0.304 [-0.318, -0.288] |       0.83  | -0.056 [-0.077, -0.035] |
+| vi_ocd     |       16 |        0.772 |       0.773 | +0.001 [-0.041, +0.045] |       0.786 | +0.014 [-0.029, +0.057] |
+| vi_ocd     |       64 |        0.863 |       0.773 | -0.090 [-0.105, -0.069] |       0.808 | -0.055 [-0.071, -0.039] |
+| vi_ocd     |      256 |        0.907 |       0.773 | -0.134 [-0.139, -0.129] |       0.828 | -0.080 [-0.088, -0.073] |
+| sst2       |       16 |        0.565 |       0.682 | +0.118 [+0.020, +0.214] |       0.65  | +0.085 [-0.020, +0.178] |
+| sst2       |       64 |        0.762 |       0.682 | -0.080 [-0.107, -0.048] |       0.658 | -0.105 [-0.133, -0.077] |
+| sst2       |      256 |        0.816 |       0.682 | -0.133 [-0.142, -0.125] |       0.682 | -0.134 [-0.147, -0.125] |
+| ag_news    |       16 |        0.722 |       0.75  | +0.028 [+0.002, +0.070] |       0.742 | +0.020 [-0.009, +0.058] |
+| ag_news    |       64 |        0.826 |       0.75  | -0.076 [-0.088, -0.060] |       0.745 | -0.081 [-0.095, -0.067] |
+| ag_news    |      256 |        0.873 |       0.75  | -0.122 [-0.127, -0.118] |       0.773 | -0.100 [-0.106, -0.094] |
+| vsfc_topic |       16 |        0.288 |       0.663 | +0.375 [+0.309, +0.418] |       0.655 | +0.367 [+0.296, +0.411] |
+| vsfc_topic |       64 |        0.486 |       0.663 | +0.177 [+0.122, +0.223] |       0.656 | +0.170 [+0.113, +0.215] |
+| vsfc_topic |      256 |        0.701 |       0.663 | -0.038 [-0.055, -0.021] |       0.652 | -0.049 [-0.066, -0.032] |
+| vsmec      |       16 |        0.206 |       0.398 | +0.192 [+0.165, +0.219] |       0.393 | +0.186 [+0.161, +0.211] |
+| vsmec      |       64 |        0.29  |       0.398 | +0.108 [+0.096, +0.124] |       0.392 | +0.102 [+0.090, +0.117] |
+| vsmec      |      256 |        0.403 |       0.398 | -0.005 [-0.024, +0.018] |       0.401 | -0.002 [-0.023, +0.020] |
+| vihsd      |       16 |        0.356 |       0.532 | +0.177 [+0.152, +0.207] |       0.536 | +0.181 [+0.158, +0.208] |
+| vihsd      |       64 |        0.433 |       0.532 | +0.099 [+0.056, +0.142] |       0.528 | +0.094 [+0.054, +0.135] |
+| vihsd      |      256 |        0.501 |       0.532 | +0.032 [+0.021, +0.044] |       0.523 | +0.022 [+0.011, +0.035] |
+| banking77  |       16 |        0.031 |       0.596 | +0.564 [+0.558, +0.571] |       0.588 | +0.557 [+0.550, +0.564] |
+| banking77  |       64 |        0.125 |       0.596 | +0.471 [+0.447, +0.493] |       0.607 | +0.482 [+0.463, +0.499] |
+| banking77  |      256 |        0.332 |       0.596 | +0.264 [+0.242, +0.280] |       0.652 | +0.320 [+0.301, +0.338] |
+| dbpedia14  |       16 |        0.629 |       0.887 | +0.257 [+0.217, +0.299] |       0.887 | +0.257 [+0.216, +0.299] |
+| dbpedia14  |       64 |        0.949 |       0.887 | -0.063 [-0.067, -0.058] |       0.889 | -0.061 [-0.064, -0.057] |
+| dbpedia14  |      256 |        0.979 |       0.887 | -0.092 [-0.095, -0.088] |       0.897 | -0.081 [-0.085, -0.077] |
+
+| dataset    | first budget where the encoder beats written@0   |
+|:-----------|:-------------------------------------------------|
+| vi_sms     | 16                                               |
+| vi_ocd     | 64                                               |
+| sst2       | 64                                               |
+| ag_news    | 64                                               |
+| vsfc_topic | 256                                              |
+| vsmec      | 256                                              |
+| vihsd      | > 256                                            |
+| banking77  | > 256                                            |
+| dbpedia14  | 64                                               |
+
+Verdict: **FAIL** (CI > 0 at 16: 7 of 9; at 64: 4 of 9)
