@@ -17,6 +17,7 @@ dependencies = [
     "matplotlib>=3.9",
     "transformers>=5.23.0",
     "pyvi>=0.1.1",
+    "gradio>=6.32.0",
 ]
 
 [build-system]

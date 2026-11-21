@@ -1,0 +1,11 @@
+{
+ "dataset": "vihsd",
+ "llm": "astra",
+ "k": 3,
+ "agent": "KwVihsdAstra3",
+ "transcript": "history://KwVihsdAstra3",
+ "saved": "2026-11-21T19:23:42",
+ "reply": "{\n  \"keywords\": {\n    \"clean\": [\"cảm ơn\", \"chúc mừng\", \"chúc bạn\", \"chúc anh\", \"chúc chị\", \"cố lên\", \"ủng hộ\", \"dễ thương\", \"đáng yêu\", \"rất hay\", \"hay quá\", \"đẹp quá\", \"tuyệt vời\", \"hạnh phúc\", \"vui vẻ\", \"cảm động\", \"ngưỡng mộ\", \"tự hào\", \"giữ sức khỏe\", \"yêu thích\"],\n    \"offensive\": [\"đm\", \"đmm\", \"đcm\", \"đkm\", \"dcm\", \"đờ mờ\", \"địt\", \"đụ má\", \"đù má\", \"đậu má\", \"đéo\", \"đếch\", \"vãi\", \"vcl\", \"vl\", \"vkl\", \"clm\", \"clgt\", \"lồn\", \"loz\", \"cặc\", \"buồi\", \"đầu buồi\", \"cứt\", \"cục cứt\", \"đái\", \"địt mẹ\", \"đụ mẹ\", \"đm nó\", \"như shit\", \"như cc\", \"cái cc\", \"con mẹ nó\", \"mẹ kiếp\", \"chết tiệt\", \"đéo hiểu\", \"đéo biết\", \"đéo có\", \"cái đéo\", \"xàm lồn\"],\n    \"hate\": [\"thằng ngu\", \"con ngu\", \"đồ ngu\", \"lũ ngu\", \"bọn ngu\", \"mày ngu\", \"ngu như\", \"óc chó\", \"óc lợn\", \"não chó\", \"não lợn\", \"não bò\", \"chó đẻ\", \"thằng chó\", \"con chó này\", \"lũ chó\", \"bọn chó\", \"đồ chó\", \"súc vật\", \"súc sinh\", \"thằng súc\", \"con súc\", \"thằng khốn\", \"con khốn\", \"thằng điên\", \"con điên\", \"đồ điên\", \"thằng ranh\", \"con đĩ\", \"đĩ điếm\", \"mất dạy\", \"vô học\", \"vô văn hóa\", \"loại người như\", \"chết đi\", \"cút đi\", \"câm mồm\", \"câm miệng\", \"thằng mặt lồn\", \"mặt chó\"]\n  },\n  \"priority\": [\"hate\", \"offensive\", \"clean\"],\n  \"default\": \"clean\"\n}",
+ "status": "ok",
+ "n_keywords": 100
+}

@@ -7,13 +7,16 @@ Per (dataset, seed s), with the s-th accepted write (T10's pairing):
 One GPU job; the rows of a (dataset, seed) are appended to results/distill.csv together, so a stopped
 grid resumes. Test probabilities go to runs/proba/distill/.
 
-Usage: python scripts/distill.py [dataset ...]
+--shuffled (T12 control): the teacher is the write with its vocabulary columns shuffled within
+document-frequency bins (`writer.shuffled`, seed s), b = 16, 64; results/distill_shuffled.csv.
+
+Usage: python scripts/distill.py [--shuffled] [dataset ...]
 """
 
 from __future__ import annotations
 
+import argparse
 import json
-import sys
 
 import numpy as np
 import pandas as pd
@@ -27,13 +30,14 @@ from warmdraft import data, runner, writer
 from warmdraft.metrics import evaluate
 
 POOL, DISTIL_STEPS = 4000, 250
-OUT = data.ROOT / "results" / "distill.csv"
-PROBA = data.ROOT / "runs" / "proba" / "distill"
+SHUFFLED_BUDGETS = (16, 64)
 
 
-def seed_rows(name: str, model_id: str, tok, train_text: list[str], prep, test_enc, write, seed: int) -> list[dict]:
+def seed_rows(name: str, model_id: str, tok, train_text: list[str], prep, test_enc, write, seed: int,
+              shuffled: bool, proba_dir) -> list[dict]:
     rec = json.loads(write.read_text(encoding="utf-8"))
-    teacher = writer.build_model(writer.parse(rec["reply"], prep.vocab, data.SPECS[name].label_names), seed)
+    w = writer.parse(rec["reply"], prep.vocab, data.SPECS[name].label_names)
+    teacher = writer.build_model(writer.shuffled(w, prep.vocab, seed) if shuffled else w, seed)
     n = prep.X_train.shape[0]
     pool = np.random.default_rng(seed).choice(n, min(POOL, n), replace=False)
     soft = torch.softmax(_logits(teacher, prep.X_train[pool]), dim=1)
@@ -44,7 +48,7 @@ def seed_rows(name: str, model_id: str, tok, train_text: list[str], prep, test_e
     proba["D0"] = _predict(model, test_enc)
     state = {k: v.cpu() for k, v in model.state_dict().items()}  # .cpu() copies off the GPU
     steps = {"W0": 0, "D0": DISTIL_STEPS}
-    for b in BUDGETS:
+    for b in SHUFFLED_BUDGETS if shuffled else BUDGETS:
         idx = runner.labelled(prep, b, seed)
         model.load_state_dict(state)
         y = torch.from_numpy(prep.y_train[idx].astype(np.int64))
@@ -58,13 +62,15 @@ def seed_rows(name: str, model_id: str, tok, train_text: list[str], prep, test_e
         arm, budget = ("W", "0") if key == "W0" else ("D", key[1:])
         rows.append({"dataset": name, "budget": budget, "seed": seed, "write": write.stem, "arm": arm,
                      "steps": steps[key], "macro_f1": m["macro_f1"], "accuracy": m["accuracy"]})
-    np.savez_compressed(PROBA / f"{name}__{seed}.npz", **{k: v.astype(np.float16) for k, v in proba.items()})
+    np.savez_compressed(proba_dir / f"{name}__{seed}.npz", **{k: v.astype(np.float16) for k, v in proba.items()})
     return rows
 
 
-def main(names: list[str]) -> None:
-    PROBA.mkdir(parents=True, exist_ok=True)
-    done = pd.read_csv(OUT) if OUT.exists() else pd.DataFrame(columns=["dataset", "seed"])
+def main(names: list[str], shuffled: bool) -> None:
+    stem = "distill_shuffled" if shuffled else "distill"
+    out, proba_dir = data.ROOT / "results" / f"{stem}.csv", data.ROOT / "runs" / "proba" / stem
+    proba_dir.mkdir(parents=True, exist_ok=True)
+    done = pd.read_csv(out) if out.exists() else pd.DataFrame(columns=["dataset", "seed"])
     have = set(zip(done.dataset, done.seed.astype(int)))
     for name in names:
         todo = [s for s in SEEDS if (name, s) not in have]
@@ -77,10 +83,14 @@ def main(names: list[str]) -> None:
         train_text = split.train["text"].tolist()
         test_enc = _encode(tok, _texts(name, split.test["text"].tolist()))
         for s in todo:
-            rows = seed_rows(name, model_id, tok, train_text, prep, test_enc, writes[s], s)
+            rows = seed_rows(name, model_id, tok, train_text, prep, test_enc, writes[s], s, shuffled, proba_dir)
             print(name, s, " ".join(f"{r['arm']}{r['budget']}={r['macro_f1']:.4f}" for r in rows), flush=True)
-            pd.DataFrame(rows).to_csv(OUT, mode="a", header=not OUT.exists(), index=False)
+            pd.DataFrame(rows).to_csv(out, mode="a", header=not out.exists(), index=False)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or list(data.EVAL_DATASETS))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("datasets", nargs="*", default=list(data.EVAL_DATASETS))
+    ap.add_argument("--shuffled", action="store_true", help="T12: shuffled-write teacher")
+    a = ap.parse_args()
+    main(a.datasets, a.shuffled)

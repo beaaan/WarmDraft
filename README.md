@@ -34,6 +34,10 @@ Grids run in worker processes. Each worker imports CUDA PyTorch, which reserves 
 | Few-shot encoders (T9; GPU, one job) | `uv run python scripts/encoders.py`, then `uv run python scripts/prospective.py` | `results/encoders.csv`, `reports/prospective.md` |
 | Written model + encoder hybrids (T10; GPU, one job) | `uv run python scripts/hybrid.py`, then `uv run python scripts/prospective.py` | `results/hybrid.csv`, `reports/prospective.md` |
 | BERT distilled from the written model (T11; GPU, one job, after `hybrid.py`) | `uv run python scripts/distill.py`, then `uv run python scripts/prospective.py` | `results/distill.csv`, `reports/prospective.md` |
+| Shuffled-teacher control (T12; GPU, one job) | `uv run python scripts/distill.py --shuffled`, then `uv run python scripts/prospective.py` | `results/distill_shuffled.csv` |
+| LLM-written keyword rules (T13) | `uv run python scripts/keyword_rules.py render`; agents reply; `bash scripts/collect_keywords.sh Kw…`; `uv run python scripts/keyword_rules.py score` | `keywords/`, `results/keyword_rules.csv` |
+| Error analysis (descriptive) | `cd scripts && uv run python error_analysis.py` | `reports/error_analysis.md` |
+| Demo | `uv run python app/demo.py` (Gradio, http://127.0.0.1:7860) | – |
 
 Raw dataset files download to `data/raw/` (git-ignored) at pinned Hugging Face revisions. Split files store IDs only, never text.
 

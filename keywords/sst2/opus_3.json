@@ -1,0 +1,11 @@
+{
+ "dataset": "sst2",
+ "llm": "opus",
+ "k": 3,
+ "agent": "KwSst2Opus3",
+ "transcript": "history://KwSst2Opus3",
+ "saved": "2026-11-21T19:21:35",
+ "reply": "{\"keywords\": {\"negative\": [\"bad\", \"worst\", \"boring\", \"dull\", \"mess\", \"stupid\", \"awful\", \"tedious\", \"fails\", \"lacks\", \"flat\", \"unfunny\", \"pointless\", \"lame\", \"waste\", \"mediocre\", \"bland\", \"tiresome\", \"predictable\", \"too long\", \"nothing\", \"poorly\", \"contrived\", \"pretentious\", \"clumsy\", \"silly\", \"annoying\", \"ugly\", \"terrible\", \"horrible\", \"lifeless\", \"incoherent\", \"forgettable\", \"neither\", \"not funny\", \"no sense\", \"badly\", \"fail\", \"problem\", \"unfortunately\"], \"positive\": [\"good\", \"best\", \"great\", \"funny\", \"beautiful\", \"beautifully\", \"wonderful\", \"fun\", \"charming\", \"moving\", \"powerful\", \"entertaining\", \"enjoyable\", \"delightful\", \"brilliant\", \"terrific\", \"remarkable\", \"compelling\", \"fascinating\", \"touching\", \"engaging\", \"fresh\", \"smart\", \"solid\", \"witty\", \"heart\", \"worth\", \"excellent\", \"masterpiece\", \"gorgeous\", \"intelligent\", \"rare\", \"love\", \"captures\", \"performances\", \"sweet\", \"warm\", \"impressive\", \"thoughtful\", \"satisfying\"]}, \"priority\": [\"negative\", \"positive\"], \"default\": \"positive\"}",
+ "status": "ok",
+ "n_keywords": 80
+}

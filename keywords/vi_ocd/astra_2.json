@@ -1,0 +1,11 @@
+{
+ "dataset": "vi_ocd",
+ "llm": "astra",
+ "k": 2,
+ "agent": "KwViOcdAstra2",
+ "transcript": "history://KwViOcdAstra2",
+ "saved": "2026-11-21T19:21:16",
+ "reply": "{\n  \"keywords\": {\n    \"non_complaint\": [\"không lỗi\", \"không bị lỗi\", \"không có lỗi\", \"không bị lag\", \"không giật\", \"không chậm\", \"không bị hỏng\", \"không thất vọng\", \"không bị lem\", \"không bị rách\"],\n    \"complaint\": [\"nhưng\", \"tuy nhiên\", \"có điều\", \"thất vọng\", \"tệ\", \"kém\", \"lỗi\", \"hỏng\", \"hư\", \"chậm\", \"lag\", \"giật\", \"bị văng\", \"bị treo\", \"không vào được\", \"không mở được\", \"không dùng được\", \"không được\", \"không hoạt động\", \"hao pin\", \"tụt pin\", \"nóng máy\", \"quảng cáo nhiều\", \"không giống\", \"khác hình\", \"không đúng\", \"giao sai\", \"giao thiếu\", \"giao nhầm\", \"thiếu hàng\", \"móp\", \"vỡ\", \"rách\", \"trầy\", \"bong\", \"quá mỏng\", \"hơi nhỏ\", \"khó chịu\", \"không hài lòng\", \"không đáng\"]\n  },\n  \"priority\": [\"non_complaint\", \"complaint\"],\n  \"default\": \"non_complaint\"\n}",
+ "status": "ok",
+ "n_keywords": 50
+}

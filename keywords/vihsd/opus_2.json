@@ -1,0 +1,11 @@
+{
+ "dataset": "vihsd",
+ "llm": "opus",
+ "k": 2,
+ "agent": "KwVihsdOpus2",
+ "transcript": "history://KwVihsdOpus2",
+ "saved": "2026-11-21T19:23:24",
+ "reply": "```json\n{\"keywords\": {\"clean\": [\"dễ thương\", \"cảm ơn\", \"hay quá\", \"đẹp quá\", \"tuyệt vời\", \"yêu quá\", \"chúc mừng\", \"thương quá\", \"xinh quá\", \"ủng hộ\", \"hahaha\", \"giỏi quá\", \"cute\"], \"offensive\": [\"đm\", \"dm\", \"đmm\", \"dmm\", \"vcl\", \"vl\", \"vkl\", \"vãi\", \"vãi lồn\", \"vãi cả\", \"đéo\", \"deo\", \"méo\", \"địt\", \"dit\", \"đụ\", \"du ma\", \"đù\", \"cặc\", \"cac\", \"lồn\", \"lon me\", \"loz\", \"l\", \"cl\", \"clgt\", \"cc\", \"con cặc\", \"đếch\", \"chết mẹ\", \"mẹ nó\", \"má nó\", \"mịa\", \"vđ\", \"đcm\", \"dcm\", \"cmm\", \"đkm\", \"dkm\", \"đmm\"], \"hate\": [\"óc chó\", \"oc cho\", \"đồ ngu\", \"ngu như\", \"thằng ngu\", \"con ngu\", \"ngu vãi\", \"súc vật\", \"suc vat\", \"con chó\", \"thằng chó\", \"đồ chó\", \"chó má\", \"bắc kỳ\", \"parky\", \"nam kỳ\", \"ba que\", \"bò đỏ\", \"khốn nạn\", \"rác rưởi\", \"đồ rác\", \"con điếm\", \"đĩ\", \"con đĩ\", \"bê đê\", \"pede\", \"mọi rợ\", \"não tôm\", \"não ngắn\", \"thiểu năng\", \"mất dạy\", \"mat day\", \"đồ khốn\", \"thằng mặt\", \"con mặt\", \"cút\", \"lũ\", \"bọn mày\", \"chúng mày\", \"đéo có não\"]}, \"priority\": [\"hate\", \"offensive\", \"clean\"], \"default\": \"clean\"}\n```",
+ "status": "ok",
+ "n_keywords": 92
+}

@@ -21,6 +21,8 @@ Rules registered in `docs/PREREG.md` (part 3) before any of these runs. Every ve
 | T11a   | BERT distilled from the written model beats plain BERT after fine-tuning (16 and 64 labels) | **PASS**  |
 | T11b   | The distilled BERT beats both the written model and plain BERT (16 and 64 labels)           | **PASS**  |
 | T11c   | With zero labels, the distilled BERT beats its written teacher                              | **PASS**  |
+| T12    | The T11 gain needs the written knowledge: a shuffled teacher does worse (0, 16, 64 labels)  | **PASS**  |
+| T13    | Written weights beat LLM-written keyword rules at zero labels                               | **PASS**  |
 
 ## T1. Pinning the T90 crossing (R2)
 
@@ -376,3 +378,57 @@ T11a (D beats E) verdict: **PASS** (CI > 0 at 16: 8 of 9; at 64: 7 of 9)
 T11b (D beats both W and E) verdict: **PASS** (at 16: 6 of 9; at 64: 5 of 9)
 
 T11c (student beats teacher at 0 labels) verdict: **PASS** (D@0 − W@0 CI > 0 on 5 of 9)
+
+## T12. Shuffled-teacher control for T11 (team)
+
+S = BERT distilled from the write with its vocabulary columns shuffled within frequency bins, then fine-tuned; same pool, steps, seeds and labels as D. 95% seed CI.
+
+| dataset    |   budget |   D (written teacher) |   S (shuffled teacher) | D − S                   | S − E                   |
+|:-----------|---------:|----------------------:|-----------------------:|:------------------------|:------------------------|
+| vi_sms     |        0 |                 0.684 |                  0.501 | +0.183 [+0.099, +0.238] | –                       |
+| vi_sms     |       16 |                 0.746 |                  0.704 | +0.043 [-0.048, +0.128] | -0.007 [-0.068, +0.062] |
+| vi_sms     |       64 |                 0.806 |                  0.758 | +0.048 [-0.006, +0.107] | -0.026 [-0.080, +0.028] |
+| vi_ocd     |        0 |                 0.807 |                  0.509 | +0.299 [+0.260, +0.338] | –                       |
+| vi_ocd     |       16 |                 0.87  |                  0.706 | +0.163 [+0.128, +0.221] | -0.066 [-0.119, -0.020] |
+| vi_ocd     |       64 |                 0.885 |                  0.798 | +0.088 [+0.043, +0.139] | -0.069 [-0.129, -0.024] |
+| sst2       |        0 |                 0.815 |                  0.427 | +0.388 [+0.336, +0.438] | –                       |
+| sst2       |       16 |                 0.748 |                  0.551 | +0.197 [+0.158, +0.251] | -0.023 [-0.071, +0.030] |
+| sst2       |       64 |                 0.803 |                  0.676 | +0.127 [+0.090, +0.157] | -0.073 [-0.101, -0.046] |
+| ag_news    |        0 |                 0.861 |                  0.132 | +0.729 [+0.694, +0.763] | –                       |
+| ag_news    |       16 |                 0.847 |                  0.664 | +0.184 [+0.143, +0.226] | -0.072 [-0.112, -0.030] |
+| ag_news    |       64 |                 0.861 |                  0.788 | +0.072 [+0.058, +0.087] | -0.036 [-0.049, -0.023] |
+| vsfc_topic |        0 |                 0.671 |                  0.213 | +0.458 [+0.425, +0.494] | –                       |
+| vsfc_topic |       16 |                 0.682 |                  0.336 | +0.347 [+0.315, +0.380] | +0.048 [+0.006, +0.090] |
+| vsfc_topic |       64 |                 0.729 |                  0.494 | +0.235 [+0.186, +0.273] | +0.016 [-0.008, +0.046] |
+| vsmec      |        0 |                 0.356 |                  0.095 | +0.261 [+0.224, +0.297] | –                       |
+| vsmec      |       16 |                 0.401 |                  0.187 | +0.214 [+0.185, +0.241] | -0.022 [-0.040, -0.002] |
+| vsmec      |       64 |                 0.439 |                  0.277 | +0.163 [+0.118, +0.207] | -0.014 [-0.045, +0.017] |
+| vihsd      |        0 |                 0.49  |                  0.326 | +0.164 [+0.103, +0.225] | –                       |
+| vihsd      |       16 |                 0.479 |                  0.377 | +0.102 [+0.065, +0.136] | +0.025 [+0.012, +0.041] |
+| vihsd      |       64 |                 0.538 |                  0.414 | +0.124 [+0.096, +0.154] | -0.007 [-0.031, +0.028] |
+| banking77  |        0 |                 0.174 |                  0.001 | +0.173 [+0.155, +0.189] | –                       |
+| banking77  |       16 |                 0.062 |                  0.031 | +0.031 [+0.020, +0.044] | -0.001 [-0.008, +0.005] |
+| banking77  |       64 |                 0.341 |                  0.12  | +0.221 [+0.192, +0.248] | -0.004 [-0.029, +0.021] |
+| dbpedia14  |        0 |                 0.964 |                  0.035 | +0.929 [+0.901, +0.950] | –                       |
+| dbpedia14  |       16 |                 0.96  |                  0.617 | +0.343 [+0.281, +0.415] | -0.031 [-0.096, +0.030] |
+| dbpedia14  |       64 |                 0.968 |                  0.913 | +0.055 [+0.034, +0.081] | -0.035 [-0.065, -0.013] |
+
+Verdict: **PASS** (D − S CI > 0 at 0: 9 of 9; at 16: 8 of 9; at 64: 8 of 9)
+
+## T13. LLM-written keyword rules (brief's reference model)
+
+K = keyword lists written by the same LLMs from the same task description, applied as written (no training). Paired with W@0 by LLM and rank. 95% CI over the 6 pairs.
+
+| dataset    |   pairs |   K (keyword rules) |   W@0 | W@0 − K                 |   D@0 (T11) | labels for TF-IDF/random MLP to beat K   |
+|:-----------|--------:|--------------------:|------:|:------------------------|------------:|:-----------------------------------------|
+| vi_sms     |       6 |               0.636 | 0.583 | -0.054 [-0.151, +0.046] |       0.684 | 16                                       |
+| vi_ocd     |       6 |               0.758 | 0.773 | +0.015 [-0.052, +0.084] |       0.807 | 64                                       |
+| sst2       |       6 |               0.567 | 0.682 | +0.115 [+0.082, +0.146] |       0.815 | 128                                      |
+| ag_news    |       6 |               0.733 | 0.75  | +0.017 [-0.038, +0.058] |       0.861 | 256                                      |
+| vsfc_topic |       6 |               0.621 | 0.663 | +0.042 [+0.014, +0.079] |       0.671 | all                                      |
+| vsmec      |       6 |               0.336 | 0.399 | +0.063 [+0.043, +0.087] |       0.356 | all                                      |
+| vihsd      |       6 |               0.491 | 0.532 | +0.041 [+0.013, +0.067] |       0.49  | all                                      |
+| banking77  |       6 |               0.427 | 0.596 | +0.169 [+0.125, +0.217] |       0.174 | 512                                      |
+| dbpedia14  |       6 |               0.829 | 0.887 | +0.058 [+0.050, +0.068] |       0.964 | 256                                      |
+
+Verdict: **PASS** (W@0 − K CI > 0 on 6 of 9; needed 5)

@@ -1,0 +1,11 @@
+{
+ "dataset": "vi_sms",
+ "llm": "astra",
+ "k": 2,
+ "agent": "KwViSmsAstra2",
+ "transcript": "history://KwViSmsAstra2",
+ "saved": "2026-11-21T19:20:45",
+ "reply": "{\n  \"keywords\": {\n    \"ham\": [\n      \"otp\",\n      \"mã xác thực\",\n      \"ma xac thuc\",\n      \"mã xác minh\",\n      \"ma xac minh\",\n      \"mã đăng nhập\",\n      \"không chia sẻ\",\n      \"khong chia se\",\n      \"không cung cấp\",\n      \"khong cung cap\",\n      \"có hiệu lực\",\n      \"co hieu luc\",\n      \"số dư\",\n      \"so du\",\n      \"sd\",\n      \"ps\",\n      \"biến động\",\n      \"bien dong\",\n      \"giao dịch\",\n      \"giao dich\",\n      \"thành công\",\n      \"thanh cong\",\n      \"đã thanh toán\",\n      \"da thanh toan\",\n      \"cước phát sinh\",\n      \"cuoc phat sinh\",\n      \"dung lượng\",\n      \"dung luong\",\n      \"gia hạn\",\n      \"gia han\",\n      \"gói cước\",\n      \"goi cuoc\",\n      \"từ chối qc\",\n      \"tu choi qc\",\n      \"qc\",\n      \"soạn tc\",\n      \"soan tc\",\n      \"đơn hàng\",\n      \"don hang\",\n      \"lịch hẹn\"\n    ],\n    \"spam_or_scam\": [\n      \"trúng thưởng\",\n      \"trung thuong\",\n      \"nhận thưởng\",\n      \"nhan thuong\",\n      \"nhận giải\",\n      \"nhan giai\",\n      \"may mắn\",\n      \"may man\",\n      \"giải ngân\",\n      \"giai ngan\",\n      \"vay nhanh\",\n      \"vay tiền\",\n      \"vay tien\",\n      \"không thế chấp\",\n      \"khong the chap\",\n      \"nợ xấu\",\n      \"no xau\",\n      \"việc nhẹ\",\n      \"viec nhe\",\n      \"lương cao\",\n      \"luong cao\",\n      \"làm tại nhà\",\n      \"lam tai nha\",\n      \"cộng tác viên\",\n      \"cong tac vien\",\n      \"làm nhiệm vụ\",\n      \"hoa hồng\",\n      \"telegram\",\n      \"zalo\",\n      \"cá cược\",\n      \"tài xỉu\",\n      \"casino\",\n      \"bị khóa\",\n      \"bi khoa\",\n      \"tạm khóa\",\n      \"tam khoa\",\n      \"khóa hai chiều\",\n      \"thiết bị lạ\",\n      \"xác minh ngay\",\n      \"truy cập <url>\"\n    ]\n  },\n  \"priority\": [\"spam_or_scam\", \"ham\"],\n  \"default\": \"ham\"\n}",
+ "status": "ok",
+ "n_keywords": 80
+}

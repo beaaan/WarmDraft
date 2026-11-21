@@ -1,0 +1,11 @@
+{
+ "dataset": "sst2",
+ "llm": "astra",
+ "k": 3,
+ "agent": "KwSst2Astra3",
+ "transcript": "history://KwSst2Astra3",
+ "saved": "2026-11-21T19:21:50",
+ "reply": "{\n  \"keywords\": {\n    \"negative\": [\"bad\", \"boring\", \"boredom\", \"dull\", \"worst\", \"worse\", \"awful\", \"terrible\", \"fails\", \"failed\", \"failure\", \"flat\", \"stupid\", \"silly\", \"tedious\", \"predictable\", \"unfunny\", \"unconvincing\", \"disappointing\", \"disappointment\", \"mess\", \"waste\", \"wasted\", \"lame\", \"lazy\", \"mediocre\", \"forgettable\", \"annoying\", \"ridiculous\", \"contrived\", \"clichés\", \"tiresome\", \"bland\", \"lifeless\", \"pointless\", \"too much\", \"not enough\", \"never quite\", \"lacks\", \"poorly\"],\n    \"positive\": [\"good\", \"great\", \"best\", \"fun\", \"funny\", \"entertaining\", \"enjoyable\", \"enjoyed\", \"wonderful\", \"excellent\", \"terrific\", \"brilliant\", \"beautiful\", \"beautifully\", \"moving\", \"touching\", \"powerful\", \"compelling\", \"engaging\", \"absorbing\", \"charming\", \"delight\", \"delightful\", \"hilarious\", \"witty\", \"clever\", \"smart\", \"fascinating\", \"remarkable\", \"impressive\", \"masterpiece\", \"superb\", \"effective\", \"refreshing\", \"inventive\", \"satisfying\", \"worth seeing\", \"worth watching\", \"heartfelt\", \"affecting\"]\n  },\n  \"priority\": [\"negative\", \"positive\"],\n  \"default\": \"negative\"\n}",
+ "status": "ok",
+ "n_keywords": 80
+}

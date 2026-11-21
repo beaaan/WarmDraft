@@ -182,6 +182,8 @@ GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claim
 | T11a | BERT distilled from the zero-label written model, then fine-tuned (D), beats plain BERT (E) | ✅ (16: 8 of 9; 64: 7 of 9) | at 16: +0.39 VSFC, +0.31 DBpedia, +0.17 SST-2, +0.11 AG News. At 256 it ties or wins everywhere except VI SMS (−0.019) |
 | T11b | D beats both the written model and E | ✅ (16: 6 of 9; 64: 5 of 9, exactly the threshold) | Fails on Banking77: distillation reaches only 0.17 at 0 labels and 0.06 at 16, against 0.60 for the written model. Likely cause (not tested): 250 steps is too short for a 77-class head |
 | T11c | With zero labels, the BERT student beats its written teacher | ✅ (5 of 9, exactly the threshold) | +0.14 SST-2, +0.11 AG News, +0.10 VI SMS, +0.08 DBpedia (0.964), +0.03 ViOCD. Worse on Banking77, VSMEC, ViHSD. Zero-label D matches E trained on 64–256 labels on SST-2, AG News and DBpedia |
+| T12 | The T11 gain needs the written knowledge: a teacher with shuffled word weights does worse | ✅ (0: 9 of 9; 16: 8 of 9; 64: 8 of 9) | at 0 labels a shuffled teacher gives a useless student (AG News 0.13, DBpedia 0.04 vs 0.86, 0.96). With labels it is no better than plain BERT (S − E ≈ 0 or negative, e.g. AG News −0.07 at 16). The extra unlabelled texts and steps alone do not explain T11 |
+| T13 | Written weights beat LLM-written keyword rules at zero labels (the brief's reference model) | ✅ (6 of 9) | +0.17 Banking77, +0.12 SST-2, +0.06 VSMEC/DBpedia, +0.04 VSFC/ViHSD. Ties on ViOCD and AG News. On VI SMS the keyword rules are ahead (−0.054, not significant). Likely reason, not tested: no keyword list has a bare `<url>` keyword, so the rules avoid the "link = scam" prior. TF-IDF or the random MLP needs 16 (VI SMS) to 512 (Banking77) labels to beat the keyword rules, and on VSFC, VSMEC and ViHSD only all labels do |
 
 **What it changes:**
 - **Defensible now:** the low-label gain is not an artefact of an undertrained or untuned baseline (T4, T4b), not class-name string matching (T2), and holds against TF-IDF on the new datasets (T5, T5b).
@@ -193,12 +195,20 @@ GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claim
 - **Against pretrained encoders (T9):** the written draft's niche is ≤ 16 labels, many-class tasks, and Vietnamese tasks with implicit cues. There it beats a fine-tuned 66–135M-parameter encoder using a 2,000-word bag-of-words MLP on CPU. With 64+ labels the encoder wins on most English sets and the easier Vietnamese ones. PhoBERT used `pyvi` segmentation, not VnCoreNLP, which may understate it slightly.
 - **Combining with an encoder (T10, T11):** how the two are combined matters.
   - Mixing outputs (fusion) or stacking BERT on the frozen draft does not beat both.
-  - Using the draft as a zero-label teacher for BERT does, on 5–6 of 9 datasets. It is the strongest result of the project so far.
+  - Using the draft as a zero-label teacher for BERT does, on 5–6 of 9 datasets. It is the strongest result of the project, and the shuffled-teacher control (T12) shows the gain comes from the written knowledge, not from the extra unlabelled texts.
   - Exploratory, not registered: fusion gains when the two components are close (Spearman −0.46 between their gap and fusion's gain). Across the 27 panels it averages 0.696 against 0.672 for W, 0.600 for E and 0.704 for picking the better one with hindsight.
   - Caveats for T11:
-    - the extra unlabelled texts are not controlled for (no shuffled-teacher run);
     - the encoder recipe was not tuned;
-    - distillation fails on Banking77 (77 classes).
+    - distillation fails on Banking77 (77 classes);
+    - two of the three T11 tests passed exactly at the threshold.
+
+**Error analysis** (`reports/error_analysis.md`, descriptive):
+- **Coverage explains distillation.** At zero labels the written model is near chance on test texts that contain none of its written terms: AG News 0.24, DBpedia 0.12, SST-2 0.50. The BERT student is not: 0.76, 0.86 and 0.78. The student generalises beyond the 2,000-word vocabulary, which fits T11c. On Banking77 every text is covered and the student is worse everywhere, so its failure there is a training problem, not coverage.
+- **Who is right when they disagree.** With 16 labels the written model is right in most disagreements on VSFC (67% vs 24%), DBpedia (75% vs 15%) and Banking77 (58% vs 2%). With 64 labels the encoder wins most of them on AG News, SST-2, ViOCD and DBpedia, which is the T9 crossover seen text by text.
+- **Wrong priors, measured.**
+  - VI SMS: all 6 writes push `<url>` toward spam (957 ham vs 420 spam training messages contain a link), and also `truy cập` (269 ham / 7 spam), `tài khoản` and `lh <number>`.
+  - ViOCD: `đầy đủ` and `hay` are pushed toward non-complaint by all 6 writes but lean toward complaint in the labels. This looks like a review template in the data.
+  - SST-2: no term is wrong in 3 or more writes.
 
 ## Process notes
 
@@ -219,9 +229,7 @@ GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claim
   - ~~pseudo-label baseline at equal API cost~~ and ~~the LLM classifying directly~~: done (above);
   - prior-regularisation experiment;
   - ~~PhoBERT / DistilBERT few-shot~~ (T9), ~~written model + encoder hybrids~~ (T10) and ~~distillation~~ (T11): done;
-  - shuffled-write teacher control for T11 (separates the written knowledge from the extra unlabelled texts and steps);
+  - ~~shuffled-write teacher control for T11~~ (T12), ~~keyword-rule baseline~~ (T13), ~~error analysis~~ (`reports/error_analysis.md`), ~~Gradio demo~~ (`app/demo.py`): done;
   - fresh post-registration news set (R2) and prospective SMS collection (R1);
-  - tokenisation and robustness ablations;
-  - error analysis;
-  - Gradio demo.
-- **Email the lecturer** to confirm Hướng 1, the topic, and that "3/12" means 3 December.
+  - tokenisation and robustness ablations.
+- **Email the lecturer** to confirm Hướng 1, the topic, and that "3/12" means 3 December: draft in `docs/email_lecturer.md`, to be sent by a team member.

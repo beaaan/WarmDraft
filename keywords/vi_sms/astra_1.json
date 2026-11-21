@@ -1,0 +1,11 @@
+{
+ "dataset": "vi_sms",
+ "llm": "astra",
+ "k": 1,
+ "agent": "KwViSmsAstra1",
+ "transcript": "history://KwViSmsAstra1",
+ "saved": "2026-11-21T19:20:40",
+ "reply": "{\n  \"keywords\": {\n    \"ham\": [\n      \"otp\", \"mã xác thực\", \"ma xac thuc\", \"mã xác nhận\", \"ma xac nhan\",\n      \"không chia sẻ\", \"khong chia se\", \"không cung cấp\", \"khong cung cap\", \"hiệu lực trong\",\n      \"số dư\", \"so du\", \"số dư cuối\", \"sdu\", \"sd cuoi\",\n      \"số tiền gd\", \"giao dịch tại\", \"thành công\", \"thanh cong\", \"phát sinh nợ\",\n      \"đã thanh toán\", \"đã nhận được\", \"đơn hàng\", \"don hang\", \"giao hàng\",\n      \"gia hạn gói\", \"gia han goi\", \"dung lượng\", \"dung luong\", \"cước phí\",\n      \"cuoc phi\", \"dữ liệu\", \"tài khoản chính\", \"tai khoan chinh\", \"từ chối qc\",\n      \"tu choi qc\", \"soạn tc\", \"soan tc\", \"miễn phí\", \"mien phi\"\n    ],\n    \"spam_or_scam\": [\n      \"trúng thưởng\", \"trung thuong\", \"nhận thưởng\", \"nhan thuong\", \"giải đặc biệt\",\n      \"quay số may\", \"nhận giải\", \"nổ hũ\", \"no hu\", \"nhà cái\",\n      \"nha cai\", \"cá cược\", \"ca cuoc\", \"casino\", \"lô đề\",\n      \"vay nhanh\", \"vay tien\", \"vay tiền\", \"giải ngân nhanh\", \"giai ngan\",\n      \"không thế chấp\", \"nợ xấu\", \"no xau\", \"duyệt vay\", \"việc nhẹ\",\n      \"viec nhe\", \"lương cao\", \"luong cao\", \"cộng tác viên\", \"làm nhiệm vụ\",\n      \"hoa hồng cao\", \"thu nhập ngày\", \"telegram\", \"kết bạn zalo\", \"ket ban zalo\",\n      \"bị phong tỏa\", \"sẽ bị khóa\", \"khóa hai chiều\", \"xác minh ngay\", \"đường link sau\"\n    ]\n  },\n  \"priority\": [\"spam_or_scam\", \"ham\"],\n  \"default\": \"ham\"\n}",
+ "status": "ok",
+ "n_keywords": 80
+}

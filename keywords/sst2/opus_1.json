@@ -1,0 +1,11 @@
+{
+ "dataset": "sst2",
+ "llm": "opus",
+ "k": 1,
+ "agent": "KwSst2Opus1",
+ "transcript": "history://KwSst2Opus1",
+ "saved": "2026-11-21T19:21:25",
+ "reply": "{\"keywords\": {\"negative\": [\"bad\", \"worst\", \"dull\", \"boring\", \"mess\", \"fails\", \"tedious\", \"stupid\", \"lame\", \"flat\", \"unfunny\", \"waste\", \"pointless\", \"awful\", \"mediocre\", \"bland\", \"tiresome\", \"predictable\", \"lacks\", \"lacking\", \"badly\", \"poorly\", \"too long\", \"nothing\", \"never\", \"contrived\", \"pretentious\", \"silly\", \"clumsy\", \"forgettable\", \"annoying\", \"neither\", \"ugly\", \"terrible\", \"plodding\", \"uninspired\", \"routine\", \"doesn't\", \"isn't\", \"disappointing\"], \"positive\": [\"good\", \"best\", \"great\", \"funny\", \"beautiful\", \"beautifully\", \"fine\", \"moving\", \"touching\", \"charming\", \"wonderful\", \"fascinating\", \"entertaining\", \"enjoyable\", \"delight\", \"delightful\", \"compelling\", \"powerful\", \"brilliant\", \"smart\", \"sweet\", \"fun\", \"solid\", \"remarkable\", \"terrific\", \"fresh\", \"engaging\", \"masterpiece\", \"performances\", \"heart\", \"worth\", \"love\", \"rare\", \"gorgeous\", \"witty\", \"affecting\", \"thoughtful\", \"intelligent\", \"satisfying\", \"well\"]}, \"priority\": [\"negative\", \"positive\"], \"default\": \"positive\"}",
+ "status": "ok",
+ "n_keywords": 80
+}

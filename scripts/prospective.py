@@ -500,6 +500,59 @@ def t11c() -> tuple[str, list[str]]:
                          f"{c['c']} of 9)", ""]
 
 
+def t12() -> tuple[str, list[str]]:
+    d = load("distill").query("arm == 'D'").set_index(["dataset", "budget", "seed"]).macro_f1.sort_index()
+    s = load("distill_shuffled").query("arm == 'D'").set_index(["dataset", "budget", "seed"]).macro_f1.sort_index()
+    e = load("hybrid").query("arm == 'E'").set_index(["dataset", "budget", "seed"]).macro_f1.sort_index()
+    rows, n = [], {"0": 0, "16": 0, "64": 0}
+    for name in data.EVAL_DATASETS:
+        for b in ("0", "16", "64"):
+            ds, ss = d.loc[(name, b)], s.loc[(name, b)]
+            _, lo, _, txt = ci_text((ds - ss).to_numpy())
+            n[b] += lo > 0
+            rows.append({"dataset": name, "budget": b, "D (written teacher)": f"{ds.mean():.3f}",
+                         "S (shuffled teacher)": f"{ss.mean():.3f}", "D − S": txt,
+                         "S − E": ci_text((ss - e.loc[(name, b)]).to_numpy())[3] if b != "0" else "–"})
+    ok = all(v >= 5 for v in n.values())
+    out = ["## T12. Shuffled-teacher control for T11 (team)", "",
+           "S = BERT distilled from the write with its vocabulary columns shuffled within frequency bins, then fine-tuned; "
+           "same pool, steps, seeds and labels as D. 95% seed CI.", "",
+           pd.DataFrame(rows).to_markdown(index=False), "",
+           f"Verdict: {verdict(ok)} (D − S CI > 0 at 0: {n['0']} of 9; at 16: {n['16']} of 9; at 64: {n['64']} of 9)", ""]
+    return verdict(ok), out
+
+
+def t13() -> tuple[str, list[str]]:
+    k = load("keyword_rules")
+    k["rank"] = k.groupby(["dataset", "llm"]).write.rank().astype(int)
+    w = load("main", "main_ext").query("arm == 'written' and scheme == 'official' and budget == '0'")
+    w = w.groupby(["dataset", "write"]).macro_f1.mean().reset_index()
+    w["llm"] = w.write.str.split("_").str[0]
+    w["rank"] = w.groupby(["dataset", "llm"]).write.rank().astype(int)
+    d0 = load("distill").query("arm == 'D' and budget == '0'").groupby("dataset").macro_f1.mean()
+    lr = pd.concat([load("baselines").query("scheme == 'official' and model == 'tfidf_lr'"),
+                    load("p3_baselines_ext").query("model == 'tfidf_lr'")]).groupby(["dataset", "budget"]).macro_f1.mean()
+    rnd = load("main", "main_ext").query("arm == 'random' and scheme == 'official'").groupby(["dataset", "budget"]).macro_f1.mean()
+    rows, n = [], 0
+    for name in data.EVAL_DATASETS:
+        pair = w[w.dataset == name].merge(k[k.dataset == name], on=["llm", "rank"], suffixes=("_w", "_k"))
+        _, lo, _, txt = ci_text((pair.macro_f1_w - pair.macro_f1_k).to_numpy())
+        n += lo > 0
+        km = pair.macro_f1_k.mean()
+        beat = [b for b in ("8", "16", "32", "64", "128", "256", "512", "all")
+                if max(lr.get((name, b), -1), rnd.get((name, b), -1)) > km]
+        rows.append({"dataset": name, "pairs": len(pair), "K (keyword rules)": f"{km:.3f}",
+                     "W@0": f"{pair.macro_f1_w.mean():.3f}", "W@0 − K": txt, "D@0 (T11)": f"{d0[name]:.3f}",
+                     "labels for TF-IDF/random MLP to beat K": beat[0] if beat else "never"})
+    ok = n >= 5
+    out = ["## T13. LLM-written keyword rules (brief's reference model)", "",
+           "K = keyword lists written by the same LLMs from the same task description, applied as written (no training). "
+           "Paired with W@0 by LLM and rank. 95% CI over the 6 pairs.", "",
+           pd.DataFrame(rows).to_markdown(index=False), "",
+           f"Verdict: {verdict(ok)} (W@0 − K CI > 0 on {n} of 9; needed 5)", ""]
+    return verdict(ok), out
+
+
 TESTS = {
     "T1": ("Random start reaches T90 by 2,048 labels (cost ratios partly grid artefacts)", t1),
     "T2": ("Written start beats a class-name-only start", t2),
@@ -518,6 +571,8 @@ TESTS = {
     "T11a": ("BERT distilled from the written model beats plain BERT after fine-tuning (16 and 64 labels)", t11a),
     "T11b": ("The distilled BERT beats both the written model and plain BERT (16 and 64 labels)", t11b),
     "T11c": ("With zero labels, the distilled BERT beats its written teacher", t11c),
+    "T12": ("The T11 gain needs the written knowledge: a shuffled teacher does worse (0, 16, 64 labels)", t12),
+    "T13": ("Written weights beat LLM-written keyword rules at zero labels", t13),
 }
 
 

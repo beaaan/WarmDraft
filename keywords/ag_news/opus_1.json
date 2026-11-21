@@ -1,0 +1,11 @@
+{
+ "dataset": "ag_news",
+ "llm": "opus",
+ "k": 1,
+ "agent": "KwAgNewsOpus1",
+ "transcript": "history://KwAgNewsOpus1",
+ "saved": "2026-11-21T19:21:55",
+ "reply": "{\"keywords\": {\"world\": [\"iraq\", \"iraqi\", \"baghdad\", \"president\", \"minister\", \"prime minister\", \"government\", \"election\", \"killed\", \"troops\", \"military\", \"palestinian\", \"israel\", \"israeli\", \"gaza\", \"afghanistan\", \"iran\", \"nuclear\", \"united nations\", \"un\", \"rebels\", \"bomb\", \"attack\", \"police\", \"war\", \"peace\", \"sudan\", \"darfur\", \"korea\", \"china\", \"russia\", \"putin\", \"bush\", \"kerry\", \"leader\", \"talks\", \"hostage\", \"militants\", \"parliament\", \"europe\"], \"sports\": [\"game\", \"games\", \"season\", \"team\", \"coach\", \"win\", \"won\", \"victory\", \"defeat\", \"championship\", \"cup\", \"league\", \"olympic\", \"olympics\", \"football\", \"baseball\", \"basketball\", \"soccer\", \"tennis\", \"golf\", \"nfl\", \"nba\", \"nhl\", \"red sox\", \"yankees\", \"match\", \"player\", \"players\", \"quarterback\", \"touchdown\", \"inning\", \"seed\", \"final\", \"tournament\", \"scored\", \"goal\", \"striker\", \"athens\", \"open\", \"ap sports\"], \"business\": [\"company\", \"shares\", \"stock\", \"stocks\", \"market\", \"markets\", \"profit\", \"earnings\", \"quarter\", \"revenue\", \"sales\", \"oil\", \"prices\", \"price\", \"economy\", \"economic\", \"bank\", \"investors\", \"billion\", \"deal\", \"merger\", \"acquire\", \"fed\", \"interest rates\", \"inflation\", \"dollar\", \"wall street\", \"nasdaq\", \"dow\", \"analysts\", \"percent\", \"growth\", \"jobs\", \"retail\", \"airline\", \"bankruptcy\", \"ceo\", \"reuters\", \"trade\", \"industry\"], \"sci_tech\": [\"software\", \"microsoft\", \"internet\", \"computer\", \"computers\", \"technology\", \"web\", \"online\", \"google\", \"apple\", \"ibm\", \"intel\", \"linux\", \"windows\", \"search\", \"users\", \"wireless\", \"mobile\", \"phone\", \"chip\", \"network\", \"security\", \"virus\", \"spam\", \"space\", \"nasa\", \"scientists\", \"science\", \"study\", \"research\", \"researchers\", \"digital\", \"broadband\", \"pc\", \"site\", \"data\", \"species\", \"planet\", \"launch\", \"music\"]}, \"priority\": [\"sports\", \"sci_tech\", \"business\", \"world\"], \"default\": \"world\"}",
+ "status": "ok",
+ "n_keywords": 160
+}

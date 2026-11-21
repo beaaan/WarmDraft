@@ -251,3 +251,39 @@ Asked for by the team: an encoder that learns from the written model first and i
   - T11b: D beats both W and E on 6 of 9 at 16 and on 5 of 9 at 64, exactly the threshold.
   - T11c: D@0 beats W@0 on 5 of 9, exactly the threshold. D@0 is significantly worse than W@0 on Banking77 (−0.42), VSMEC and ViHSD.
   - Not controlled for: D sees 4,000 unlabelled in-domain texts and 250 extra steps that E does not. A shuffled-write teacher would separate the written knowledge from that exposure; it was not run.
+
+## T12: shuffled-teacher control for T11 (registered 2026-11-21, before any T12 run)
+
+T11's student sees 4,000 unlabelled in-domain texts and trains 250 extra steps, which E does not. T12 asks whether the gain comes from the written knowledge or from that exposure. It is the distillation version of RQ3's shuffled control.
+
+- **Runs:** as T11, with these changes.
+  - The teacher is write s with its vocabulary columns shuffled within document-frequency bins (`writer.shuffled`, seed s): the same scale, sparsity and output layer, but the wrong words.
+  - The pool, the steps and the recipe are unchanged.
+  - The student is called **S**. Budgets 0, 16 and 64; seeds 0–5; same label samples.
+- **T12, pass rule:** the written knowledge drives the T11 gain if D − S (T11's D, same seed) has CI > 0 on at least 5 of 9 datasets at each of b = 0, 16 and 64.
+- **Reported either way:** S − E at 16 and 64, which is the share of the gain that exposure alone gives.
+- **2026-11-21, after the T12 runs:** scored exactly as registered. **PASS**: D − S has CI > 0 on 9 of 9 datasets at 0 labels, 8 of 9 at 16 (not VI SMS) and 8 of 9 at 64 (not VI SMS).
+  - S − E is near zero or negative on most panels, for example AG News at 16 labels −0.072 and SST-2 at 64 labels −0.073.
+  - So the extra unlabelled texts and steps alone do not explain T11. The gain needs the written knowledge.
+
+## T13: LLM-written keyword rules (registered 2026-11-21, before any keyword rule was written)
+
+The brief lists "LLM-written keyword rules" as the simplest alternative to writing weights. It was never run.
+
+- **Prompt:** `keywords/<dataset>/prompt.md`, rendered by `scripts/keyword_rules.py render` from `warmdraft.keywords`.
+  - It carries the same task description and class names as the weight prompt, but no vocabulary and no network.
+  - The LLM lists 1–40 keywords per class (1–15 with more than 16 classes), each 1–3 words, plus a tie-break `priority` and a `default` class.
+- **Writes:**
+  - 3 per LLM per dataset, from Opus 5.5 and GPT-6.2-Astra, each in a fresh agent whose only tool use is reading its prompt.
+  - The transcript check and the rejection rules are the same as for weight writes. Rejected replies are kept and redone.
+- **Classifier:** the rules exactly as written, with no training. Each class scores one point per distinct keyword found as consecutive tokens after the shared normalisation (`text.tokens`). The highest score wins, ties go to `priority`, and no match goes to `default`.
+- **Evaluation:** macro-F1 on the official test split of the 9 datasets.
+- **T13, pass rule:** written weights beat written keyword rules at zero labels. W@0 − K has 95% CI > 0 on at least 5 of 9 datasets.
+  - W@0 is the `written` arm at budget 0 in `main`/`main_ext`, averaged over seeds per write.
+  - K is a keyword write.
+  - Pairs are formed by LLM and by rank within LLM (the k-th accepted weight write with the k-th accepted keyword write).
+- **Reported either way:** K against the zero-label distilled BERT (T11's D@0), and the smallest budget at which TF-IDF + LR, or the random-start MLP, beats K.
+- **2026-11-21, after the keyword writes:** 57 replies were collected for 54 slots. Three Banking77 replies from GPT-6.2-Astra were rejected under the registered schema rule and kept with the reason: `astra_1`, `astra_3` and `astra_4`. All three changed class names (`reverted_card_payment?` without the `?`, and `Refund_not_showing_up` lower-cased). They were redone as `astra_5` and `astra_6`, so Banking77 Astra uses `astra_2`, `astra_5` and `astra_6`. Every transcript passed the one-read check.
+- **T13 scored as registered: PASS.**
+  - W@0 − K has CI > 0 on 6 of 9 datasets: SST-2, VSFC, VSMEC, ViHSD, Banking77 and DBpedia.
+  - It ties on ViOCD and AG News, and the keyword rules are ahead on VI SMS without significance (−0.054 [−0.151, +0.046]).
