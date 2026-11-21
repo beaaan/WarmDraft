@@ -161,7 +161,7 @@ New sets, all on official splits: VSFC topic (VI, 4 classes), VSMEC emotion (VI,
 
 ## Part 3: tests proposed by outside reviewers (Nov 21; rules in `docs/PREREG.md` part 3, results in `reports/prospective.md`)
 
-GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claims that could fail. The rules were registered before any of these runs, and all 11 verdicts are reported: 8 passed, 3 failed.
+GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claims that could fail; T10–T11 were added by the team. The rules were registered before any of these runs, and every verdict is reported.
 
 | Test | Claim | Verdict | Key numbers |
 |---|---|---|---|
@@ -176,6 +176,12 @@ GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claim
 | T7 | Training learns useful links the writer never wrote | ✅ | +0.021 AG News, +0.031 Banking77, +0.013 VSFC |
 | T8 | All-label ensemble with written starts beats all-random | ❌ | 0 of 9 panels better; VI SMS worse (−0.017). At 64 labels, averaging the 6 writes helps on 7 of 9 (+0.014 to +0.048) |
 | T9 | Zero-label written model beats few-shot fine-tuned encoders (DistilBERT / PhoBERT-base-v2) at 16 and 64 labels | ❌ (16: 7 of 9 ✓; 64: 4 of 9, needed 5) | At 16 labels it wins on all except VI SMS (−0.16) and ViOCD (tie). At 64 it still wins on Banking77 (+0.47), VSFC (+0.18), VSMEC (+0.11) and ViHSD (+0.10). The encoder overtakes it at 64 on AG News, SST-2, ViOCD and DBpedia (0.949 vs 0.887), and at 256 on VSFC (and, not significantly, VSMEC: 0.403 vs 0.398). It never does on ViHSD or Banking77 within 256 |
+| T10a | Averaging written-model and encoder probabilities beats both (16 and 64 labels) | ❌ (16: 2 of 9; 64: 1 of 9) | Beats both at 16 on AG News (0.806 vs 0.739 / 0.735) and DBpedia (0.901 vs 0.887 / 0.647); at 64 only on VSMEC. Mostly lands between the two |
+| T10b | Encoder fine-tuned on top of the frozen written model beats both | ❌ (0 of 9 at either budget) | R stays near W and is significantly worse than the better component on 17 of 27 panels. Likely cause (not tested): the frozen written logits already fit the few labelled examples, so the encoder gets little gradient |
+| T10c | Fusion is rarely worse than its better component | ❌ (9 of 27, allowed ≤ 3) | Hurts where one side dominates: DBpedia at 64 and 256 (−0.03), ViHSD at 16 and 64 (−0.13, −0.06). Safe and helpful at 256 on VSMEC (+0.058) and VI SMS (+0.007) |
+| T11a | BERT distilled from the zero-label written model, then fine-tuned (D), beats plain BERT (E) | ✅ (16: 8 of 9; 64: 7 of 9) | at 16: +0.39 VSFC, +0.31 DBpedia, +0.17 SST-2, +0.11 AG News. At 256 it ties or wins everywhere except VI SMS (−0.019) |
+| T11b | D beats both the written model and E | ✅ (16: 6 of 9; 64: 5 of 9, exactly the threshold) | Fails on Banking77: distillation reaches only 0.17 at 0 labels and 0.06 at 16, against 0.60 for the written model. Likely cause (not tested): 250 steps is too short for a 77-class head |
+| T11c | With zero labels, the BERT student beats its written teacher | ✅ (5 of 9, exactly the threshold) | +0.14 SST-2, +0.11 AG News, +0.10 VI SMS, +0.08 DBpedia (0.964), +0.03 ViOCD. Worse on Banking77, VSMEC, ViHSD. Zero-label D matches E trained on 64–256 labels on SST-2, AG News and DBpedia |
 
 **What it changes:**
 - **Defensible now:** the low-label gain is not an artefact of an undertrained or untuned baseline (T4, T4b), not class-name string matching (T2), and holds against TF-IDF on the new datasets (T5, T5b).
@@ -185,6 +191,14 @@ GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claim
   - "The network does more than keywords" is not supported at zero labels (T6).
   - "A better final model via ensembles" is still not supported (T8).
 - **Against pretrained encoders (T9):** the written draft's niche is ≤ 16 labels, many-class tasks, and Vietnamese tasks with implicit cues. There it beats a fine-tuned 66–135M-parameter encoder using a 2,000-word bag-of-words MLP on CPU. With 64+ labels the encoder wins on most English sets and the easier Vietnamese ones. PhoBERT used `pyvi` segmentation, not VnCoreNLP, which may understate it slightly.
+- **Combining with an encoder (T10, T11):** how the two are combined matters.
+  - Mixing outputs (fusion) or stacking BERT on the frozen draft does not beat both.
+  - Using the draft as a zero-label teacher for BERT does, on 5–6 of 9 datasets. It is the strongest result of the project so far.
+  - Exploratory, not registered: fusion gains when the two components are close (Spearman −0.46 between their gap and fusion's gain). Across the 27 panels it averages 0.696 against 0.672 for W, 0.600 for E and 0.704 for picking the better one with hindsight.
+  - Caveats for T11:
+    - the extra unlabelled texts are not controlled for (no shuffled-teacher run);
+    - the encoder recipe was not tuned;
+    - distillation fails on Banking77 (77 classes).
 
 ## Process notes
 
@@ -204,7 +218,8 @@ GPT-6.2-Astra (R1) and Claude Fable 5.2 (R2) read the results and proposed claim
 - **Tier 2/3 work still to do:**
   - ~~pseudo-label baseline at equal API cost~~ and ~~the LLM classifying directly~~: done (above);
   - prior-regularisation experiment;
-  - ~~PhoBERT / DistilBERT few-shot~~: done (T9 above);
+  - ~~PhoBERT / DistilBERT few-shot~~ (T9), ~~written model + encoder hybrids~~ (T10) and ~~distillation~~ (T11): done;
+  - shuffled-write teacher control for T11 (separates the written knowledge from the extra unlabelled texts and steps);
   - fresh post-registration news set (R2) and prospective SMS collection (R1);
   - tokenisation and robustness ablations;
   - error analysis;

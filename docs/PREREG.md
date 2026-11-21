@@ -197,3 +197,57 @@ R2 proposed this test; it was listed above as not run. The rule below is R2's, w
 - **2026-11-21, after the encoder runs:** T9 scored exactly as registered. **FAIL**:
   - at 16 labels the CI is > 0 on 7 of 9 datasets (the 16-label condition holds);
   - at 64 labels it is > 0 on only 4 of 9 (the pass needs 5).
+
+## T10: written model combined with a fine-tuned encoder (registered 2026-11-21, before any hybrid run)
+
+Proposed by the team after T9: T9 showed the written model wins at few labels and on some hard tasks, and the encoder wins with more labels. T10 asks whether combining them beats both.
+
+- **Runs:**
+  - The 9 official splits, budgets 16, 64 and 256, seeds 0–5.
+  - Seed s uses the s-th accepted write of the dataset (sorted file names), so each of the 6 writes is used exactly once.
+  - Every arm in a cell uses the same nested label sample (`runner.labelled`).
+- **Components, all with recipes fixed before this test:**
+  - **W:** the written model, trained on the b labels with the frozen MLP recipe. This is the `written` arm of `main`.
+  - **E:** the encoder with the T9 recipe, seed s. It is rerun so that its test probabilities can be kept.
+- **Hybrids:**
+  - **F (fusion):** the mean of W's and E's test probabilities, with equal weights and no tuning.
+  - **R (residual):** the encoder fine-tuned on top of W. Logits = encoder(text) + W(bag of words).
+    - W is kept frozen.
+    - The encoder's final classification layer starts at zero, so R starts exactly at W.
+    - The encoder is trained with the T9 recipe (same steps, seed s).
+- **Statistics:** paired by seed, 95% seed-bootstrap CI (`boot_ci`, as in T1–T9).
+- **T10a (fusion), pass rule:** F − E and F − W both have CI > 0 on at least 5 of 9 datasets at b = 16, and on at least 5 of 9 at b = 64.
+- **T10b (residual), pass rule:** the same rule with R in place of F.
+- **T10c (no-harm check), pass rule:** across the 27 (dataset, budget) panels, F is significantly worse than its better component on at most 3. The better component is the one with the higher mean; significantly worse means CI < 0.
+- **Reported either way:**
+  - the same no-harm count for R;
+  - every panel at 256 labels;
+  - E's F1 against `results/encoders.csv` for seeds 0–4, as a reproducibility check.
+- **2026-11-21, after the hybrid runs:** T10 scored exactly as registered. All three tests **FAIL**:
+  - T10a: F beats both components on 2 of 9 datasets at 16 labels and 1 of 9 at 64.
+  - T10b: R beats both on 0 of 9 at either budget.
+  - T10c: F is significantly worse than its better component on 9 of 27 panels (allowed ≤ 3).
+  - Reproducibility: E matches `results/encoders.csv` within 0.006, and W matches `main`/`main_ext` within 0.0011.
+
+## T11: BERT trained from the written model by distillation (registered 2026-11-21, before any distillation run)
+
+Asked for by the team: an encoder that learns from the written model first and is then fine-tuned on labels, so the result is a single BERT model. T10's R also starts at W, but it needs W at test time.
+
+- **Pairing:** the same datasets, budgets, seeds 0–5 and write assignment as T10 (seed s uses write s). W and E are T10's rows from `results/hybrid.csv`.
+- **Teacher:** W@0, the written model of write s with no label training (`writer.build_model(w, s)`).
+- **Stage 1 (distil, no labels):**
+  - Pool: 4,000 training texts (all, if fewer), drawn with `np.random.default_rng(s)`. Their labels are never read.
+  - Targets: the teacher's softmax probabilities.
+  - Training: the T9 recipe with soft-target cross-entropy, run for exactly 250 steps (one epoch of a 4,000-text pool at batch 16).
+  - The result is **D@0**.
+- **Stage 2 (fine-tune):** start from D@0, head included, and fine-tune on the b labels with the T9 recipe. The result is **D@b**, for b = 16, 64 and 256.
+- **Statistics:** paired by seed, 95% seed-bootstrap CI.
+- **T11a, pass rule:** D@b − E@b has CI > 0 on at least 5 of 9 datasets at b = 16, and on at least 5 of 9 at b = 64.
+- **T11b, pass rule:** D@b beats both W@b and E@b (both CIs > 0) on at least 5 of 9 datasets at b = 16, and on at least 5 of 9 at b = 64. This is T10's "beats both" rule.
+- **T11c, pass rule:** the student beats its teacher with no labels: D@0 − W@0 has CI > 0 on at least 5 of 9 datasets.
+- **Reported either way:** every panel at 256 labels, and D@b against T10's R and F.
+- **2026-11-21, after the distillation runs:** T11 scored exactly as registered. All three tests **PASS**:
+  - T11a: D beats E on 8 of 9 datasets at 16 labels and 7 of 9 at 64.
+  - T11b: D beats both W and E on 6 of 9 at 16 and on 5 of 9 at 64, exactly the threshold.
+  - T11c: D@0 beats W@0 on 5 of 9, exactly the threshold. D@0 is significantly worse than W@0 on Banking77 (−0.42), VSMEC and ViHSD.
+  - Not controlled for: D sees 4,000 unlabelled in-domain texts and 250 extra steps that E does not. A shuffled-write teacher would separate the written knowledge from that exposure; it was not run.

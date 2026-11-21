@@ -1,4 +1,4 @@
-"""Score the PREREG part 3 tests (T1-T8) exactly as registered and write reports/prospective.md.
+"""Score the PREREG part 3 tests (T1-T10) exactly as registered and write reports/prospective.md.
 
 Inputs: results/p3_*.csv from scripts/experiment.py, scripts/baselines.py and
 scripts/keyword_probe.py, the saved test probabilities under runs/proba/, and the earlier grids
@@ -7,6 +7,7 @@ scripts/keyword_probe.py, the saved test probabilities under runs/proba/, and th
 
 from __future__ import annotations
 
+import functools
 import glob
 from pathlib import Path
 
@@ -388,6 +389,117 @@ def t9() -> tuple[str, list[str]]:
     return verdict(ok), out
 
 
+@functools.cache
+def _t10() -> tuple[pd.DataFrame, dict, list[str]]:
+    """Per (dataset, budget): means and paired CIs of the hybrids F, R against the components W, E."""
+    h = load("hybrid").pivot_table(index=["dataset", "budget", "seed"], columns="arm", values="macro_f1")
+    rows, counts = [], {"F": {"16": 0, "64": 0, "harm": 0}, "R": {"16": 0, "64": 0, "harm": 0}}
+    for name in data.EVAL_DATASETS:
+        for b in ("16", "64", "256"):
+            c = h.loc[(name, b)]
+            better = "W" if c.W.mean() >= c.E.mean() else "E"
+            row = {"dataset": name, "budget": b, **{k: f"{c[k].mean():.3f}" for k in ("W", "E", "F", "R")}}
+            for hy in ("F", "R"):
+                lo = {}
+                for comp in ("E", "W"):
+                    _, lo[comp], hi, row[f"{hy} − {comp}"] = ci_text((c[hy] - c[comp]).to_numpy())
+                    if comp == better and hi < 0:
+                        counts[hy]["harm"] += 1
+                if b in ("16", "64") and min(lo.values()) > 0:
+                    counts[hy][b] += 1
+            rows.append(row)
+    enc = load("encoders").set_index(["dataset", "budget", "seed"]).macro_f1
+    e = h.E.reset_index().query("seed < 5").set_index(["dataset", "budget", "seed"]).E
+    main = load("main", "main_ext").query("arm == 'written' and scheme == 'official'")
+    main = main.set_index(["dataset", "budget", "seed", "write"]).macro_f1
+    w = load("hybrid").query("arm == 'W'").set_index(["dataset", "budget", "seed", "write"]).macro_f1
+    checks = [f"Reproducibility: E vs `results/encoders.csv` (seeds 0–4), max |Δ| = {(e - enc.reindex(e.index)).abs().max():.4f}, "
+              f"mean Δ = {(e - enc.reindex(e.index)).mean():+.4f}; W vs the `written` arm of `main`/`main_ext`, "
+              f"max |Δ| = {(w - main.reindex(w.index)).abs().max():.4f}.", ""]
+    return pd.DataFrame(rows), counts, checks
+
+
+def _t10_pass(hy: str) -> tuple[bool, str]:
+    c = _t10()[1][hy]
+    return c["16"] >= 5 and c["64"] >= 5, f"beats both components (CI > 0) at 16: {c['16']} of 9; at 64: {c['64']} of 9"
+
+
+def t10a() -> tuple[str, list[str]]:
+    table, counts, checks = _t10()
+    ok, txt = _t10_pass("F")
+    out = ["## T10. Written model combined with a fine-tuned encoder (team)", "",
+           "W = written MLP trained on the b labels; E = encoder (T9 recipe); F = mean of W and E probabilities; "
+           "R = encoder fine-tuned on top of frozen W logits (zero-initialised head). Seeds 0–5, seed s uses write s. "
+           "95% seed CI.", "",
+           pd.DataFrame(table).to_markdown(index=False), "", *checks,
+           f"T10a (fusion) verdict: {verdict(ok)} ({txt})", "",
+           f"Residual R no-harm count (descriptive): significantly worse than the better component on "
+           f"{counts['R']['harm']} of 27 panels.", ""]
+    return verdict(ok), out
+
+
+def t10b() -> tuple[str, list[str]]:
+    ok, txt = _t10_pass("R")
+    return verdict(ok), [f"T10b (residual) verdict: {verdict(ok)} ({txt})", ""]
+
+
+def t10c() -> tuple[str, list[str]]:
+    harm = _t10()[1]["F"]["harm"]
+    ok = harm <= 3
+    return verdict(ok), [f"T10c (fusion no-harm) verdict: {verdict(ok)} (significantly worse than the better component "
+                         f"on {harm} of 27 panels; allowed ≤ 3)", ""]
+
+
+@functools.cache
+def _t11() -> tuple[pd.DataFrame, dict]:
+    """D (distilled from W@0, then fine-tuned) against T10's W, E, F, R, paired by seed."""
+    d = load("distill").pivot_table(index=["dataset", "budget", "seed"], columns="arm", values="macro_f1")
+    h = load("hybrid").pivot_table(index=["dataset", "budget", "seed"], columns="arm", values="macro_f1")
+    rows, counts = [], {"a16": 0, "a64": 0, "b16": 0, "b64": 0, "c": 0}
+    for name in data.EVAL_DATASETS:
+        z = d.loc[(name, "0")]
+        _, lo, _, txt = ci_text((z.D - z.W).to_numpy())
+        counts["c"] += lo > 0
+        rows.append({"dataset": name, "budget": "0", "W": f"{z.W.mean():.3f}", "D": f"{z.D.mean():.3f}", "D − W": txt})
+        for b in ("16", "64", "256"):
+            c = h.loc[(name, b)].join(d.loc[(name, b)].D)
+            row = {"dataset": name, "budget": b, "W": f"{c.W.mean():.3f}", "E": f"{c.E.mean():.3f}",
+                   "D": f"{c.D.mean():.3f}"}
+            lo = {}
+            for comp in ("E", "W", "F", "R"):
+                _, lo[comp], _, row[f"D − {comp}"] = ci_text((c.D - c[comp]).to_numpy())
+            if b in ("16", "64"):
+                counts[f"a{b}"] += lo["E"] > 0
+                counts[f"b{b}"] += min(lo["E"], lo["W"]) > 0
+            rows.append(row)
+    return pd.DataFrame(rows), counts
+
+
+def t11a() -> tuple[str, list[str]]:
+    table, c = _t11()
+    ok = c["a16"] >= 5 and c["a64"] >= 5
+    out = ["## T11. BERT distilled from the written model, then fine-tuned (team)", "",
+           "D@0 = encoder trained 250 steps on W@0's soft labels over 4,000 unlabelled training texts; "
+           "D@b = D@0 fine-tuned on b labels (T9 recipe). W, E, F, R from T10, same seeds, writes and labels. 95% seed CI.", "",
+           table.to_markdown(index=False), "",
+           f"T11a (D beats E) verdict: {verdict(ok)} (CI > 0 at 16: {c['a16']} of 9; at 64: {c['a64']} of 9)", ""]
+    return verdict(ok), out
+
+
+def t11b() -> tuple[str, list[str]]:
+    c = _t11()[1]
+    ok = c["b16"] >= 5 and c["b64"] >= 5
+    return verdict(ok), [f"T11b (D beats both W and E) verdict: {verdict(ok)} (at 16: {c['b16']} of 9; "
+                         f"at 64: {c['b64']} of 9)", ""]
+
+
+def t11c() -> tuple[str, list[str]]:
+    c = _t11()[1]
+    ok = c["c"] >= 5
+    return verdict(ok), [f"T11c (student beats teacher at 0 labels) verdict: {verdict(ok)} (D@0 − W@0 CI > 0 on "
+                         f"{c['c']} of 9)", ""]
+
+
 TESTS = {
     "T1": ("Random start reaches T90 by 2,048 labels (cost ratios partly grid artefacts)", t1),
     "T2": ("Written start beats a class-name-only start", t2),
@@ -400,6 +512,12 @@ TESTS = {
     "T7": ("Supervision teaches useful links the writer never wrote", t7),
     "T8": ("Mixing written starts into an all-label ensemble beats an all-random ensemble", t8),
     "T9": ("Zero-label written model beats few-shot fine-tuned encoders (16 and 64 labels)", t9),
+    "T10a": ("Fusing written model and encoder probabilities beats both (16 and 64 labels)", t10a),
+    "T10b": ("Encoder fine-tuned on top of the written model beats both (16 and 64 labels)", t10b),
+    "T10c": ("Fusion is rarely worse than its better component (≤ 3 of 27 panels)", t10c),
+    "T11a": ("BERT distilled from the written model beats plain BERT after fine-tuning (16 and 64 labels)", t11a),
+    "T11b": ("The distilled BERT beats both the written model and plain BERT (16 and 64 labels)", t11b),
+    "T11c": ("With zero labels, the distilled BERT beats its written teacher", t11c),
 }
 
 
