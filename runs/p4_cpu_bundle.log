@@ -1,0 +1,392 @@
+===== Part 4 CPU bundle run 1 (T13-diag, T14) (source: 84f1f7e6-6f90-4a0f-9b24-531a7ee423a8/task-373.log) =====
+p4_report syntax OK
+[T13-diag] -> C:\Users\bean\.gemini\antigravity-cli\brain\84f1f7e6-6f90-4a0f-9b24-531a7ee423a8\scratch\p4_out\results\p4_t13_diag.csv (54 rows, 37.8s)
+[T14] ViHSD test n=6680, overlap=823 (12.3%), conflict=98, clean=5845 (87.5%)
+[T14] -> C:\Users\bean\.gemini\antigravity-cli\brain\84f1f7e6-6f90-4a0f-9b24-531a7ee423a8\scratch\p4_out\results\p4_vihsd_clean.csv (1366 rows, 96.4s)
+[T5c] Running 2970 TF-IDF+LR jobs across 11 panels (workers=4)...
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\bean\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bean\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\multiprocessing\pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "E:\CS114_Proj\scripts\p4_cpu_bundle.py", line 112, in _job_t5c
+    m = runner.run_lr(prep, budget, seed, {"C": C, "class_weight": "balanced"})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CS114_Proj\src\warmdraft\runner.py", line 100, in run_lr
+    clf = LogisticRegression(max_iter=3000, **params).fit(prep.T_train[idx], prep.y_train[idx])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CS114_Proj\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py", line 1437, in fit
+    X, y = validate_data(
+           ^^^^^^^^^^^^^^
+  File "E:\CS114_Proj\.venv\Lib\site-packages\sklearn\utils\validation.py", line 3058, in validate_data
+    X, y = check_X_y(X, y, **check_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CS114_Proj\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1330, in check_X_y
+    X = check_array(
+        ^^^^^^^^^^^^
+  File "E:\CS114_Proj\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1113, in check_array
+    raise ValueError(
+ValueError: Found array with 0 sample(s) (shape=(0, 6451)) while a minimum of 1 is required by LogisticRegression.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\CS114_Proj\scripts\p4_cpu_bundle.py", line 685, in <module>
+    main()
+  File "E:\CS114_Proj\scripts\p4_cpu_bundle.py", line 681, in main
+    dispatch[s](a.out_dir)
+  File "E:\CS114_Proj\scripts\p4_cpu_bundle.py", line 143, in run_t5c
+    rows = list(pool.imap_unordered(_job_t5c, jobs, chunksize=8))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bean\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\multiprocessing\pool.py", line 451, in <genexpr>
+    return (item for chunk in result for item in chunk)
+                              ^^^^^^
+  File "C:\Users\bean\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+ValueError: Found array with 0 sample(s) (shape=(0, 6451)) while a minimum of 1 is required by LogisticRegression.
+
+===== Part 4 CPU bundle run 2 (T5c, T16, Rule S2, T15-BoW) (source: 84f1f7e6-6f90-4a0f-9b24-531a7ee423a8/task-378.log) =====
+[T13-diag] p4_t13_diag.csv already exists, skipping.
+[T14] p4_vihsd_clean.csv already exists, skipping.
+[T5c] Running 2640 TF-IDF+LR jobs across 11 panels (workers=4)...
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+E:\CS114_Proj\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1447: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+[T5c] -> C:\Users\bean\.gemini\antigravity-cli\brain\84f1f7e6-6f90-4a0f-9b24-531a7ee423a8\scratch\p4_out\results\p4_tfidf_reg.csv (2640 rows, 1628.0s)
+[T16] Running 14040 prior-reg / <url> ablation jobs (workers=4)...
+[T16] -> C:\Users\bean\.gemini\antigravity-cli\brain\84f1f7e6-6f90-4a0f-9b24-531a7ee423a8\scratch\p4_out\results\p4_prior_reg.csv (14040 rows, 369.1s)
+[Rule S2] Running 2640 class-safe selection jobs...
+[Rule S2] -> C:\Users\bean\.gemini\antigravity-cli\brain\84f1f7e6-6f90-4a0f-9b24-531a7ee423a8\scratch\p4_out\results\p4_rule_s2.csv (2640 rows, 385.9s)
+[T15-BoW] Running 750 Vietnamese perturbation jobs...
+[T15-BoW] -> C:\Users\bean\.gemini\antigravity-cli\brain\84f1f7e6-6f90-4a0f-9b24-531a7ee423a8\scratch\p4_out\results\p4_vi_robust_bow.csv (2250 rows, 25.1s)
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  22%|██▏       | 22/100 [00:00<00:00, 217.95it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 967.67it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\encoders.py:97: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+E:\CS114_Proj\scripts\p4_b77_fix.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[T11-B77] seed=0 (198.2s): W0@0=0.6069 D_b77@0=0.6615 D_b77_plain@16=0.6281 D_b77_kl@16=0.6652 D_b77_plain@64=0.6606 D_b77_kl@64=0.6775 D_b77_plain@256=0.7399 D_b77_kl@256=0.7197
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  37%|███▋      | 37/100 [00:00<00:00, 331.47it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 825.45it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\encoders.py:97: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+E:\CS114_Proj\scripts\p4_b77_fix.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[T11-B77] seed=1 (207.2s): W0@0=0.6167 D_b77@0=0.6568 D_b77_plain@16=0.5740 D_b77_kl@16=0.6510 D_b77_plain@64=0.6854 D_b77_kl@64=0.6888 D_b77_plain@256=0.7353 D_b77_kl@256=0.7211
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  22%|██▏       | 22/100 [00:00<00:00, 219.39it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 882.97it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\p4_b77_fix.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[T11-B77] seed=2 (224.3s): W0@0=0.5913 D_b77@0=0.6397 D_b77_plain@16=0.5413 D_b77_kl@16=0.6454 D_b77_plain@64=0.6908 D_b77_kl@64=0.6870 D_b77_plain@256=0.7414 D_b77_kl@256=0.7185
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  41%|████      | 41/100 [00:00<00:00, 370.91it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 874.07it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[T11-B77] seed=3 (207.2s): W0@0=0.5663 D_b77@0=0.5997 D_b77_plain@16=0.5199 D_b77_kl@16=0.5938 D_b77_plain@64=0.6575 D_b77_kl@64=0.6315 D_b77_plain@256=0.7410 D_b77_kl@256=0.6954
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  35%|███▌      | 35/100 [00:00<00:00, 325.99it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 906.12it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[T11-B77] seed=4 (209.4s): W0@0=0.6422 D_b77@0=0.6593 D_b77_plain@16=0.6242 D_b77_kl@16=0.6709 D_b77_plain@64=0.7192 D_b77_kl@64=0.6916 D_b77_plain@256=0.7689 D_b77_kl@256=0.7351
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 23/100 [00:00<00:00, 220.12it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 882.55it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\encoders.py:97: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+E:\CS114_Proj\scripts\p4_b77_fix.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[T11-B77] seed=5 (193.0s): W0@0=0.5554 D_b77@0=0.5985 D_b77_plain@16=0.5632 D_b77_kl@16=0.6084 D_b77_plain@64=0.6594 D_b77_kl@64=0.6363 D_b77_plain@256=0.7281 D_b77_kl@256=0.6951
+-> C:\Users\bean\.gemini\antigravity-cli\brain\84f1f7e6-6f90-4a0f-9b24-531a7ee423a8\scratch\p4_out\reports\part4.md
+  T5c        **PASS**
+  T11-B77a   **PASS**
+  T11-B77b   **PASS**
+  T14        **PASS**
+  T16-url    **PASS**

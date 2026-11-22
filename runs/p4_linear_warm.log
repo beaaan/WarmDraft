@@ -1,0 +1,80 @@
+===== Part 4 A1 1-layer linear collapse (p4_linear_warm.py) (source: 08946570-9ce1-4d50-87bb-e4a75484a384/task-326.log) =====
+[A1-Linear] vi_sms/official: 240 runs in 8.5s
+[A1-Linear] vi_ocd/official: 240 runs in 9.2s
+[A1-Linear] sst2/official: 240 runs in 94.3s
+[A1-Linear] ag_news/official: 240 runs in 145.6s
+[A1-Linear] vsfc_topic/official: 240 runs in 24.4s
+[A1-Linear] vsmec/official: 240 runs in 13.1s
+[A1-Linear] vihsd/official: 240 runs in 44.9s
+[A1-Linear] banking77/official: 240 runs in 65.3s
+[A1-Linear] dbpedia14/official: 240 runs in 175.6s
+[A1-Linear] vi_sms/heldout_batch: 240 runs in 10.4s
+
+Saved 2400 rows to E:\CS114_Proj\results\p4_linear_warm.csv in 591.5s
+
+=== PAIRED SUMMARY: mlp_written vs lin_w2w1 & lin_t6 (10 seeds, df=9) ===
+
+--- Budget b = 0 ---
+  vi_sms/offi      MLP=0.594 W2W1=0.554 (+0.0403+) T6=0.561 (+0.0333 ) LinRnd=0.461
+  vi_ocd/offi      MLP=0.785 W2W1=0.791 (-0.0054 ) T6=0.761 (+0.0245+) LinRnd=0.493
+  sst2/offi        MLP=0.675 W2W1=0.672 (+0.0032 ) T6=0.669 (+0.0061+) LinRnd=0.483
+  ag_news/offi     MLP=0.749 W2W1=0.754 (-0.0046 ) T6=0.748 (+0.0017 ) LinRnd=0.238
+  vsfc_topic/offi  MLP=0.671 W2W1=0.669 (+0.0020 ) T6=0.668 (+0.0032 ) LinRnd=0.209
+  vsmec/offi       MLP=0.398 W2W1=0.417 (-0.0193-) T6=0.396 (+0.0022 ) LinRnd=0.120
+  vihsd/offi       MLP=0.532 W2W1=0.545 (-0.0128-) T6=0.510 (+0.0218+) LinRnd=0.246
+  banking77/offi   MLP=0.596 W2W1=0.600 (-0.0044-) T6=0.558 (+0.0377+) LinRnd=0.011
+  dbpedia14/offi   MLP=0.891 W2W1=0.893 (-0.0012-) T6=0.889 (+0.0028+) LinRnd=0.057
+  vi_sms/held      MLP=0.510 W2W1=0.431 (+0.0784+) T6=0.509 (+0.0013 ) LinRnd=0.383
+  [Official 9 sets] MLP vs W2W1: 1W / 4L | MLP vs T6: 5W / 0L
+
+--- Budget b = 8 ---
+  vi_sms/offi      MLP=0.654 W2W1=0.624 (+0.0299 ) T6=0.610 (+0.0442 ) LinRnd=0.561
+  vi_ocd/offi      MLP=0.791 W2W1=0.791 (+0.0006 ) T6=0.769 (+0.0225+) LinRnd=0.641
+  sst2/offi        MLP=0.647 W2W1=0.667 (-0.0196-) T6=0.660 (-0.0124 ) LinRnd=0.508
+  ag_news/offi     MLP=0.741 W2W1=0.750 (-0.0090-) T6=0.737 (+0.0033 ) LinRnd=0.336
+  vsfc_topic/offi  MLP=0.669 W2W1=0.672 (-0.0034 ) T6=0.666 (+0.0025 ) LinRnd=0.395
+  vsmec/offi       MLP=0.389 W2W1=0.416 (-0.0268-) T6=0.397 (-0.0080 ) LinRnd=0.167
+  vihsd/offi       MLP=0.531 W2W1=0.550 (-0.0187-) T6=0.512 (+0.0197+) LinRnd=0.329
+  banking77/offi   MLP=0.587 W2W1=0.596 (-0.0086 ) T6=0.546 (+0.0408+) LinRnd=0.012
+  dbpedia14/offi   MLP=0.890 W2W1=0.892 (-0.0020-) T6=0.887 (+0.0027+) LinRnd=0.217
+  vi_sms/held      MLP=0.622 W2W1=0.482 (+0.1401+) T6=0.595 (+0.0274 ) LinRnd=0.539
+  [Official 9 sets] MLP vs W2W1: 0W / 5L | MLP vs T6: 4W / 0L
+
+--- Budget b = 64 ---
+  vi_sms/offi      MLP=0.703 W2W1=0.707 (-0.0040 ) T6=0.720 (-0.0177 ) LinRnd=0.708
+  vi_ocd/offi      MLP=0.806 W2W1=0.797 (+0.0091 ) T6=0.787 (+0.0187+) LinRnd=0.753
+  sst2/offi        MLP=0.652 W2W1=0.669 (-0.0167-) T6=0.673 (-0.0207-) LinRnd=0.532
+  ag_news/offi     MLP=0.747 W2W1=0.761 (-0.0132-) T6=0.755 (-0.0071 ) LinRnd=0.549
+  vsfc_topic/offi  MLP=0.658 W2W1=0.672 (-0.0139-) T6=0.663 (-0.0056 ) LinRnd=0.360
+  vsmec/offi       MLP=0.391 W2W1=0.416 (-0.0254-) T6=0.400 (-0.0091-) LinRnd=0.185
+  vihsd/offi       MLP=0.523 W2W1=0.552 (-0.0288-) T6=0.513 (+0.0097 ) LinRnd=0.326
+  banking77/offi   MLP=0.610 W2W1=0.610 (-0.0000 ) T6=0.565 (+0.0447+) LinRnd=0.168
+  dbpedia14/offi   MLP=0.894 W2W1=0.895 (-0.0014-) T6=0.892 (+0.0017 ) LinRnd=0.624
+  vi_sms/held      MLP=0.807 W2W1=0.584 (+0.2234+) T6=0.711 (+0.0966+) LinRnd=0.723
+  [Official 9 sets] MLP vs W2W1: 0W / 6L | MLP vs T6: 2W / 2L
+
+--- Budget b = 256 ---
+  vi_sms/offi      MLP=0.840 W2W1=0.747 (+0.0929+) T6=0.802 (+0.0382 ) LinRnd=0.825
+  vi_ocd/offi      MLP=0.829 W2W1=0.803 (+0.0261+) T6=0.803 (+0.0260+) LinRnd=0.810
+  sst2/offi        MLP=0.676 W2W1=0.684 (-0.0073 ) T6=0.693 (-0.0167-) LinRnd=0.596
+  ag_news/offi     MLP=0.777 W2W1=0.774 (+0.0027 ) T6=0.775 (+0.0022 ) LinRnd=0.693
+  vsfc_topic/offi  MLP=0.659 W2W1=0.671 (-0.0121-) T6=0.663 (-0.0033 ) LinRnd=0.427
+  vsmec/offi       MLP=0.400 W2W1=0.427 (-0.0266-) T6=0.405 (-0.0051 ) LinRnd=0.208
+  vihsd/offi       MLP=0.514 W2W1=0.553 (-0.0388-) T6=0.520 (-0.0056 ) LinRnd=0.334
+  banking77/offi   MLP=0.651 W2W1=0.633 (+0.0179+) T6=0.605 (+0.0455+) LinRnd=0.323
+  dbpedia14/offi   MLP=0.903 W2W1=0.901 (+0.0016+) T6=0.899 (+0.0031+) LinRnd=0.789
+  vi_sms/held      MLP=0.852 W2W1=0.657 (+0.1942+) T6=0.767 (+0.0841+) LinRnd=0.854
+  [Official 9 sets] MLP vs W2W1: 4W / 3L | MLP vs T6: 3W / 1L
+
+--- Budget b = all ---
+  vi_sms/offi      MLP=0.882 W2W1=0.781 (+0.1011+) T6=0.853 (+0.0292 ) LinRnd=0.893
+  vi_ocd/offi      MLP=0.889 W2W1=0.830 (+0.0587+) T6=0.851 (+0.0379+) LinRnd=0.890
+  sst2/offi        MLP=0.765 W2W1=0.778 (-0.0134-) T6=0.782 (-0.0169-) LinRnd=0.786
+  ag_news/offi     MLP=0.879 W2W1=0.873 (+0.0058+) T6=0.873 (+0.0057+) LinRnd=0.875
+  vsfc_topic/offi  MLP=0.736 W2W1=0.709 (+0.0262+) T6=0.703 (+0.0326+) LinRnd=0.683
+  vsmec/offi       MLP=0.438 W2W1=0.445 (-0.0075 ) T6=0.440 (-0.0023 ) LinRnd=0.357
+  vihsd/offi       MLP=0.579 W2W1=0.575 (+0.0045 ) T6=0.569 (+0.0106+) LinRnd=0.518
+  banking77/offi   MLP=0.871 W2W1=0.793 (+0.0776+) T6=0.812 (+0.0583+) LinRnd=0.824
+  dbpedia14/offi   MLP=0.963 W2W1=0.960 (+0.0025+) T6=0.961 (+0.0021+) LinRnd=0.963
+  vi_sms/held      MLP=0.883 W2W1=0.716 (+0.1668+) T6=0.825 (+0.0571 ) LinRnd=0.900
+  [Official 9 sets] MLP vs W2W1: 6W / 1L | MLP vs T6: 6W / 1L

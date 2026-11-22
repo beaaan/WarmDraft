@@ -1,0 +1,7 @@
+{
+  "n_test": 6680,
+  "n_overlap": 823,
+  "n_conflict_rows": 98,
+  "n_conflict_texts": 207,
+  "n_clean": 5845
+}
