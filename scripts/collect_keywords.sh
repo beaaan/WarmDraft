@@ -24,5 +24,6 @@ for name in "$@"; do
   if [[ "$calls" -lt 1 || "$calls" != "$reads_prompt" ]]; then
     extra=(--reject "transcript: $calls tool calls, $reads_prompt reads of own prompt")
   fi
-  uv run python scripts/keyword_rules.py save "$ds" "$llm" "$k" "$reply" --agent "$name" "${extra[@]}" 2>&1 | grep -v Warning
+  uv run python scripts/keyword_rules.py save "$ds" "$llm" "$k" "$reply" --agent "$name" \
+    --note "transcript: $calls tool call(s)" "${extra[@]}" 2>&1 | grep -v Warning
 done

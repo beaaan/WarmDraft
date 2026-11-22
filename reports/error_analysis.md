@@ -29,38 +29,38 @@ Share of test texts where W and E predict the same class, and who is right when 
 
 ## B. Vocabulary coverage at zero labels
 
-A text is covered if it contains at least one term the write gave a weight. Accuracy of W@0 and D@0 on covered and uncovered test texts. Mean over seeds.
+A text is covered if it contains at least one term the write gave a weight. Accuracy of W@0 and D@0 on covered and uncovered test texts, plus the exact additive decomposition of overall accuracy gain into covered and uncovered contributions (`cov + uncov = overall`). Mean over seeds.
 
-| dataset    | texts with no written term   | W@0 acc. (covered / not)   | D@0 acc. (covered / not)   |
-|:-----------|:-----------------------------|:---------------------------|:---------------------------|
-| vi_sms     | 4%                           | 0.64 / 0.64                | 0.74 / 0.52                |
-| vi_ocd     | 5%                           | 0.78 / 0.63                | 0.81 / 0.72                |
-| sst2       | 14%                          | 0.72 / 0.50                | 0.82 / 0.78                |
-| ag_news    | 5%                           | 0.78 / 0.24                | 0.87 / 0.76                |
-| vsfc_topic | 4%                           | 0.84 / 0.42                | 0.86 / 0.45                |
-| vsmec      | 19%                          | 0.45 / 0.33                | 0.49 / 0.38                |
-| vihsd      | 42%                          | 0.72 / 0.92                | 0.76 / 0.91                |
-| banking77  | 0%                           | 0.60 / 0.02                | 0.24 / 0.08                |
-| dbpedia14  | 1%                           | 0.90 / 0.12                | 0.97 / 0.86                |
+| dataset    | texts with no written term   | W@0 acc. (covered / not)   | D@0 acc. (covered / not)   | overall D@0 − W@0 acc. (cov + uncov)   |
+|:-----------|:-----------------------------|:---------------------------|:---------------------------|:---------------------------------------|
+| vi_sms     | 4%                           | 0.64 / 0.64                | 0.74 / 0.52                | +0.088 (+0.095 + -0.006)               |
+| vi_ocd     | 5%                           | 0.78 / 0.63                | 0.81 / 0.72                | +0.033 (+0.026 + +0.007)               |
+| sst2       | 14%                          | 0.72 / 0.50                | 0.82 / 0.78                | +0.129 (+0.086 + +0.043)               |
+| ag_news    | 5%                           | 0.78 / 0.24                | 0.87 / 0.76                | +0.111 (+0.087 + +0.024)               |
+| vsfc_topic | 4%                           | 0.84 / 0.42                | 0.86 / 0.45                | +0.022 (+0.021 + +0.001)               |
+| vsmec      | 19%                          | 0.45 / 0.33                | 0.49 / 0.38                | +0.042 (+0.032 + +0.010)               |
+| vihsd      | 42%                          | 0.72 / 0.92                | 0.76 / 0.91                | +0.012 (+0.019 + -0.007)               |
+| banking77  | 0%                           | 0.60 / 0.02                | 0.24 / 0.08                | -0.356 (-0.356 + +0.000)               |
+| dbpedia14  | 1%                           | 0.90 / 0.12                | 0.97 / 0.86                | +0.076 (+0.069 + +0.007)               |
 
 ## C. Wrong-sign written terms (binary sets)
 
-Terms the write pushes toward one class (output weights × first-layer weights, ReLU ignored) while the training labels associate them with the other (|log-odds| > 0.5, at least 20 training texts). Sorted by how many of the 6 writes get the sign wrong (at least 3), then by frequency.
+Terms whose exact single-term ReLU logit shift `f(e_t) − f(0)` (same formula as T6) pushes toward one class while the training labels associate them with the other (|log-odds| > 0.5, at least 20 training texts). Sorted by how many of the 6 writes get the sign wrong (at least 3), then by frequency. (Fixed after review: an earlier version linearised `W2 @ W1` without ReLU, which overcounted negative weights on inactive units in VI SMS.)
 
 ### vi_sms
 
-| term        |   writes with wrong sign (of 6) | wrong writes push toward   | labels say   | train count (ham / spam_or_scam)   |
-|:------------|--------------------------------:|:---------------------------|:-------------|:-----------------------------------|
-| truy cap    |                               6 | spam_or_scam               | ham          | 299 / 7                            |
-| tai khoan   |                               6 | spam_or_scam               | ham          | 259 / 32                           |
-| truy cập    |                               6 | spam_or_scam               | ham          | 269 / 7                            |
-| lh <number> |                               6 | spam_or_scam               | ham          | 246 / 4                            |
-| xac         |                               6 | spam_or_scam               | ham          | 98 / 16                            |
-| tham gia    |                               6 | spam_or_scam               | ham          | 91 / 15                            |
-| lh          |                               5 | spam_or_scam               | ham          | 653 / 7                            |
-| tại <url>   |                               5 | spam_or_scam               | ham          | 337 / 48                           |
+| term      |   writes with wrong sign (of 6) | wrong writes push toward   | labels say   | train count (ham / spam_or_scam)   |
+|:----------|--------------------------------:|:---------------------------|:-------------|:-----------------------------------|
+| tại <url> |                               4 | spam_or_scam               | ham          | 337 / 48                           |
+| truy cap  |                               4 | spam_or_scam               | ham          | 299 / 7                            |
+| truy cập  |                               4 | spam_or_scam               | ham          | 269 / 7                            |
+| choi      |                               4 | spam_or_scam               | ham          | 124 / 5                            |
+| lh        |                               3 | spam_or_scam               | ham          | 653 / 7                            |
+| lh <num>  |                               3 | spam_or_scam               | ham          | 406 / 0                            |
+| gọi       |                               3 | spam_or_scam               | ham          | 275 / 43                           |
+| cập       |                               3 | spam_or_scam               | ham          | 287 / 16                           |
 
-`<url>`: 957 ham and 420 spam training messages contain a link; 6 of 6 writes push it toward spam (median push +4.35).
+`<url>`: 957 ham and 420 spam training messages contain a link; 5 of 6 writes push it toward spam in exact single-term ReLU output (median push +1.63; one Astra write is 0.00 alone because negative hidden biases clamp single-term input).
 
 ### vi_ocd
 

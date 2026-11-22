@@ -10,6 +10,18 @@ Rules: `docs/PREREG.md`, extension change log (descriptive check, added after th
 | banking77  | 0.794 | all        | all        | all        | all          |          1   |              1   |
 | dbpedia14  | 0.865 | 512        | 0          | 64         | 0            |         18   |           3937.8 |
 
+## Sensitivity: self-consistent 4× T90 (`0.9 × random_4x@all`, added after review)
+
+On VSMEC, 4× training raises `random@all` from 0.397 to 0.471 (+0.074), so the frozen T90 (0.357) is only 75.8% of 4× full-data F1. Recomputing T90 from each dataset's 4× `random@all` (and incorporating T1's measured 4× crossings at 1,536–4,096 labels for VSFC and VSMEC) collapses VSMEC's ratio from 305×/84× to 2.9×:
+
+| dataset    |   4x random@all |   T90 (4x) | A labels   | B labels   | C labels   | B+C labels   | A $     | B+C $   | A/B+C (self-consistent 4x)   |
+|:-----------|----------------:|-----------:|:-----------|:-----------|:-----------|:-------------|:--------|:--------|:-----------------------------|
+| vsfc_topic |           0.728 |      0.656 | 1536       | 0          | all        | 0            | $61.44  | $0.75   | 82.0×                        |
+| vsmec      |           0.471 |      0.424 | 3072       | all        | all        | 1024         | $122.88 | $41.69  | 2.9×                         |
+| vihsd      |           0.6   |      0.54  | 4096       | all        | all        | 1024         | $163.84 | $41.66  | 3.9×                         |
+| banking77  |           0.878 |      0.791 | all        | all        | all        | all          | $400.12 | $401.18 | 1.0×                         |
+| dbpedia14  |           0.96  |      0.864 | 512        | 0          | 64         | 0            | $20.48  | $1.14   | 18.0×                        |
+
 ## Test macro-F1 under 4× training (mean ± SD over 5 seeds)
 
 ### vsfc_topic (T90 = 0.651)

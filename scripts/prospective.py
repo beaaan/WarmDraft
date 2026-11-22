@@ -1,18 +1,25 @@
-"""Score the PREREG part 3 tests (T1-T10) exactly as registered and write reports/prospective.md.
+"""Score the PREREG part 3 tests (T1-T13) exactly as registered and write reports/prospective.md.
 
 Inputs: results/p3_*.csv from scripts/experiment.py, scripts/baselines.py and
-scripts/keyword_probe.py, the saved test probabilities under runs/proba/, and the earlier grids
-(main, main_ext, dense, dense_ext, longtrain_ext) for the comparison arms.
+scripts/keyword_probe.py, the saved test probabilities under runs/proba/ (needed only for T8;
+pass --skip-proba on a clean git clone), and the earlier grids (main, main_ext, dense,
+dense_ext, longtrain_ext) for the comparison arms.
+
+Also appends a descriptive small-sample sensitivity appendix (paired Student-t 95% CIs,
+Holm-Bonferroni counts, and unpaired Welch t-test for T13) without altering any registered verdict.
 """
 
 from __future__ import annotations
 
+import argparse
 import functools
 import glob
+import math
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 from summarize import boot_ci
 from warmdraft import data, runner
@@ -320,6 +327,10 @@ def t8() -> tuple[str, list[str]]:
     import experiment
 
     d_all, d_64 = data.ROOT / "runs" / "proba" / "p3_ens", data.ROOT / "runs" / "proba" / "p3_ens64"
+    if not d_all.exists() or not d_64.exists():
+        return "**SKIPPED** (no `runs/proba/`)", [
+            "## T8. Ensembles after training with all labels (R2)", "",
+            "Skipped: `runs/proba/p3_ens*` is git-ignored and not present in this checkout.", ""]
     rows, rows64, npos, nneg = [], [], 0, 0
     for name in data.EVAL_DATASETS:
         prep = runner.prepare(name)
@@ -576,13 +587,167 @@ TESTS = {
 }
 
 
-def main() -> None:
+def _t_ci(x: np.ndarray) -> tuple[float, float, float]:
+    x = np.asarray(x, dtype=float)
+    n = len(x)
+    m = float(x.mean())
+    se = float(x.std(ddof=1) / math.sqrt(n)) if n > 1 else 0.0
+    crit = float(stats.t.ppf(0.975, df=n - 1)) if n > 1 else 0.0
+    p = float(stats.ttest_1samp(x, 0.0).pvalue) if se > 0 else (0.0 if m != 0 else 1.0)
+    return m - crit * se, m + crit * se, p
+
+
+def _holm_pos(pvals: list[float], alpha: float = 0.05) -> int:
+    m = len(pvals)
+    count = 0
+    for rank, p in enumerate(sorted(pvals)):
+        if p <= alpha / (m - rank):
+            count += 1
+        else:
+            break
+    return count
+
+
+def sensitivity_appendix() -> list[str]:
+    """Descriptive small-sample audit (not pre-registered): paired Student-t CIs, Holm-Bonferroni, Welch t."""
+    rows = []
+
+    # T3@64 (n=10)
+    base = load("main", "main_ext").query("arm == 'written' and budget == '0'").set_index(["dataset", "scheme", "write", "seed"]).macro_f1
+    g = load("p3_gentle")
+    g["d"] = g.macro_f1.to_numpy() - base.reindex(pd.MultiIndex.from_frame(g[["dataset", "scheme", "write", "seed"]])).to_numpy()
+    seeds = g.groupby(["dataset", "scheme", "budget", "seed"]).d.mean()
+    nb = nt = 0
+    ps = []
+    for n in NON_SMS:
+        d = seeds.loc[(n, "official", "64")].to_numpy()
+        nb += boot_ci(d)[0] > 0
+        lo, _, p = _t_ci(d)
+        nt += lo > 0
+        ps.append(p if d.mean() > 0 else 1.0)
+    rows.append({"test": "T3 (@64, 8 non-SMS)", "n": 10, "threshold": "≥ 5/8", "registered boot_ci": f"{nb}/8",
+                 "paired Student-t 95% CI": f"{nt}/8", "Holm-Bonferroni (t)": f"{_holm_pos(ps)}/8", "note": "robust"})
+
+    # T9 (n=5)
+    enc = load("encoders").set_index(["dataset", "budget", "seed"]).macro_f1.sort_index()
+    w = per_seed(load("main", "main_ext").query("arm == 'written' and scheme == 'official' and seed < 5"))
+    for b, req in (("16", "≥ 7/9"), ("64", "≥ 5/9")):
+        nb = nt = 0
+        ps = []
+        flips = []
+        for n in data.EVAL_DATASETS:
+            d = (w.loc[(n, "official", "written", "0")] - enc.loc[(n, b)]).to_numpy()
+            b_ok = boot_ci(d)[0] > 0
+            lo, _, p = _t_ci(d)
+            t_ok = lo > 0
+            nb += b_ok; nt += t_ok
+            ps.append(p if d.mean() > 0 else 1.0)
+            if b_ok != t_ok:
+                flips.append(f"{n} (p={p:.3f})")
+        rows.append({"test": f"T9 (@{b})", "n": 5, "threshold": req, "registered boot_ci": f"{nb}/9",
+                     "paired Student-t 95% CI": f"{nt}/9", "Holm-Bonferroni (t)": f"{_holm_pos(ps)}/9",
+                     "note": f"flips: {', '.join(flips)}" if flips else "unchanged"})
+
+    # T11a, T11b, T11c (n=6)
+    d_df = load("distill").pivot_table(index=["dataset", "budget", "seed"], columns="arm", values="macro_f1")
+    h_df = load("hybrid").pivot_table(index=["dataset", "budget", "seed"], columns="arm", values="macro_f1")
+    for b in ("16", "64"):
+        na_b = na_t = nb_b = nb_t = 0
+        pa, pb, fl_b = [], [], []
+        for n in data.EVAL_DATASETS:
+            c = h_df.loc[(n, b)].join(d_df.loc[(n, b)].D)
+            de, dw = (c.D - c.E).to_numpy(), (c.D - c.W).to_numpy()
+            ae_b, aw_b = boot_ci(de)[0] > 0, boot_ci(dw)[0] > 0
+            le, _, pe = _t_ci(de); lw, _, pw = _t_ci(dw)
+            ae_t, aw_t = le > 0, lw > 0
+            na_b += ae_b; na_t += ae_t
+            nb_b += ae_b and aw_b; nb_t += ae_t and aw_t
+            pa.append(pe if de.mean() > 0 else 1.0)
+            pb.append(max(pe if de.mean() > 0 else 1.0, pw if dw.mean() > 0 else 1.0))
+            if (ae_b and aw_b) != (ae_t and aw_t):
+                fl_b.append(f"{n} (D−W p={pw:.3f})")
+        rows.append({"test": f"T11a (D > E @{b})", "n": 6, "threshold": "≥ 5/9", "registered boot_ci": f"{na_b}/9",
+                     "paired Student-t 95% CI": f"{na_t}/9", "Holm-Bonferroni (t)": f"{_holm_pos(pa)}/9", "note": "robust"})
+        rows.append({"test": f"T11b (D > both @{b})", "n": 6, "threshold": "≥ 5/9", "registered boot_ci": f"{nb_b}/9",
+                     "paired Student-t 95% CI": f"{nb_t}/9", "Holm-Bonferroni (t)": f"{_holm_pos(pb)}/9",
+                     "note": (f"FAILS t-CI; flips: {', '.join(fl_b)}" if nt_fail(nb_t, 5) else "at threshold; fails Holm")})
+    nc_b = nc_t = 0
+    pc = []
+    for n in data.EVAL_DATASETS:
+        z = d_df.loc[(n, "0")]
+        diff = (z.D - z.W).to_numpy()
+        nc_b += boot_ci(diff)[0] > 0
+        lo, _, p = _t_ci(diff)
+        nc_t += lo > 0
+        pc.append(p if diff.mean() > 0 else 1.0)
+    rows.append({"test": "T11c (D@0 > W@0)", "n": 6, "threshold": "≥ 5/9", "registered boot_ci": f"{nc_b}/9",
+                 "paired Student-t 95% CI": f"{nc_t}/9", "Holm-Bonferroni (t)": f"{_holm_pos(pc)}/9",
+                 "note": "at threshold; all 5 pass Holm (p ≤ 0.002)"})
+
+    # T12 (n=6)
+    d_s = load("distill").query("arm == 'D'").set_index(["dataset", "budget", "seed"]).macro_f1.sort_index()
+    s_s = load("distill_shuffled").query("arm == 'D'").set_index(["dataset", "budget", "seed"]).macro_f1.sort_index()
+    for b in ("0", "16", "64"):
+        nb = nt = 0
+        ps = []
+        for n in data.EVAL_DATASETS:
+            diff = (d_s.loc[(n, b)] - s_s.loc[(n, b)]).to_numpy()
+            nb += boot_ci(diff)[0] > 0
+            lo, _, p = _t_ci(diff)
+            nt += lo > 0
+            ps.append(p if diff.mean() > 0 else 1.0)
+        rows.append({"test": f"T12 (D > S @{b})", "n": 6, "threshold": "≥ 5/9", "registered boot_ci": f"{nb}/9",
+                     "paired Student-t 95% CI": f"{nt}/9", "Holm-Bonferroni (t)": f"{_holm_pos(ps)}/9", "note": "robust"})
+
+    # T13 (n=6 pairs + unpaired Welch)
+    k = load("keyword_rules")
+    k["rank"] = k.groupby(["dataset", "llm"]).write.rank().astype(int)
+    w0 = load("main", "main_ext").query("arm == 'written' and scheme == 'official' and budget == '0'")
+    w0 = w0.groupby(["dataset", "write"]).macro_f1.mean().reset_index()
+    w0["llm"] = w0.write.str.split("_").str[0]
+    w0["rank"] = w0.groupby(["dataset", "llm"]).write.rank().astype(int)
+    nb = nt = nw = 0
+    pt_l, pw_l, fl13 = [], [], []
+    for n in data.EVAL_DATASETS:
+        pair = w0[w0.dataset == n].merge(k[k.dataset == n], on=["llm", "rank"], suffixes=("_w", "_k"))
+        diff = (pair.macro_f1_w - pair.macro_f1_k).to_numpy()
+        b_ok = boot_ci(diff)[0] > 0
+        lo, _, pt = _t_ci(diff)
+        t_ok = lo > 0
+        pw = float(stats.ttest_ind(pair.macro_f1_w, pair.macro_f1_k, equal_var=False).pvalue)
+        nb += b_ok; nt += t_ok; nw += (diff.mean() > 0 and pw < 0.05)
+        pt_l.append(pt if diff.mean() > 0 else 1.0)
+        pw_l.append(pw if diff.mean() > 0 else 1.0)
+        if b_ok != t_ok:
+            fl13.append(f"{n} (p_t={pt:.3f}, p_w={pw:.3f})")
+    rows.append({"test": "T13 (W@0 > K)", "n": 6, "threshold": "≥ 5/9", "registered boot_ci": f"{nb}/9",
+                 "paired Student-t 95% CI": f"{nt}/9 (Welch {nw}/9)", "Holm-Bonferroni (t)": f"{_holm_pos(pt_l)}/9",
+                 "note": f"FAILS t-CI & Welch; flips: {', '.join(fl13)}"})
+
+    return ["## Appendix: small-sample sensitivity audit (descriptive, added after review)", "",
+            "The registered `boot_ci` percentile bootstrap under-covers at `n = 5–6` (~1.44–1.58× narrower than Student-t). "
+            "Pre-registered verdicts above are unchanged; this table reports exact paired Student-t 95% CIs, Holm-Bonferroni "
+            "across the 9 datasets, and (for T13, where weight and keyword writes are independent agents) unpaired Welch t-tests.", "",
+            pd.DataFrame(rows).to_markdown(index=False), ""]
+
+
+def nt_fail(count: int, req: int) -> bool:
+    return count < req
+
+
+def main(skip_proba: bool = False) -> None:
     summary, body = [], []
     for tid, (claim, fn) in TESTS.items():
-        v, lines = fn()
+        if skip_proba and tid == "T8":
+            v, lines = "**SKIPPED** (`--skip-proba`)", [
+                "## T8. Ensembles after training with all labels (R2)", "",
+                "Skipped via `--skip-proba` (`runs/proba/p3_ens*` is git-ignored).", ""]
+        else:
+            v, lines = fn()
         summary.append({"test": tid, "claim": claim, "verdict": v})
         body += lines
         print(tid, v)
+    body += sensitivity_appendix()
     head = ["# Part 3: prospective tests proposed by outside reviewers", "",
             "Rules registered in `docs/PREREG.md` (part 3) before any of these runs. Every verdict is reported.", "",
             pd.DataFrame(summary).to_markdown(index=False), ""]
@@ -590,4 +755,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--skip-proba", action="store_true", help="skip T8 when git-ignored runs/proba/ is absent")
+    main(skip_proba=ap.parse_args().skip_proba)

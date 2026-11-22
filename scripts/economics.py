@@ -8,6 +8,7 @@ Outputs: reports/economics.md, reports/figures/cost_curves.png.
 
 from __future__ import annotations
 
+import argparse
 import json
 
 import matplotlib
@@ -68,17 +69,23 @@ def pool_cost(name: str, usd: pd.DataFrame) -> float:
 def direct(name: str, scheme: str, usd: pd.DataFrame) -> dict | None:
     """Macro-F1 on the 200-text sample and $ per message, averaged over both LLMs (None: no batch)."""
     target = name if scheme == "official" else f"{name}__{scheme}"
-    test = data.load(name, scheme).test.set_index("id")["label"]
-    f1s, per_msg = [], []
+    split = data.load(name, scheme)
+    test = split.test.set_index("id")["label"]
+    C = split.n_classes
+    f1s, f1s_all, per_msg, present_cls = [], [], [], []
     for r in llm_records(target, "direct"):
         if r["status"] != "ok":
             continue
         ids = list(r["labels"])
-        f1s.append(f1_score(test.loc[ids].to_numpy(), list(r["labels"].values()), average="macro"))
+        yt, yp = test.loc[ids].to_numpy(), list(r["labels"].values())
+        f1s.append(f1_score(yt, yp, average="macro"))
+        f1s_all.append(f1_score(yt, yp, average="macro", labels=list(range(C)), zero_division=0))
+        present_cls.append(len(set(yt) | set(yp)))
         per_msg.append(usd.loc[r["agent"], "usd"] / r["n"])
     if not f1s:
         return None
-    return {"f1": float(np.mean(f1s)), "usd_per_msg": float(np.mean(per_msg)), "n_llms": len(f1s)}
+    return {"f1": float(np.mean(f1s)), "f1_all_c": float(np.mean(f1s_all)), "present_cls": min(present_cls),
+            "n_classes": C, "usd_per_msg": float(np.mean(per_msg)), "n_llms": len(f1s)}
 
 
 def curves(dense: pd.DataFrame) -> pd.DataFrame:
@@ -157,7 +164,7 @@ def p4_line(main: pd.DataFrame) -> str:
             f"B+C is cheaper on {cheaper.sum()} of {len(new)} ({held}).")
 
 
-def headline_section(h: pd.DataFrame, panels: list[tuple[str, str]], means: pd.Series) -> list[str]:
+def headline_section(h: pd.DataFrame, panels: list[tuple[str, str]], means: pd.Series, save_figs: bool = True) -> list[str]:
     """Report text and figure for the B+C-vs-A headline."""
     new = {f"{n} / official" for n in NEW_DATASETS}
     main = h[(h.price == MAIN_PRICE) & (h.target == "T90")].copy()
@@ -176,18 +183,19 @@ def headline_section(h: pd.DataFrame, panels: list[tuple[str, str]], means: pd.S
     show["A/B+C"] = [f"{r:,.1f}× [{lo:,.1f}, {hi:,.1f}]" for r, lo, hi in zip(main["A/B+C"], main["lo"], main["hi"])]
     show = show.drop(columns=["lo", "hi"])
 
-    fig, ax = plt.subplots(figsize=(max(8, 1.1 * len(main)), 4.5))
-    x = np.arange(len(main))
-    ax.bar(x - 0.2, main["A $"], 0.4, label="A: human labels only", color="C0")
-    ax.bar(x + 0.2, main["B+C $"], 0.4, label="B+C: LLM drafts weights + first labels", color="C1")
-    ax.set_yscale("log")
-    ax.set_xticks(x, [p.replace(" / official", "").replace(" / ", "\n") for p in main["dataset / split"]], fontsize=8)
-    ax.set_ylabel(f"USD to reach T90 (label = {MAIN_PRICE:,} VND)")
-    ax.grid(axis="y", alpha=0.3)
-    ax.legend(fontsize=8)
-    fig.tight_layout()
-    fig.savefig(data.ROOT / "reports" / "figures" / "headline_cost.png", dpi=150)
-    plt.close(fig)
+    if save_figs:
+        fig, ax = plt.subplots(figsize=(max(8, 1.1 * len(main)), 4.5))
+        x = np.arange(len(main))
+        ax.bar(x - 0.2, main["A $"], 0.4, label="A: human labels only", color="C0")
+        ax.bar(x + 0.2, main["B+C $"], 0.4, label="B+C: LLM drafts weights + first labels", color="C1")
+        ax.set_yscale("log")
+        ax.set_xticks(x, [p.replace(" / official", "").replace(" / ", "\n") for p in main["dataset / split"]], fontsize=8)
+        ax.set_ylabel(f"USD to reach T90 (label = {MAIN_PRICE:,} VND)")
+        ax.grid(axis="y", alpha=0.3)
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+        fig.savefig(data.ROOT / "reports" / "figures" / "headline_cost.png", dpi=150)
+        plt.close(fig)
 
     return ["## Headline: the full WarmDraft recipe against human labels only", "",
             "B+C = the LLM writes the first layer **and** labels a 500-text pool; humans then add labels. A = human labels, "
@@ -222,7 +230,7 @@ def headline_section(h: pd.DataFrame, panels: list[tuple[str, str]], means: pd.S
                         "A $": h["A $"].round(2), "B+C $": h["B+C $"].round(2)}).to_markdown(index=False), ""]
 
 
-def main() -> None:
+def main(save_figs: bool = True) -> None:
     usd = costs()
     dense = load_dense()
     means = curves(dense)
@@ -232,7 +240,7 @@ def main() -> None:
              f"Rules: `docs/PREREG.md`. Label price main value {MAIN_PRICE:,} VND (= ${MAIN_PRICE / VND_PER_USD:.3f}); "
              f"exchange rate {VND_PER_USD:,} VND/USD (assumption). LLM costs are the real $ reported by the omp session, "
              "including agent-harness overhead (biased against the LLM strategies).", ""]
-    lines += headline_section(headline(dense, usd, panels), panels, means)
+    lines += headline_section(headline(dense, usd, panels), panels, means, save_figs=save_figs)
 
     # LLM unit costs
     unit_rows = []
@@ -306,31 +314,36 @@ def main() -> None:
             # buys. Cheapest T90 build at the main price, expressed in messages D could classify for it.
             t90 = [llm_cost[c] + n_labels(bb, n_train) * MAIN_PRICE / VND_PER_USD
                    for c, (arm, _, _) in STRATS.items() if (bb := first_crossing(m, arm, targets["T90"])) is not None]
-            be_rows.append({"dataset / split": tag, "D macro-F1 (200 sample)": round(d["f1"], 3),
+            be_rows.append({"dataset / split": tag,
+                            "D macro-F1 (200 sample)": (f"{d['f1']:.3f} ({d['present_cls']}/{d['n_classes']} cls; all-C {d['f1_all_c']:.3f})"
+                                                        if d["present_cls"] < d["n_classes"] else round(d["f1"], 3)),
                             "best BoW macro-F1 (any strategy, any budget)": round(float(m.max()), 3),
                             "D $ per 1,000 msgs": round(1000 * d["usd_per_msg"], 3), "break-even volume vs B": verdict,
                             "cheapest T90 build, in D messages": f"{min(t90) / d['usd_per_msg']:,.0f}" if t90 else "—"})
 
         # Figure: F1 against total dollars
-        for code, (arm, label, colour) in STRATS.items():
-            pts = [(llm_cost[code] + n_labels(b, n_train) * MAIN_PRICE / VND_PER_USD, m[(arm, b)])
-                   for b in GRID if (arm, b) in m.index]
-            if pts:
-                x, y = zip(*pts)
-                ax.plot(x, y, marker="o", ms=3, color=colour, label=label, lw=2 if code in ("A", "B") else 1.2)
-        if d:
-            ax.axhline(d["f1"], color="k", ls=":", lw=1, label="D: LLM classifies every message")
-        ax.axhline(targets["T90"], color="grey", ls="--", lw=0.8, label="T90 target")
-        ax.set_xscale("symlog", linthresh=0.1)
-        ax.set_xlim(left=0)
-        ax.set_title(f"{name} / {scheme}")
-        ax.set_xlabel(f"total cost to build (USD, label = {MAIN_PRICE:,} VND)")
-        ax.set_ylabel("test macro-F1")
-        ax.grid(alpha=0.3)
-    axes.flat[0].legend(fontsize=7, loc="lower right")
-    fig.tight_layout()
-    out = data.ROOT / "reports" / "figures" / "cost_curves.png"
-    fig.savefig(out, dpi=150)
+        if save_figs:
+            for code, (arm, label, colour) in STRATS.items():
+                pts = [(llm_cost[code] + n_labels(b, n_train) * MAIN_PRICE / VND_PER_USD, m[(arm, b)])
+                       for b in GRID if (arm, b) in m.index]
+                if pts:
+                    x, y = zip(*pts)
+                    ax.plot(x, y, marker="o", ms=3, color=colour, label=label, lw=2 if code in ("A", "B") else 1.2)
+            if d:
+                ax.axhline(d["f1"], color="k", ls=":", lw=1, label="D: LLM classifies every message")
+            ax.axhline(targets["T90"], color="grey", ls="--", lw=0.8, label="T90 target")
+            ax.set_xscale("symlog", linthresh=0.1)
+            ax.set_xlim(left=0)
+            ax.set_title(f"{name} / {scheme}")
+            ax.set_xlabel(f"total cost to build (USD, label = {MAIN_PRICE:,} VND)")
+            ax.set_ylabel("test macro-F1")
+            ax.grid(alpha=0.3)
+    if save_figs:
+        axes.flat[0].legend(fontsize=7, loc="lower right")
+        fig.tight_layout()
+        out = data.ROOT / "reports" / "figures" / "cost_curves.png"
+        fig.savefig(out, dpi=150)
+    plt.close(fig)
 
     lines += ["## Cost to reach the target (main price)", "",
               "Cell: total $ (human labels needed). First crossing on the dense grid, no interpolation.", "",
@@ -342,14 +355,21 @@ def main() -> None:
               pd.DataFrame(value_rows).to_markdown(index=False), "",
               "## Break-even volume against direct LLM classification (D)", "",
               "D pays per message forever; the BoW model costs ≈0 per message after it is built. Volume above which "
-              "building B is cheaper than running D, when B gets within 0.02 macro-F1 of D.", "",
+              "building B is cheaper than running D, when B gets within 0.02 macro-F1 of D. "
+              "Note: on Banking77, only 74 of 77 classes occur in the 200-text sample (`0.868` averages over present classes; "
+              "`0.834` over all 77 classes with 0 for absent ones).", "",
               pd.DataFrame(be_rows).to_markdown(index=False), "",
               "![cost curves](figures/cost_curves.png)", ""]
 
     sel = dense[dense.arm == "select"]
     if len(sel):
         share = sel.groupby(["dataset", "scheme"])["chosen"].apply(lambda s: f"{100 * (s == 'written').mean():.0f}% written")
-        lines += ["## Rule S: how often it picked the written start", "", share.to_frame("rule S choice").to_markdown(), ""]
+        lines += ["## Rule S: how often it picked the written start", "",
+                  "Note (logged in `docs/PREREG.md` after review): on all five extension datasets (`banking77`, "
+                  "`dbpedia14`, `vihsd`, `vsfc_topic`, `vsmec`), the rarest class in the first 16 stratified labels has "
+                  "0 or 1 example on every seed (`k < 2`), so `_select_written()` could not run stratified CV and "
+                  "defaulted to `random` (`0% written`). Rule S conclusions therefore apply only to the original six panels.", "",
+                  share.to_frame("rule S choice").to_markdown(), ""]
 
     text = "\n".join(lines)
     (data.ROOT / "reports" / "economics.md").write_text(text, encoding="utf-8")
@@ -357,4 +377,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-figs", action="store_true", help="update reports/economics.md without rewriting PNG figures")
+    main(save_figs=not ap.parse_args().no_figs)

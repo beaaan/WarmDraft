@@ -219,24 +219,26 @@ Extra labels the random start needs to match the written start's mean F1 at that
 
 ## Break-even volume against direct LLM classification (D)
 
-D pays per message forever; the BoW model costs ≈0 per message after it is built. Volume above which building B is cheaper than running D, when B gets within 0.02 macro-F1 of D.
+D pays per message forever; the BoW model costs ≈0 per message after it is built. Volume above which building B is cheaper than running D, when B gets within 0.02 macro-F1 of D. Note: on Banking77, only 74 of 77 classes occur in the 200-text sample (`0.868` averages over present classes; `0.834` over all 77 classes with 0 for absent ones).
 
-| dataset / split        |   D macro-F1 (200 sample) |   best BoW macro-F1 (any strategy, any budget) |   D $ per 1,000 msgs | break-even volume vs B                       |   cheapest T90 build, in D messages |
-|:-----------------------|--------------------------:|-----------------------------------------------:|---------------------:|:---------------------------------------------|------------------------------------:|
-| vi_sms / official      |                     0.921 |                                          0.916 |                1.485 | B never gets within 0.02 of D (B best 0.884) |                                 490 |
-| vi_ocd / official      |                     0.94  |                                          0.898 |                1.2   | B never gets within 0.02 of D (B best 0.891) |                                 410 |
-| ag_news / official     |                     0.919 |                                          0.884 |                1.185 | B never gets within 0.02 of D (B best 0.879) |                               7,483 |
-| sst2 / official        |                     0.937 |                                          0.781 |                0.892 | B never gets within 0.02 of D (B best 0.766) |                              30,524 |
-| vi_sms / heldout_batch |                     0.986 |                                          0.938 |                1.443 | B never gets within 0.02 of D (B best 0.880) |                                 504 |
-| vsfc_topic / official  |                     0.76  |                                          0.732 |                0.901 | B never gets within 0.02 of D (B best 0.732) |                                 430 |
-| vsmec / official       |                     0.663 |                                          0.436 |                0.957 | B never gets within 0.02 of D (B best 0.436) |                                 397 |
-| vihsd / official       |                     0.613 |                                          0.608 |                0.8   | B never gets within 0.02 of D (B best 0.582) |                           1,203,050 |
-| banking77 / official   |                     0.868 |                                          0.882 |                0.952 | 421,096 messages (B: all labels, $400.78)    |                             420,407 |
-| dbpedia14 / official   |                     0.983 |                                          0.962 |                1.49  | B never gets within 0.02 of D (B best 0.962) |                                 305 |
+| dataset / split        | D macro-F1 (200 sample)        |   best BoW macro-F1 (any strategy, any budget) |   D $ per 1,000 msgs | break-even volume vs B                       |   cheapest T90 build, in D messages |
+|:-----------------------|:-------------------------------|-----------------------------------------------:|---------------------:|:---------------------------------------------|------------------------------------:|
+| vi_sms / official      | 0.921                          |                                          0.916 |                1.485 | B never gets within 0.02 of D (B best 0.884) |                                 490 |
+| vi_ocd / official      | 0.94                           |                                          0.898 |                1.2   | B never gets within 0.02 of D (B best 0.891) |                                 410 |
+| ag_news / official     | 0.919                          |                                          0.884 |                1.185 | B never gets within 0.02 of D (B best 0.879) |                               7,483 |
+| sst2 / official        | 0.937                          |                                          0.781 |                0.892 | B never gets within 0.02 of D (B best 0.766) |                              30,524 |
+| vi_sms / heldout_batch | 0.986                          |                                          0.938 |                1.443 | B never gets within 0.02 of D (B best 0.880) |                                 504 |
+| vsfc_topic / official  | 0.76                           |                                          0.732 |                0.901 | B never gets within 0.02 of D (B best 0.732) |                                 430 |
+| vsmec / official       | 0.663                          |                                          0.436 |                0.957 | B never gets within 0.02 of D (B best 0.436) |                                 397 |
+| vihsd / official       | 0.613                          |                                          0.608 |                0.8   | B never gets within 0.02 of D (B best 0.582) |                           1,203,050 |
+| banking77 / official   | 0.868 (74/77 cls; all-C 0.834) |                                          0.882 |                0.952 | 421,096 messages (B: all labels, $400.78)    |                             420,407 |
+| dbpedia14 / official   | 0.983                          |                                          0.962 |                1.49  | B never gets within 0.02 of D (B best 0.962) |                                 305 |
 
 ![cost curves](figures/cost_curves.png)
 
 ## Rule S: how often it picked the written start
+
+Note (logged in `docs/PREREG.md` after review): on all five extension datasets (`banking77`, `dbpedia14`, `vihsd`, `vsfc_topic`, `vsmec`), the rarest class in the first 16 stratified labels has 0 or 1 example on every seed (`k < 2`), so `_select_written()` could not run stratified CV and defaulted to `random` (`0% written`). Rule S conclusions therefore apply only to the original six panels.
 
 |                             | rule S choice   |
 |:----------------------------|:----------------|

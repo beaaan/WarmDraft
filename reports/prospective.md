@@ -432,3 +432,22 @@ K = keyword lists written by the same LLMs from the same task description, appli
 | dbpedia14  |       6 |               0.829 | 0.887 | +0.058 [+0.050, +0.068] |       0.964 | 256                                      |
 
 Verdict: **PASS** (W@0 − K CI > 0 on 6 of 9; needed 5)
+
+## Appendix: small-sample sensitivity audit (descriptive, added after review)
+
+The registered `boot_ci` percentile bootstrap under-covers at `n = 5–6` (~1.44–1.58× narrower than Student-t). Pre-registered verdicts above are unchanged; this table reports exact paired Student-t 95% CIs, Holm-Bonferroni across the 9 datasets, and (for T13, where weight and keyword writes are independent agents) unpaired Welch t-tests.
+
+| test                |   n | threshold   | registered boot_ci   | paired Student-t 95% CI   | Holm-Bonferroni (t)   | note                                                                                       |
+|:--------------------|----:|:------------|:---------------------|:--------------------------|:----------------------|:-------------------------------------------------------------------------------------------|
+| T3 (@64, 8 non-SMS) |  10 | ≥ 5/8       | 5/8                  | 5/8                       | 5/8                   | robust                                                                                     |
+| T9 (@16)            |   5 | ≥ 7/9       | 7/9                  | 5/9                       | 5/9                   | flips: sst2 (p=0.114), ag_news (p=0.244)                                                   |
+| T9 (@64)            |   5 | ≥ 5/9       | 4/9                  | 4/9                       | 3/9                   | unchanged                                                                                  |
+| T11a (D > E @16)    |   6 | ≥ 5/9       | 8/9                  | 8/9                       | 8/9                   | robust                                                                                     |
+| T11b (D > both @16) |   6 | ≥ 5/9       | 6/9                  | 4/9                       | 3/9                   | FAILS t-CI; flips: vsfc_topic (D−W p=0.056), vsmec (D−W p=0.111)                           |
+| T11a (D > E @64)    |   6 | ≥ 5/9       | 7/9                  | 7/9                       | 6/9                   | robust                                                                                     |
+| T11b (D > both @64) |   6 | ≥ 5/9       | 5/9                  | 5/9                       | 3/9                   | at threshold; fails Holm                                                                   |
+| T11c (D@0 > W@0)    |   6 | ≥ 5/9       | 5/9                  | 5/9                       | 5/9                   | at threshold; all 5 pass Holm (p ≤ 0.002)                                                  |
+| T12 (D > S @0)      |   6 | ≥ 5/9       | 9/9                  | 9/9                       | 9/9                   | robust                                                                                     |
+| T12 (D > S @16)     |   6 | ≥ 5/9       | 8/9                  | 8/9                       | 8/9                   | robust                                                                                     |
+| T12 (D > S @64)     |   6 | ≥ 5/9       | 8/9                  | 8/9                       | 8/9                   | robust                                                                                     |
+| T13 (W@0 > K)       |   6 | ≥ 5/9       | 6/9                  | 4/9 (Welch 4/9)           | 4/9                   | FAILS t-CI & Welch; flips: vsfc_topic (p_t=0.074, p_w=0.054), vihsd (p_t=0.050, p_w=0.056) |

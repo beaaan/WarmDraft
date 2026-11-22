@@ -5,6 +5,13 @@ and no network: it lists keywords per class, a tie-break order and a default cla
 one point per distinct keyword of a class that occurs in it (as consecutive tokens, after the
 shared normalisation); the highest score wins, ties go to the earlier class in `priority`, and a
 text with no match gets `default`.
+
+Known limitations (logged in docs/PREREG.md after review; PROMPT and parse kept frozen so
+results/keyword_rules.csv stays reproducible):
+- PROMPT says "Punctuation is dropped", whereas `text.tokens()` splits on apostrophes ("don't" ->
+  ["don", "t"]; SST-2 uses PTB "do n't" -> ["do", "n", "t"]). On Banking77 this caused 243 dead
+  unspaced contraction keywords ("hasnt", "cant", ...) and 85 silently dropped >3-token phrases.
+- Unlike the weight writer, this prompt omits the 2,000-term corpus vocabulary.
 """
 
 from __future__ import annotations

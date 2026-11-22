@@ -116,7 +116,13 @@ def _init(prep, write: str, seed: int, arm: str):
 
 
 def _select_written(prep, write: str, idx: np.ndarray, seed: int, cfg) -> bool:
-    """Rule S: on the first SELECT_N labelled rows, stratified CV; True if the written start wins."""
+    """Rule S: on the first SELECT_N labelled rows, stratified CV; True if the written start wins.
+
+    Limitation (logged in docs/PREREG.md after review): when the rarest class in the first 16
+    stratified labels has < 2 examples (true on 100% of seeds for all five extension datasets),
+    `k < 2` silently returns False (random) without running CV. Kept as-is so dense_ext.csv
+    remains reproducible; Rule S conclusions apply only to the six original panels.
+    """
     first = idx[:SELECT_N]
     y = prep.y_train[first]
     k = min(4, int(np.bincount(y).min()))

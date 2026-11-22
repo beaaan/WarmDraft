@@ -35,7 +35,7 @@ def render() -> None:
 def save(a) -> None:
     reply = Path(a.reply).read_text(encoding="utf-8")
     rec = {"dataset": a.dataset, "llm": a.llm, "k": a.k, "agent": a.agent, "transcript": f"history://{a.agent}",
-           "saved": dt.datetime.now().isoformat(timespec="seconds"), "reply": reply}
+           "saved": dt.datetime.now().isoformat(timespec="seconds"), "note": a.note, "reply": reply}
     if a.reject:
         rec.update(status="rejected", reason=a.reject)
     else:
@@ -78,6 +78,7 @@ def main() -> None:
     s.add_argument("k", type=int)
     s.add_argument("reply")
     s.add_argument("--agent", required=True)
+    s.add_argument("--note", default="")
     s.add_argument("--reject", default=None)
     sub.add_parser("score")
     a = ap.parse_args()

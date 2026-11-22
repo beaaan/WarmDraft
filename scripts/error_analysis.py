@@ -51,7 +51,7 @@ def coverage() -> pd.DataFrame:
     for name in data.EVAL_DATASETS:
         prep = runner.prepare(name)
         y = prep.y_test
-        acc = {k: [] for k in ("Wc", "Wu", "Dc", "Du")}
+        acc = {k: [] for k in ("Wc", "Wu", "Dc", "Du", "W_all", "D_all", "gain_cov", "gain_unc")}
         frac = []
         for s in SEEDS:
             touched = (_write(name, prep, s).W1 != 0).any(0)
@@ -59,12 +59,21 @@ def coverage() -> pd.DataFrame:
             z = np.load(PROBA / "distill" / f"{name}__{s}.npz")
             w, d = z["W0"].argmax(1), z["D0"].argmax(1)
             frac.append(1 - covered.mean())
+            acc["W_all"].append((w == y).mean())
+            acc["D_all"].append((d == y).mean())
+            # Exact additive decomposition of overall accuracy gain: sum over covered + sum over uncovered
+            acc["gain_cov"].append(((d == y).astype(float) - (w == y).astype(float))[covered].sum() / len(y))
+            acc["gain_unc"].append(((d == y).astype(float) - (w == y).astype(float))[~covered].sum() / len(y))
             for key, pred, mask in (("Wc", w, covered), ("Wu", w, ~covered), ("Dc", d, covered), ("Du", d, ~covered)):
                 if mask.any():
                     acc[key].append((pred[mask] == y[mask]).mean())
         f = lambda k: f"{np.mean(acc[k]):.2f}" if acc[k] else "–"
+        d_tot = np.mean(acc["D_all"]) - np.mean(acc["W_all"])
+        gc, gu = np.mean(acc["gain_cov"]), np.mean(acc["gain_unc"])
         rows.append({"dataset": name, "texts with no written term": f"{np.mean(frac):.0%}",
-                     "W@0 acc. (covered / not)": f"{f('Wc')} / {f('Wu')}", "D@0 acc. (covered / not)": f"{f('Dc')} / {f('Du')}"})
+                     "W@0 acc. (covered / not)": f"{f('Wc')} / {f('Wu')}",
+                     "D@0 acc. (covered / not)": f"{f('Dc')} / {f('Du')}",
+                     "overall D@0 − W@0 acc. (cov + uncov)": f"{d_tot:+.3f} ({gc:+.3f} + {gu:+.3f})"})
     return pd.DataFrame(rows)
 
 
@@ -78,7 +87,12 @@ def wrong_sign(name: str, top: int = 8) -> tuple[pd.DataFrame, str]:
     nets = []
     for s in SEEDS:
         w = _write(name, prep, s)
-        nets.append((w.W2[1] - w.W2[0]) @ w.W1)  # linearised push toward class 1, ReLU ignored
+        # Exact single-term ReLU logit push: [f(e_t) - f(0)]_{c=1} - [f(e_t) - f(0)]_{c=0}
+        # Avoids phantom pushes from negative weights inside hidden units clamped to 0 by ReLU.
+        h0 = np.maximum(0.0, w.b1)
+        he = np.maximum(0.0, w.W1.T + w.b1[None, :])  # (V, H)
+        diff_w2 = w.W2[1] - w.W2[0]  # (H,)
+        nets.append((he - h0[None, :]) @ diff_w2)
     nets = np.array(nets)
     wrong = (np.sign(nets) * np.sign(emp) < 0) & (np.abs(emp) > 0.5) & (n0 + n1 >= 20)
     k = wrong.sum(0)
@@ -95,7 +109,9 @@ def wrong_sign(name: str, top: int = 8) -> tuple[pd.DataFrame, str]:
     if name == "vi_sms" and "<url>" in prep.vocab.terms:
         t = prep.vocab.terms.index("<url>")
         note = (f"`<url>`: {int(n0[t])} ham and {int(n1[t])} spam training messages contain a link; "
-                f"{int((nets[:, t] > 0).sum())} of 6 writes push it toward spam (median push {np.median(nets[:, t]):+.2f}).")
+                f"{int((nets[:, t] > 0).sum())} of 6 writes push it toward spam in exact single-term ReLU output "
+                f"(median push {np.median(nets[:, t]):+.2f}; one Astra write is 0.00 alone because negative hidden biases "
+                "clamp single-term input).")
     return pd.DataFrame(rows), note
 
 
@@ -107,12 +123,15 @@ def main() -> None:
            disagreement().to_markdown(index=False), "",
            "## B. Vocabulary coverage at zero labels", "",
            "A text is covered if it contains at least one term the write gave a weight. Accuracy of W@0 and D@0 on "
-           "covered and uncovered test texts. Mean over seeds.", "",
+           "covered and uncovered test texts, plus the exact additive decomposition of overall accuracy gain into "
+           "covered and uncovered contributions (`cov + uncov = overall`). Mean over seeds.", "",
            coverage().to_markdown(index=False), "",
            "## C. Wrong-sign written terms (binary sets)", "",
-           "Terms the write pushes toward one class (output weights × first-layer weights, ReLU ignored) while the training "
-           "labels associate them with the other (|log-odds| > 0.5, at least 20 training texts). Sorted by how many of "
-           "the 6 writes get the sign wrong (at least 3), then by frequency.", ""]
+           "Terms whose exact single-term ReLU logit shift `f(e_t) − f(0)` (same formula as T6) pushes toward one class "
+           "while the training labels associate them with the other (|log-odds| > 0.5, at least 20 training texts). "
+           "Sorted by how many of the 6 writes get the sign wrong (at least 3), then by frequency. "
+           "(Fixed after review: an earlier version linearised `W2 @ W1` without ReLU, which overcounted negative weights "
+           "on inactive units in VI SMS.)", ""]
     for name in BINARY:
         table, note = wrong_sign(name)
         out += [f"### {name}", "", table.to_markdown(index=False) if len(table) else "No wrong-sign terms.", ""]

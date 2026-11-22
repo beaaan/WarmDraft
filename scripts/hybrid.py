@@ -73,6 +73,7 @@ def cell(name: str, model_id: str, tok, train_text: list[str], prep, test_enc, w
 
 
 def main(names: list[str]) -> None:
+    runner.single_thread()  # match experiment.py CPU BLAS determinism for arm W
     PROBA.mkdir(parents=True, exist_ok=True)
     done = pd.read_csv(OUT, dtype={"budget": str}) if OUT.exists() else pd.DataFrame(columns=["dataset", "budget", "seed"])
     have = set(zip(done.dataset, done.budget.astype(str), done.seed.astype(int)))
