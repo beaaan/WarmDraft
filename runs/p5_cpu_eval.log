@@ -1,0 +1,12 @@
+===== Part 5 CPU eval T17a, T17b, T20a (p5_cpu_eval.py) (source: 08946570-9ce1-4d50-87bb-e4a75484a384/task-541.log) =====
+[T17a] Saved E:\CS114_Proj\results\p5_neon_main.csv (11550 rows) in 1098.9s
+[T17b] Saved E:\CS114_Proj\results\p5_ensemble.csv (7200 rows) in 152.9s
+[T20a] Saved E:\CS114_Proj\results\p5_vi_diac_cpu.csv (8100 rows) in 98.6s
+
+===== Part 5 CPU eval T18 compositional & p5_report (source: 08946570-9ce1-4d50-87bb-e4a75484a384/task-588.log) =====
+[T18] Saved p5_comp_t6.csv (1200 rows) & p5_comp.csv (2520 rows) in 209.9s
+Wrote E:\CS114_Proj\reports\part5.md (58 lines)
+  T17a  : **PASS**
+  T17b  : **PASS**
+  T18a  : **FAIL**
+  T20a  : **PASS**
