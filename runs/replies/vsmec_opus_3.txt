@@ -1,0 +1,28 @@
+{"hidden_units":[
+{"name":"laughter","bias":0.0,"weights":{"haha":2.5,"kkk":2.5,"cười":1.5,"buồn cười":2.0,"hài":2.0,"lol":0.8,"vui":2.0,"sướng":1.5,"mừng":1.5,"phê":1.0}},
+{"name":"cute_love","bias":0.0,"weights":{"đáng yêu":2.5,"dễ thương":2.5,"yêu":1.5,"cưng":2.0,"xinh":2.0,"đẹp":1.5,"thích":1.5,"yêu quá":2.5,"đẹp trai":1.5,"tuyệt vời":2.0,"tuyệt":1.5,"ngon":1.2,"hạnh phúc":1.5,"chúc":1.2}},
+{"name":"sadness_words","bias":0.0,"weights":{"buồn":2.5,"khóc":2.0,"huhu":2.0,"thương":1.5,"tội":1.5,"đau":1.2,"đau lòng":2.5,"nước mắt":2.0,"tiếc":1.8,"nhớ":1.3,"chán":1.2,"thất":1.0,"vọng":1.2,"khổ":1.5,"bất hạnh":2.0,"thương quá":2.5,"mệt":1.0,"chia tay":1.5,"tuổi thơ":1.0}},
+{"name":"profanity_anger","bias":0.0,"weights":{"đéo":2.0,"dume":2.5,"đm":2.5,"dm":2.5,"địt":2.0,"mẹ mày":2.0,"con mẹ":2.0,"mẹ nó":2.0,"lồn":1.5,"cặc":1.5,"con cặc":1.5,"chửi":1.5,"giận":2.0,"tao đéo":2.0,"đéo gì":1.5,"bố mày":2.0}},
+{"name":"insult_target","bias":0.0,"weights":{"ngu":2.0,"thằng":1.0,"chó":1.2,"con chó":1.5,"mất dạy":2.5,"khốn nạn":2.5,"khốn":2.0,"súc":2.0,"lũ":1.2,"bọn":1.0,"ngáo":1.5,"thằng nào":1.5,"đứa nào":1.5,"điên":1.2,"đánh":1.0,"giết":1.2,"lợn":1.2,"óc":1.2,"não":1.0}},
+{"name":"fear_words","bias":0.0,"weights":{"sợ":2.5,"sợ vãi":2.5,"đáng sợ":2.5,"ghê":1.5,"nguy hiểm":2.0,"nguy":1.5,"ám ảnh":2.0,"ma":1.5,"nhện":2.0,"hiểm":1.5,"lo":1.2,"chết":0.8,"run":1.0}},
+{"name":"disgust_words","bias":0.0,"weights":{"ghét":2.0,"bẩn":2.0,"cứt":2.0,"ỉa":2.0,"xấu":1.5,"hãm":2.0,"kinh":1.5,"ghê":1.2,"tởm":2.5,"ảo tưởng":1.5,"lông":1.0,"mồm":1.0,"xem lại":1.0,"ý thức":1.5,"khinh":2.0}},
+{"name":"surprise_words","bias":0.0,"weights":{"ủa":2.0,"ôi":1.5,"trời":1.5,"tưởng":1.5,"hóa":1.0,"ra là":2.0,"mới biết":2.0,"ngờ":2.0,"thật sự":1.0,"có thật":1.8,"vãi":1.2,"thế này":1.0,"sao mà":1.0,"hả":1.0,"bất":0.6,"giật":1.0}},
+{"name":"question_info","bias":0.0,"weights":{"bao nhiêu":1.5,"ở đâu":1.5,"làm sao":1.2,"tại sao":1.0,"là gì":1.2,"có ai":1.5,"hỏi":1.2,"mua":1.0,"bán":1.0,"giá":1.2,"<url>":1.5,"<num>":0.5,"cách":1.0}},
+{"name":"nostalgia_memory","bias":0.0,"weights":{"ngày xưa":2.0,"hồi nhỏ":2.0,"xưa":1.5,"hồi":1.2,"tuổi thơ":1.5,"nhớ":1.5,"đã từng":1.2}},
+{"name":"anger_frustration","bias":0.0,"weights":{"bực":2.0,"cay":1.5,"tức":2.0,"phạt":1.0,"trách":1.2,"đuổi":1.0,"vào mặt":1.5,"sấp mặt":1.2,"cái lol":1.5,"mày":0.8,"chúng mày":1.5,"mày không":1.5}},
+{"name":"funny_slang","bias":0.0,"weights":{"vãi":1.0,"lun":1.0,"cái kết":1.5,"crush":1.0,"thanh niên":1.0,"đùa":1.2,"chơi":0.8,"trò":0.8,"nhảy":0.8}},
+{"name":"family_love","bias":0.0,"weights":{"mẹ":0.8,"bố mẹ":1.5,"gia đình":1.5,"ông bà":1.2,"cảm ơn":1.5,"ơn":1.0,"thương":1.0,"con":0.3}},
+{"name":"disappointment","bias":0.0,"weights":{"thất":1.5,"vọng":2.0,"tiếc":1.5,"mất":1.0,"rớt":1.5,"không còn":1.2,"hết rồi":1.5,"chán":1.5}},
+{"name":"aversion_food_animal","bias":0.0,"weights":{"thịt":0.8,"giòi":2.0,"chuột":1.5,"gián":1.5,"bẩn":1.5,"ăn":0.4,"sạch":-0.5}},
+{"name":"neutral_statement","bias":0.2,"weights":{"là":0.3,"có":0.3,"được":0.3,"thì":0.3,"việc":0.5,"công":0.5,"học":0.5,"đi làm":0.6,"bình thường":1.0}}
+],
+"output":{
+"bias":{"enjoyment":0.3,"sadness":0.0,"anger":-0.2,"fear":-0.3,"disgust":0.1,"surprise":-0.3,"other":0.3},
+"weights":{
+"enjoyment":[2.5,2.5,-1,-1,-1,-1,-1,-0.5,0,0.5,-0.5,1.5,1,-1,-1,0],
+"sadness":[-1,-0.5,2.5,-0.5,-0.5,0,-0.5,-0.5,0,1.5,-0.3,-0.5,1,2.5,0,0],
+"anger":[-1,-1,-0.5,2.5,1.5,-0.5,0.3,-0.5,-0.5,-0.5,2.5,-0.5,-0.5,0,-0.5,0],
+"fear":[-0.5,-0.5,0,-0.5,-0.5,3,0.3,0.3,0,0,-0.5,-0.5,-0.5,0,0.5,0],
+"disgust":[-1,-1,-0.5,1,2.5,0.3,2.5,-0.3,-0.3,-0.5,0.8,-0.3,-0.5,0,2,0],
+"surprise":[-0.3,0,-0.3,-0.3,-0.5,0.3,-0.3,2.5,0.5,0,-0.3,0.5,-0.5,0,0,0],
+"other":[-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,0,2,0.5,-0.5,0.5,0.5,-0.5,0,1.5]}}}

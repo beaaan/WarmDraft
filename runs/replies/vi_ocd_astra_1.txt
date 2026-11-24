@@ -1,0 +1,27 @@
+{
+  "hidden_units": [
+    {"name":"mixed_verdict","bias":-0.18,"weights":{"nhưng":1.8,"hơi":0.94,"dù":0.8,"chứ":0.6,"thì":0.17,"mà":0.37,"chỉ":0.3,"vẫn":0.32,"lại":0.24,"thôi":0.28}},
+    {"name":"cannot_or_missing","bias":-0.38,"weights":{"không":0.72,"không được":2.35,"không thể":2.5,"mà không":1.7,"không có":1.22,"chưa":0.72,"không biết":0.33,"gì":0.21,"nào":0.12}},
+    {"name":"defect_report","bias":-0.29,"weights":{"bị":1.87,"lỗi":2.45,"mất":1.34,"cứ":0.74,"dừng":1.02,"tự":0.33,"lúc":0.19,"báo":0.23,"xong":0.16}},
+    {"name":"bad_experience","bias":-0.22,"weights":{"tệ":2.8,"khó":1.39,"lâu":1.12,"quá":0.3,"thật":0.11,"tốt":-0.19,"đẹp":-0.16,"rất hay":-0.27}},
+    {"name":"request_for_fix","bias":-0.53,"weights":{"mong":1.22,"khắc":2.18,"admin":1.05,"giúp":0.66,"cần":0.67,"nên":0.26,"đề":0.38,"nếu":0.33,"thêm":0.36,"phải":0.57,"vọng":0.65,"cải":1.03}},
+    {"name":"technical_regression","bias":-0.97,"weights":{"cập nhật":1.02,"bản":0.37,"sau":0.36,"trước":0.27,"mới":0.17,"giờ":0.34,"tải":0.35,"đăng":0.32,"nhập":0.38,"tài khoản":0.59,"vào":0.29,"không":0.64,"lại":0.41,"quảng cáo":1.17}},
+    {"name":"listing_mismatch","bias":-0.87,"weights":{"khác":0.97,"không":0.66,"hình":0.46,"như":0.23,"giống":0.33,"màu":0.23,"đặt":0.26,"mẫu":0.28,"cỡ":0.34,"đúng":-0.47,"đúng như":-1.4,"không giống":2.33,"không đúng":2.3}},
+    {"name":"service_trouble","bias":-0.92,"weights":{"nhắn":0.72,"gửi":0.36,"tiền":0.46,"lần":0.35,"ngày":0.24,"lâu":0.81,"chưa":0.56,"mấy":0.29,"phải":0.44,"đổi":0.93,"trả":0.9,"chờ":1.0,"hàng nhanh":-0.88}},
+    {"name":"question_or_protest","bias":-0.78,"weights":{"sao":0.66,"vậy":0.65,"đâu":0.71,"gì":0.37,"mà":0.3,"không biết":0.62,"tại":0.28,"thế":0.3,"rồi":0.16,"ai":0.18,"<num> star":-0.32}},
+    {"name":"explicit_approval","bias":-0.14,"weights":{"hài lòng":1.88,"rất tốt":1.61,"tốt":0.72,"tuyệt":1.72,"ok":1.48,"ổn":0.97,"thích":0.95,"rất":0.18,"không":-0.76,"nhưng":-0.8,"chưa":-0.45}},
+    {"name":"delivery_and_packing_praise","bias":-0.37,"weights":{"hàng nhanh":1.56,"nhanh":0.79,"cẩn thận":1.49,"đóng gói":0.44,"đầy đủ":0.73,"tặng":0.62,"giá đầy":-0.73,"không":-0.68,"nhưng":-0.71,"bị":-0.57}},
+    {"name":"fashion_and_appearance_praise","bias":-0.37,"weights":{"đẹp":1.19,"vừa":0.57,"hợp":0.61,"đúng":0.91,"giống":0.45,"mặc":0.13,"vải":0.11,"chất lượng":0.24,"hơi":-0.74,"không":-0.86,"nhưng":-0.89}},
+    {"name":"thanks_and_return_intent","bias":-0.25,"weights":{"cảm ơn":1.16,"ủng hộ":1.83,"tiếp":0.54,"sẽ":0.4,"mọi người":0.36,"nha":0.35,"nhé":0.13,"không":-0.67,"mong":-0.44,"nhưng":-0.77}},
+    {"name":"enjoyable_or_useful_app","bias":-0.32,"weights":{"rất hay":1.75,"hay":0.75,"vui":0.87,"dễ":0.78,"học":0.28,"giúp":0.32,"yêu":0.61,"thích":0.45,"nhưng":-1.04,"không":-0.69,"lỗi":-0.46}},
+    {"name":"value_for_money","bias":-0.53,"weights":{"giá":0.25,"giá đầy":-0.46,"đánh giá":-0.22,"hợp":0.48,"chất lượng":0.57,"tốt":0.62,"đẹp":0.42,"rẻ":1.3,"đáng":0.46,"khá":0.33,"không":-0.71,"nhưng":-0.8}},
+    {"name":"negated_approval","bias":-0.99,"weights":{"không":0.95,"chưa":0.77,"hài lòng":0.92,"tốt":0.42,"đẹp":0.36,"đúng":0.46,"như":0.25,"thích":0.35,"được":0.14,"lắm":0.34,"không hài":2.33,"không tốt":1.93,"không đẹp":1.78}}
+  ],
+  "output":{
+    "bias":{"non_complaint":0.32,"complaint":-0.32},
+    "weights":{
+      "non_complaint":[-0.81,-0.79,-0.86,-0.86,-0.59,-0.55,-0.64,-0.62,-0.52,0.54,0.46,0.5,0.53,0.5,0.42,-0.76],
+      "complaint":[0.81,0.79,0.86,0.86,0.59,0.55,0.64,0.62,0.52,-0.54,-0.46,-0.5,-0.53,-0.5,-0.42,0.76]
+    }
+  }
+}

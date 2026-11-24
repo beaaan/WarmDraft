@@ -1,0 +1,8 @@
+{
+  "keywords": {
+    "non_complaint": ["không bị", "không lỗi", "không có lỗi", "không chậm", "không lag"],
+    "complaint": ["nhưng", "tuy nhiên", "mỗi tội", "thất vọng", "tệ", "kém", "chán", "lừa đảo", "không hài lòng", "không tốt", "không đẹp", "không giống", "khác hình", "không đúng", "không dùng được", "không được", "ko được", "không vào được", "không đăng nhập", "lỗi", "lag", "chậm", "đơ", "giật", "văng", "nóng máy", "hao pin", "tụt pin", "hỏng", "hư", "trầy", "rách", "bể", "vỡ", "giao sai", "giao nhầm", "giao thiếu", "móp", "quá nhiều", "xấu"]
+  },
+  "priority": ["complaint", "non_complaint"],
+  "default": "non_complaint"
+}

@@ -1,0 +1,10 @@
+{
+  "keywords": {
+    "world": ["iraq", "iraqi", "baghdad", "palestinian", "israeli", "israel", "gaza", "afghanistan", "iran", "north korea", "united nations", "prime minister", "foreign minister", "president", "election", "elections", "bush", "kerry", "government", "parliament", "opposition", "military", "troops", "soldiers", "forces", "rebels", "insurgents", "militants", "hostage", "police", "killed", "bombing", "bomb", "war", "peace", "nuclear", "leader", "terrorism", "officials", "border"],
+    "sports": ["win", "won", "wins", "victory", "beat", "game", "games", "season", "team", "coach", "league", "player", "players", "championship", "champion", "title", "tournament", "olympic", "olympics", "athens", "gold medal", "cup", "final", "playoffs", "scored", "goal", "points", "race", "round", "innings", "runs", "baseball", "football", "basketball", "soccer", "nfl", "nba", "grand prix", "yankees", "red sox"],
+    "business": ["shares", "stock", "stocks", "market", "investors", "trading", "wall street", "dow", "nasdaq", "profit", "profits", "earnings", "revenue", "sales", "quarter", "forecast", "billion", "million", "company", "corp", "inc", "chief executive", "bank", "economy", "economic", "growth", "inflation", "interest rates", "federal reserve", "oil", "prices", "crude", "dollar", "rose", "fell", "merger", "acquisition", "retailer", "airline", "bankruptcy"],
+    "sci_tech": ["software", "microsoft", "windows", "linux", "computer", "computers", "internet", "online", "web", "website", "search engine", "google", "yahoo", "technology", "digital", "wireless", "mobile phone", "cell phone", "network", "security flaw", "virus", "spam", "browser", "chip", "intel", "ibm", "apple", "ipod", "broadband", "server", "video game", "scientists", "researchers", "science", "study", "nasa", "space", "satellite", "mars", "species"]
+  },
+  "priority": ["sports", "sci_tech", "business", "world"],
+  "default": "world"
+}

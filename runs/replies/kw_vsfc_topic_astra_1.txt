@@ -1,0 +1,10 @@
+{
+  "keywords": {
+    "lecturer": ["thầy", "cô", "giảng viên", "giáo viên", "gv", "giảng dạy", "cách dạy", "cách giảng", "phương pháp dạy", "truyền đạt", "truyền tải", "nhiệt tình", "nhiệt huyết", "tận tâm", "tận tình", "dễ hiểu", "khó hiểu", "giảng bài", "dạy hay", "dạy tốt", "dạy nhanh", "dạy chậm", "vui tính", "thân thiện", "hài hước", "dễ thương", "quan tâm", "giải đáp", "thắc mắc", "giải thích", "đúng giờ", "đi trễ", "chấm điểm", "công bằng", "tương tác", "hướng dẫn", "lôi cuốn", "sinh động", "chuyên môn", "trợ giảng"],
+    "training_program": ["môn học", "học phần", "môn này", "chương trình", "đào tạo", "nội dung", "giáo trình", "tài liệu", "kiến thức", "bài tập", "thực hành", "lý thuyết", "thực tế", "thực tiễn", "ứng dụng", "đồ án", "đề thi", "thi cuối kỳ", "kiểm tra", "tín chỉ", "thời lượng", "số tiết", "tiết học", "lịch học", "thời khóa biểu", "phân bổ", "khối lượng", "tiên quyết", "học kỳ", "đề cương", "trùng lặp", "quá nặng", "bổ ích", "hữu ích", "chuyên ngành", "kỹ năng", "thuyết trình", "làm việc nhóm", "lịch thi", "tăng thời gian"],
+    "facility": ["cơ sở vật", "sở vật chất", "phòng học", "phòng máy", "phòng thực hành", "phòng lab", "máy chiếu", "máy tính", "máy lạnh", "điều hòa", "điều hoà", "quạt", "bàn ghế", "ghế ngồi", "bảng viết", "bút lông", "micro", "mic", "loa", "âm thanh", "wifi", "internet", "mạng yếu", "đường truyền", "thiết bị", "trang thiết bị", "ánh sáng", "đèn", "ổ cắm", "nhà vệ sinh", "thư viện", "giảng đường", "máy hư", "máy bị", "cấu hình", "màn chiếu", "phòng nóng", "nóng bức", "chỗ ngồi", "cách âm"],
+    "others": ["không có", "không ý kiến", "ý kiến gì", "không ý", "không góp ý", "không nhận xét", "không có gì", "không có ý", "không có góp", "không biết", "bình thường", "nothing", "no comment", "không ý kiến", "không ý kiếṇ", "ko có", "chưa có", "không ý kiến gì", "học phí", "học bổng", "công tác", "phòng ban", "đoàn hội", "căn tin", "giữ xe", "ngoại khóa"]
+  },
+  "priority": ["facility", "lecturer", "training_program", "others"],
+  "default": "lecturer"
+}

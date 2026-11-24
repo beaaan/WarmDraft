@@ -1,0 +1,8 @@
+{
+  "keywords": {
+    "negative": ["bad", "boring", "bored", "dull", "worst", "worse", "poor", "poorly", "fails", "failed", "failure", "flat", "predictable", "mediocre", "disappointing", "disappointment", "tedious", "tedium", "tiresome", "weak", "unfunny", "lame", "awful", "terrible", "stupid", "annoying", "waste", "wasted", "mess", "pointless", "lifeless", "contrived", "forgettable", "forgettable film", "nothing", "too much", "not enough", "never quite", "supposed to", "at best"],
+    "positive": ["funny", "fun", "good", "great", "best", "wonderful", "excellent", "beautiful", "beautifully", "enjoyable", "enjoy", "entertaining", "entertainment", "engaging", "compelling", "fascinating", "moving", "touching", "powerful", "smart", "clever", "witty", "hilarious", "charming", "charm", "delight", "delightful", "brilliant", "impressive", "remarkable", "terrific", "superb", "memorable", "refreshing", "satisfying", "worth", "effective", "solid", "fine", "works"]
+  },
+  "priority": ["negative", "positive"],
+  "default": "negative"
+}

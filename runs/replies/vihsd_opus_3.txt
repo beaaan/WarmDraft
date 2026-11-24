@@ -1,0 +1,25 @@
+{"hidden_units":[
+{"name":"profanity_strong","bias":0,"weights":{"đéo":2,"lồn":2.5,"đm":2.2,"dm":2,"địt":2.5,"địt mẹ":2.5,"đụ":2.3,"cặc":2.5,"vcl":2,"vkl":2,"cc":1.8,"cl":1.8,"clm":2,"cmn":1.8,"cmnr":1.8,"loz":2,"cái lồn":2.5,"xạo lồn":2.5,"đéo gì":2,"đéo có":2,"đéo phải":2,"đéo biết":2,"cứt":1.8,"éo":1.5,"cc gì":2,"vc":1.5,"chết mẹ":1.8,"mẹ nó":1.8,"con mẹ":1.8,"mẹ mày":2.2,"nứng":1.8,"bú":1.2,"đít":1.2,"ỉa":1,"đái":1}},
+{"name":"mild_slang_vl","bias":0,"weights":{"vl":1.5,"vãi":1.2,"vkl":1,"cười ỉa":0.5,"xỉu":0.3,"toang":0.5,"vcl":1}},
+{"name":"insult_stupid","bias":0,"weights":{"ngu":2.5,"ngu như":2.5,"óc":1.5,"não":1,"khùng":1.5,"điên":1.3,"mất dạy":2.2,"láo":1.8,"xàm":1.3,"mù":1,"trẻ trâu":1.8,"dơ":1.3,"bẩn":1.2,"thối":1.5,"nhục":1.5,"kém":0.8,"hãm":1,"bậy":1,"xạo":1.2,"đú":1.5,"súc":1.5,"khẩu nghiệp":1}},
+{"name":"animal_dehumanizing","bias":0,"weights":{"chó":2.2,"con chó":2.5,"như chó":2.5,"sủa":2.5,"lợn":2,"heo":1.3,"bò":1,"con bò":1.8,"súc":1.5,"trâu":1,"như con":1.5,"gáy":1}},
+{"name":"second_person_hostile","bias":0,"weights":{"mày":2,"tao":1.8,"chúng mày":2.5,"thằng":1.5,"thằng nào":1.8,"thằng này":1.8,"thằng ad":2,"mấy thằng":2,"<num> thằng":1.5,"con này":1.5,"bọn":1.5,"lũ":1.8,"tụi":1,"tụi nó":1.2,"bọn nó":1.8,"chúng nó":1.8,"đứa":1,"mấy đứa":1.2,"mồm":1.5,"cái mặt":1.5,"nhìn mặt":1.2}},
+{"name":"group_targeted_hate","bias":0,"weights":{"bê đê":2.5,"đàn bà":1.2,"miền":1,"bắc":0.8,"miền tây":1,"dân tộc":0.8,"tộc":0.5,"phân biệt":1,"đen":0.8,"tàu":1.2,"tq":1,"trung quốc":0.8,"bán nước":2,"phản động":1.8,"dlv":1.8,"cộng sản":1.2,"đảng":0.8,"<num> người":0.3,"loại":1,"thứ":0.6,"lão":1,"lũ":1,"bọn":0.8}},
+{"name":"violence_death","bias":0,"weights":{"chết":1.5,"giết":2,"đánh":1,"đập":1.3,"chém":1.5,"bắn":1,"cắn":0.8,"tù":0.8,"cướp":1,"lừa":1.2,"trộm":1}},
+{"name":"praise_positive","bias":0,"weights":{"đẹp":1.5,"yêu":1.5,"thương":1.2,"dễ thương":2,"hay quá":2,"hay lắm":2,"tuyệt":1.8,"tuyệt vời":2,"xinh":1.5,"đẹp trai":1.8,"chúc":1.5,"chúc mừng":1.8,"cảm ơn":1.8,"ủng hộ":1.5,"phục":1.2,"thuyết phục":1.2,"xuất sắc":1.8,"đáng yêu":2,"giỏi":1.5,"ngầu":1.2,"love":1.5,"iu":1.5,"cute":1.5,"đẹp quá":2,"yêu thầy":2,"yêu cô":2,"vui":1}},
+{"name":"laughter_fun","bias":0,"weights":{"haha":1.5,"hahaha":1.5,"hihi":1.5,"kkk":1.3,"kk":1.2,"kkkk":1.3,"cười":1,"hài":1,"tấu hài":1,"lol":1,"huhu":1}},
+{"name":"polite_request","bias":0,"weights":{"xin":1.5,"xin video":2,"ạ":1.5,"nha":1,"nhé":1,"anh ơi":1.2,"chị ơi":1.2,"cô ơi":1.2,"thầy ơi":1.2,"cho em":1,"em xin":1.5,"cho xin":1.5,"ib":1,"bạn ơi":1,"anh ạ":1.5}},
+{"name":"trend_meme_neutral","bias":0,"weights":{"abe":1.2,"trần dần":1.2,"kì thuyết":1.2,"tiên tri":1.2,"sống chậm":1.2,"chậm thôi":1,"tùng sói":1,"minh hiếu":1,"thầy ba":1,"cực kì":0.8,"fan cứng":1.2,"trend":1,"giáo án":1,"tộc trưởng":1}},
+{"name":"news_politics_neutral","bias":0,"weights":{"corona":1,"covid":1,"virus":1,"cách ly":1,"khẩu trang":1,"nhiễm":1,"xét nghiệm":1,"chính quyền":0.5,"nhà nước":0.5,"tham nhũng":0.5,"công an":0.5}},
+{"name":"sexual_vulgar","bias":0,"weights":{"dâm":2,"nứng":2,"đụ":1.5,"chim":0.8,"sờ":1,"bú":1.5,"lông":0.8,"cặc":1.5,"lồn":1.5,"đít":1}},
+{"name":"mocking_sarcasm","bias":0,"weights":{"khịa":1.2,"cà khịa":1.2,"ủa":0.8,"cay":1.2,"gáy":1.2,"xì":1,"méo":1,"rảnh":1,"toang":1,"dị":1,"ghê":0.6,"ghét":1.2,"chê":1}},
+{"name":"mother_curses","bias":0,"weights":{"mẹ":0.8,"má":0.6,"địt mẹ":2.5,"mẹ mày":2.5,"con mẹ":2,"mẹ nó":2,"chết mẹ":2,"đm":1.5,"dm":1.5}},
+{"name":"negation_question_neutral","bias":0,"weights":{"không":0.5,"ko":0.5,"sao":0.5,"gì":0.4,"tại sao":0.8,"bao giờ":0.6,"ở đâu":0.8,"hỏi":0.6}}
+],
+"output":{
+"bias":{"clean":1.0,"offensive":-0.3,"hate":-0.8},
+"weights":{
+"clean":[-2.5,-0.5,-2,-2,-1.5,-1.5,-1,2,1,1.8,1.2,0.8,-2,-1,-2.5,0.8],
+"offensive":[2.5,1.5,1.2,0.8,0.8,0.3,0.5,-1,0.2,-1,-0.5,-0.3,2,1.2,2,-0.3],
+"hate":[1,-0.5,2,2.5,2,2.5,1.5,-1.5,-0.8,-1,-0.6,-0.3,0.8,0.5,1.5,-0.3]}
+}}

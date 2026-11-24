@@ -1,0 +1,30 @@
+{
+  "keywords": {
+    "ham": [
+      "mã otp", "ma otp", "mã xác thực", "ma xac thuc",
+      "mã xác nhận", "không chia sẻ", "khong chia se", "không cung cấp",
+      "có hiệu lực", "co hieu luc", "có giá trị", "số dư",
+      "so du", "sdu", "sd cuoi", "phát sinh",
+      "ghi nợ", "ghi có", "khả dụng", "giao dịch",
+      "giao dich", "thành công", "thanh cong", "đã đăng ký",
+      "quý khách đã", "quy khach da", "đã sử dụng", "gia hạn",
+      "gia han", "dung lượng", "gói cước", "goi cuoc",
+      "từ chối", "tu choi", "soạn tc", "soan tc",
+      "miễn phí", "cước phí", "tổng đài", "trân trọng"
+    ],
+    "spam_or_scam": [
+      "trúng thưởng", "trung thuong", "trúng giải", "nhận thưởng",
+      "nhan thuong", "nhận giải", "may mắn", "may man",
+      "giải ngân", "giai ngan", "vay nhanh", "vay tiền",
+      "không thế chấp", "khong the chap", "chỉ cần cccd", "duyệt vay",
+      "việc tại nhà", "làm tại nhà", "lương ngày", "thu nhập cao",
+      "cộng tác viên", "chốt đơn", "hoa hồng", "telegram",
+      "liên hệ zalo", "lien he zalo", "kiếm tiền", "đặt cược",
+      "nhà cái", "nổ hũ", "tạm khóa", "tam khoa",
+      "sẽ bị khóa", "bị đình chỉ", "đường link", "bấm vào",
+      "nhấp vào", "xác minh ngay", "lệnh bắt", "rửa tiền"
+    ]
+  },
+  "priority": ["spam_or_scam", "ham"],
+  "default": "ham"
+}

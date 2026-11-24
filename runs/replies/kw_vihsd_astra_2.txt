@@ -1,0 +1,9 @@
+{
+  "keywords": {
+    "clean": ["cảm ơn", "cám ơn", "chúc mừng", "chúc bạn", "chúc anh", "chúc chị", "chúc em", "cố lên", "ủng hộ", "dễ thương", "đáng yêu", "xinh quá", "đẹp quá", "đẹp trai", "hay quá", "hay lắm", "tuyệt vời", "giỏi quá", "ngưỡng mộ", "thích quá", "hạnh phúc", "vui vẻ", "yêu thương", "bình an", "mạnh khỏe", "đồng ý", "theo mình", "cho mình hỏi", "không sao đâu", "tội nghiệp"],
+    "offensive": ["đm", "dm", "đmm", "đkm", "dcm", "đcm", "đụ", "địt", "đéo", "đếch", "éo", "lồn", "lonz", "cặc", "cứt", "buồi", "đít", "vl", "vcl", "vkl", "vãi", "vãi lồn", "vãi đái", "đù", "đậu má", "đụ má", "địt mẹ", "mẹ kiếp", "con mẹ", "cái đéo", "cái lồn", "cái cc", "như cứt", "như lồn", "nhảm lồn", "xàm lồn", "xàm lol", "xàm", "đéo hiểu", "đéo biết"],
+    "hate": ["thằng ngu", "con ngu", "đồ ngu", "ngu như", "óc chó", "não chó", "óc cứt", "não bò", "não tàn", "mất não", "bại não", "vô học", "mất dạy", "khốn nạn", "súc vật", "súc sinh", "chó đẻ", "chó má", "con đĩ", "đĩ điếm", "con phò", "con điếm", "đồ chó", "thằng chó", "con chó này", "câm mồm", "cút đi", "mày ngu", "mặt lồn", "thằng lồn", "con lồn", "loại mày", "lũ chó", "bọn chó", "thứ rác rưởi", "đáng chết", "chết mẹ mày", "bắc kỳ chó", "ba que", "mọi miên"]
+  },
+  "priority": ["hate", "offensive", "clean"],
+  "default": "clean"
+}

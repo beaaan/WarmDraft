@@ -1,0 +1,10 @@
+{
+  "keywords": {
+    "world": ["iraq", "iraqi", "baghdad", "afghanistan", "iran", "north korea", "israel", "israeli", "palestinian", "gaza", "darfur", "united nations", "security council", "prime minister", "foreign minister", "government", "parliament", "election", "elections", "voters", "opposition", "presidential", "bush", "kerry", "military", "troops", "soldiers", "rebels", "insurgents", "militants", "killed", "wounded", "bomb", "bombing", "hostage", "terrorist", "al qaeda", "police", "ceasefire", "peace talks"],
+    "sports": ["team", "season", "coach", "league", "game", "games", "playoffs", "championship", "champion", "victory", "win", "won", "defeat", "tournament", "final", "semifinals", "cup", "olympic", "olympics", "medal", "athens", "football", "soccer", "baseball", "basketball", "tennis", "golf", "cricket", "nfl", "nba", "nhl", "grand prix", "innings", "inning", "quarterback", "touchdown", "scored", "yankees", "red sox", "world series"],
+    "business": ["shares", "stock", "stocks", "investors", "trading", "nasdaq", "dow", "wall street", "market", "markets", "earnings", "profit", "profits", "quarter", "quarterly", "revenue", "sales", "billion", "million", "analysts", "company", "business", "chief executive", "merger", "bankruptcy", "bank", "insurance", "economy", "economic", "inflation", "interest rates", "federal reserve", "consumer prices", "crude", "oil prices", "barrel", "retailer", "financial", "airlines", "shareholders"],
+    "sci_tech": ["software", "hardware", "internet", "web", "online", "computer", "computers", "pc", "technology", "digital", "wireless", "broadband", "mobile phone", "network", "security flaw", "virus", "spam", "hackers", "browser", "search engine", "microsoft", "windows", "linux", "google", "yahoo", "intel", "ibm", "apple", "chip", "server", "video games", "nasa", "space", "mars", "satellite", "spacecraft", "scientists", "researchers", "species", "genes"]
+  },
+  "priority": ["sports", "sci_tech", "business", "world"],
+  "default": "world"
+}

@@ -1,0 +1,9 @@
+{
+  "keywords": {
+    "clean": ["cảm ơn", "cám ơn", "chúc mừng", "chúc bạn", "chúc em", "chúc anh", "ủng hộ", "cố lên", "cố gắng", "dễ thương", "đáng yêu", "đẹp quá", "xinh quá", "đẹp trai", "xinh đẹp", "hay quá", "hay lắm", "tuyệt vời", "ý nghĩa", "hạnh phúc", "mạnh khỏe", "bình an", "may mắn", "tự hào", "ngưỡng mộ", "đồng ý", "đúng rồi", "cũng được", "mình nghĩ", "theo mình", "cho hỏi", "xin hỏi", "cho mình", "xin chào", "các bạn", "mọi người", "yêu thích", "yêu thương", "thích quá", "có thể"],
+    "offensive": ["đm", "đmm", "dm", "dmm", "đcm", "dcm", "đkm", "địt", "đéo", "đếch", "éo", "đụ", "đù má", "đậu má", "địt mẹ", "đụ má", "đm nó", "vãi", "vcl", "vkl", "vl", "clgt", "cl", "lồn", "loz", "lolz", "cặc", "buồi", "cứt", "con mẹ nó", "mẹ kiếp", "khốn nạn", "hãm", "xàm lồn", "xàm", "như shit", "đần độn", "mất dạy", "ngu", "ngu vãi"],
+    "hate": ["thằng ngu", "con ngu", "mày ngu", "ngu như", "óc chó", "óc lợn", "óc cứt", "não chó", "não bò", "bại não", "thằng chó", "con chó này", "lũ chó", "đồ chó", "chó đẻ", "mặt lồn", "thằng lồn", "con đĩ", "thằng súc vật", "súc vật", "lũ súc sinh", "loại mày", "loại người như", "lũ chúng mày", "thằng này", "con này", "thằng ml", "mày là", "mẹ mày", "bố mày", "cút mẹ", "cút đi", "chết mẹ mày", "đáng chết", "đồ rác rưởi", "bọn mọi", "lũ mọi", "bắc kỳ chó", "ba que", "lũ bán nước"]
+  },
+  "priority": ["hate", "offensive", "clean"],
+  "default": "clean"
+}
