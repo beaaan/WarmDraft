@@ -1,0 +1,1724 @@
+===== Hardware verification (RTX 3060 Laptop) (source: 08946570-9ce1-4d50-87bb-e4a75484a384/task-868.log) =====
+CUDA: True NVIDIA GeForce RTX 3060 Laptop GPU
+Cached HF models: ['models--distilbert--distilbert-base-uncased', 'models--jhu-clsp--mmBERT-base', 'models--Qwen--Qwen3.5-9B', 'models--vinai--phobert-base-v2']
+
+===== Part 5 T19-R & T20b DiacUDA (part 1) (source: 08946570-9ce1-4d50-87bb-e4a75484a384/task-605.log) =====
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 25413.77it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_sms D_ens3 s=3 (180.1s): W_ens3@0=0.7654 D_ens3@0=0.7965 D_ens3@16=0.8519 D_ens3@64=0.8115 D_ens3@256=0.8826
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21854.00it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_sms D_ens3 s=4 (179.5s): W_ens3@0=0.7855 D_ens3@0=0.8377 D_ens3@16=0.8314 D_ens3@64=0.8425 D_ens3@256=0.8719
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 19892.10it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_sms D_ens3 s=5 (178.4s): W_ens3@0=0.7806 D_ens3@0=0.8289 D_ens3@16=0.7819 D_ens3@64=0.8196 D_ens3@256=0.8827
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 24451.88it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd D_ens3 s=0 (146.7s): W_ens3@0=0.8423 D_ens3@0=0.8659 D_ens3@16=0.8494 D_ens3@64=0.8870 D_ens3@256=0.9162
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 28281.69it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd D_ens3 s=1 (146.1s): W_ens3@0=0.8323 D_ens3@0=0.8740 D_ens3@16=0.8410 D_ens3@64=0.8906 D_ens3@256=0.9251
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 20478.27it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd D_ens3 s=2 (147.5s): W_ens3@0=0.8470 D_ens3@0=0.8943 D_ens3@16=0.8561 D_ens3@64=0.8925 D_ens3@256=0.9180
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 19685.00it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd D_ens3 s=3 (152.3s): W_ens3@0=0.8423 D_ens3@0=0.8826 D_ens3@16=0.8670 D_ens3@64=0.8997 D_ens3@256=0.9215
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 26053.22it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd D_ens3 s=4 (146.3s): W_ens3@0=0.8323 D_ens3@0=0.8685 D_ens3@16=0.8532 D_ens3@64=0.8709 D_ens3@256=0.9216
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 24932.20it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd D_ens3 s=5 (150.1s): W_ens3@0=0.8470 D_ens3@0=0.8923 D_ens3@16=0.9085 D_ens3@64=0.9068 D_ens3@256=0.9161
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  25%|██▌       | 25/100 [00:00<00:00, 236.79it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 627.46it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] sst2 D_ens3 s=0 (52.2s): W_ens3@0=0.7363 D_ens3@0=0.8257 D_ens3@16=0.7576 D_ens3@64=0.7923 D_ens3@256=0.8183
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 23/100 [00:00<00:00, 201.50it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 799.31it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] sst2 D_ens3 s=1 (52.5s): W_ens3@0=0.7632 D_ens3@0=0.8291 D_ens3@16=0.7721 D_ens3@64=0.7987 D_ens3@256=0.7997
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  27%|██▋       | 27/100 [00:00<00:00, 243.32it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 622.49it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] sst2 D_ens3 s=2 (51.5s): W_ens3@0=0.7329 D_ens3@0=0.8371 D_ens3@16=0.7335 D_ens3@64=0.8046 D_ens3@256=0.8485
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 18/100 [00:00<00:00, 177.97it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 793.85it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] sst2 D_ens3 s=3 (53.5s): W_ens3@0=0.7352 D_ens3@0=0.8245 D_ens3@16=0.7954 D_ens3@64=0.8119 D_ens3@256=0.8301
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 18/100 [00:00<00:00, 177.86it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 644.73it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] sst2 D_ens3 s=4 (50.7s): W_ens3@0=0.7620 D_ens3@0=0.8337 D_ens3@16=0.7843 D_ens3@64=0.8165 D_ens3@256=0.8274
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  26%|██▌       | 26/100 [00:00<00:00, 233.71it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 731.56it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] sst2 D_ens3 s=5 (51.4s): W_ens3@0=0.7329 D_ens3@0=0.8245 D_ens3@16=0.7760 D_ens3@64=0.8120 D_ens3@256=0.8260
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 18/100 [00:00<00:00, 152.44it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 826.29it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] ag_news D_ens3 s=0 (105.7s): W_ens3@0=0.8239 D_ens3@0=0.8767 D_ens3@16=0.8586 D_ens3@64=0.8634 D_ens3@256=0.8827
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  35%|███▌      | 35/100 [00:00<00:00, 311.19it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 710.66it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\p5_distill_3fam.py:206: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[P5-3FAM] ag_news D_ens3 s=1 (102.2s): W_ens3@0=0.8261 D_ens3@0=0.8768 D_ens3@16=0.8586 D_ens3@64=0.8756 D_ens3@256=0.8858
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  20%|██        | 20/100 [00:00<00:00, 194.48it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 641.58it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] ag_news D_ens3 s=2 (103.6s): W_ens3@0=0.7955 D_ens3@0=0.8750 D_ens3@16=0.8372 D_ens3@64=0.8769 D_ens3@256=0.8804
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  33%|███▎      | 33/100 [00:00<00:00, 322.29it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 792.19it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] ag_news D_ens3 s=3 (103.0s): W_ens3@0=0.8243 D_ens3@0=0.8796 D_ens3@16=0.8405 D_ens3@64=0.8537 D_ens3@256=0.8736
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  22%|██▏       | 22/100 [00:00<00:00, 204.64it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 762.87it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] ag_news D_ens3 s=4 (101.2s): W_ens3@0=0.8261 D_ens3@0=0.8781 D_ens3@16=0.8711 D_ens3@64=0.8724 D_ens3@256=0.8818
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  20%|██        | 20/100 [00:00<00:00, 180.05it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 599.89it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] ag_news D_ens3 s=5 (101.2s): W_ens3@0=0.7946 D_ens3@0=0.8598 D_ens3@16=0.8484 D_ens3@64=0.8553 D_ens3@256=0.8790
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 20267.31it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic D_ens3 s=0 (152.1s): W_ens3@0=0.6621 D_ens3@0=0.6258 D_ens3@16=0.6936 D_ens3@64=0.7324 D_ens3@256=0.7371
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 27799.28it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic D_ens3 s=1 (151.7s): W_ens3@0=0.6923 D_ens3@0=0.6654 D_ens3@16=0.7394 D_ens3@64=0.7418 D_ens3@256=0.7530
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 28273.95it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic D_ens3 s=2 (157.3s): W_ens3@0=0.6950 D_ens3@0=0.6228 D_ens3@16=0.6584 D_ens3@64=0.7239 D_ens3@256=0.7630
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21765.35it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic D_ens3 s=3 (154.2s): W_ens3@0=0.6597 D_ens3@0=0.6482 D_ens3@16=0.6626 D_ens3@64=0.6836 D_ens3@256=0.7349
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21369.62it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic D_ens3 s=4 (148.7s): W_ens3@0=0.6929 D_ens3@0=0.6452 D_ens3@16=0.7079 D_ens3@64=0.7400 D_ens3@256=0.7767
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21375.71it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic D_ens3 s=5 (149.7s): W_ens3@0=0.6948 D_ens3@0=0.6301 D_ens3@16=0.7542 D_ens3@64=0.7582 D_ens3@256=0.7736
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 25088.90it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec D_ens3 s=0 (109.0s): W_ens3@0=0.4524 D_ens3@0=0.3307 D_ens3@16=0.4182 D_ens3@64=0.4267 D_ens3@256=0.5135
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 25764.82it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec D_ens3 s=1 (110.0s): W_ens3@0=0.4554 D_ens3@0=0.3758 D_ens3@16=0.3625 D_ens3@64=0.4648 D_ens3@256=0.5402
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 19792.98it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec D_ens3 s=2 (114.3s): W_ens3@0=0.4500 D_ens3@0=0.4221 D_ens3@16=0.3854 D_ens3@64=0.4569 D_ens3@256=0.4826
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 34183.27it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec D_ens3 s=3 (112.8s): W_ens3@0=0.4519 D_ens3@0=0.3055 D_ens3@16=0.3889 D_ens3@64=0.4435 D_ens3@256=0.4599
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 29497.28it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec D_ens3 s=4 (112.6s): W_ens3@0=0.4565 D_ens3@0=0.3575 D_ens3@16=0.4147 D_ens3@64=0.4267 D_ens3@256=0.4919
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 26521.52it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec D_ens3 s=5 (120.6s): W_ens3@0=0.4493 D_ens3@0=0.3782 D_ens3@16=0.3833 D_ens3@64=0.4961 D_ens3@256=0.4731
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 27909.14it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\p5_distill_3fam.py:206: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[P5-3FAM] vihsd D_ens3 s=0 (240.1s): W_ens3@0=0.5666 D_ens3@0=0.4563 D_ens3@16=0.5291 D_ens3@64=0.5455 D_ens3@256=0.5715
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 28734.10it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd D_ens3 s=1 (230.5s): W_ens3@0=0.5641 D_ens3@0=0.5536 D_ens3@16=0.5142 D_ens3@64=0.5530 D_ens3@256=0.5498
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 24077.80it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd D_ens3 s=2 (233.4s): W_ens3@0=0.5657 D_ens3@0=0.5821 D_ens3@16=0.5452 D_ens3@64=0.5678 D_ens3@256=0.5738
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 22118.42it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd D_ens3 s=3 (250.6s): W_ens3@0=0.5678 D_ens3@0=0.4687 D_ens3@16=0.4530 D_ens3@64=0.5313 D_ens3@256=0.5667
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 20487.41it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd D_ens3 s=4 (236.9s): W_ens3@0=0.5641 D_ens3@0=0.5457 D_ens3@16=0.5216 D_ens3@64=0.5237 D_ens3@256=0.5331
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 39610.64it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd D_ens3 s=5 (239.2s): W_ens3@0=0.5661 D_ens3@0=0.5677 D_ens3@16=0.4734 D_ens3@64=0.5449 D_ens3@256=0.5560
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 18/100 [00:00<00:00, 161.05it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 612.95it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\p5_distill_3fam.py:206: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+E:\CS114_Proj\scripts\p5_distill_3fam.py:206: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[P5-3FAM] banking77 D_ens3 s=0 (113.6s): W_ens3@0=0.6453 D_ens3@0=0.6783 D_ens3@16=0.6754 D_ens3@64=0.6995 D_ens3@256=0.7487
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  30%|███       | 30/100 [00:00<00:00, 294.16it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 839.65it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\p5_distill_3fam.py:206: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[P5-3FAM] banking77 D_ens3 s=1 (112.6s): W_ens3@0=0.6528 D_ens3@0=0.6774 D_ens3@16=0.6790 D_ens3@64=0.6985 D_ens3@256=0.7699
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  24%|██▍       | 24/100 [00:00<00:00, 205.92it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 561.81it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\p5_distill_3fam.py:206: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[P5-3FAM] banking77 D_ens3 s=2 (117.9s): W_ens3@0=0.6525 D_ens3@0=0.6844 D_ens3@16=0.7009 D_ens3@64=0.7011 D_ens3@256=0.7731
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  16%|█▌        | 16/100 [00:00<00:00, 156.78it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 633.52it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] banking77 D_ens3 s=3 (112.9s): W_ens3@0=0.6454 D_ens3@0=0.6847 D_ens3@16=0.6878 D_ens3@64=0.7068 D_ens3@256=0.7698
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  19%|█▉        | 19/100 [00:00<00:00, 183.25it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 765.34it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\p5_distill_3fam.py:206: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[P5-3FAM] banking77 D_ens3 s=4 (112.7s): W_ens3@0=0.6520 D_ens3@0=0.6769 D_ens3@16=0.6832 D_ens3@64=0.6940 D_ens3@256=0.7739
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  26%|██▌       | 26/100 [00:00<00:00, 236.21it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 588.63it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\p5_distill_3fam.py:206: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[P5-3FAM] banking77 D_ens3 s=5 (115.6s): W_ens3@0=0.6527 D_ens3@0=0.6703 D_ens3@16=0.6830 D_ens3@64=0.6986 D_ens3@256=0.7634
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  19%|█▉        | 19/100 [00:00<00:00, 182.69it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 616.32it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] dbpedia14 D_ens3 s=0 (150.2s): W_ens3@0=0.9082 D_ens3@0=0.9660 D_ens3@16=0.9577 D_ens3@64=0.9723 D_ens3@256=0.9818
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  24%|██▍       | 24/100 [00:00<00:00, 226.18it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 631.65it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] dbpedia14 D_ens3 s=1 (183.8s): W_ens3@0=0.8977 D_ens3@0=0.9681 D_ens3@16=0.9642 D_ens3@64=0.9662 D_ens3@256=0.9775
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  28%|██▊       | 28/100 [00:00<00:00, 263.51it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 611.45it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] dbpedia14 D_ens3 s=2 (162.5s): W_ens3@0=0.9031 D_ens3@0=0.9741 D_ens3@16=0.9641 D_ens3@64=0.9595 D_ens3@256=0.9782
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  20%|██        | 20/100 [00:00<00:00, 183.85it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 597.84it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] dbpedia14 D_ens3 s=3 (159.2s): W_ens3@0=0.9083 D_ens3@0=0.9653 D_ens3@16=0.9521 D_ens3@64=0.9604 D_ens3@256=0.9774
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  27%|██▋       | 27/100 [00:00<00:00, 242.76it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 724.75it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] dbpedia14 D_ens3 s=4 (157.2s): W_ens3@0=0.8977 D_ens3@0=0.9627 D_ens3@16=0.9611 D_ens3@64=0.9729 D_ens3@256=0.9787
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights:  20%|██        | 20/100 [00:00<00:00, 199.27it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 640.73it/s]
+[transformers] DistilBertForSequenceClassification LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_projector.bias    | UNEXPECTED | 
+classifier.weight       | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+classifier.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] dbpedia14 D_ens3 s=5 (177.1s): W_ens3@0=0.9032 D_ens3@0=0.9691 D_ens3@16=0.9661 D_ens3@64=0.9734 D_ens3@256=0.9770
+Wrote E:\CS114_Proj\reports\part5.md (60 lines)
+  T17a  : **PASS**
+  T17b  : **PASS**
+  T18a  : **FAIL**
+  T19-Ra: **FAIL**
+  T19-Rb: **FAIL**
+  T20a  : **PASS**
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 18541.38it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_sms diacuda s=0 (175.1s): orig@0=0.7576 teencode@0=0.7596 nodiac@0=0.7633 orig@64=0.8767 teencode@64=0.8719 nodiac@64=0.7793
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 29353.72it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_sms diacuda s=1 (174.9s): orig@0=0.8131 teencode@0=0.8316 nodiac@0=0.8494 orig@64=0.8306 teencode@64=0.8299 nodiac@64=0.8109
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 20383.30it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_sms diacuda s=2 (170.2s): orig@0=0.8048 teencode@0=0.8052 nodiac@0=0.8081 orig@64=0.7832 teencode@64=0.7667 nodiac@64=0.7264
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 24595.26it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_sms diacuda s=3 (173.3s): orig@0=0.7823 teencode@0=0.7744 nodiac@0=0.7692 orig@64=0.8711 teencode@64=0.8337 nodiac@64=0.7679
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21735.00it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_sms diacuda s=4 (174.5s): orig@0=0.8321 teencode@0=0.8191 nodiac@0=0.8181 orig@64=0.8384 teencode@64=0.8354 nodiac@64=0.6614
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 20707.68it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_sms diacuda s=5 (166.3s): orig@0=0.8182 teencode@0=0.8130 nodiac@0=0.8137 orig@64=0.7793 teencode@64=0.7916 nodiac@64=0.6979
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21028.63it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd diacuda s=0 (205.1s): orig@0=0.8825 teencode@0=0.8483 nodiac@0=0.8330 orig@64=0.8977 teencode@64=0.8577 nodiac@64=0.8322
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 23457.81it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd diacuda s=1 (137.8s): orig@0=0.8850 teencode@0=0.8433 nodiac@0=0.8159 orig@64=0.8938 teencode@64=0.8432 nodiac@64=0.8212
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 24171.48it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd diacuda s=2 (142.4s): orig@0=0.8997 teencode@0=0.8616 nodiac@0=0.8305 orig@64=0.8943 teencode@64=0.8542 nodiac@64=0.8287
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 20351.17it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd diacuda s=3 (197.1s): orig@0=0.8921 teencode@0=0.8432 nodiac@0=0.8267 orig@64=0.9105 teencode@64=0.8467 nodiac@64=0.8222
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 20139.37it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd diacuda s=4 (139.8s): orig@0=0.8760 teencode@0=0.8214 nodiac@0=0.8178 orig@64=0.8937 teencode@64=0.8578 nodiac@64=0.8322
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 20304.16it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vi_ocd diacuda s=5 (238.7s): orig@0=0.8959 teencode@0=0.8613 nodiac@0=0.8505 orig@64=0.9052 teencode@64=0.8523 nodiac@64=0.8342
+[P5-3FAM] sst2: already done.
+[P5-3FAM] ag_news: already done.
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 25882.66it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Traceback (most recent call last):
+  File "E:\CS114_Proj\scripts\p5_distill_3fam.py", line 404, in <module>
+    main()
+  File "E:\CS114_Proj\scripts\p5_distill_3fam.py", line 321, in main
+    st1 = stage1_distill(model, pool_views, pool_logits, prep.n_classes, s, diac_aug=diac_aug)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CS114_Proj\scripts\p5_distill_3fam.py", line 136, in stage1_distill
+    batch = _gather_multi_view(pool_views, b, choice)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CS114_Proj\scripts\p5_distill_3fam.py", line 79, in _gather_multi_view
+    out[k][mask] = views[v_id][k][sub_idx]
+    ~~~~~~^^^^^^
+RuntimeError: shape mismatch: value tensor of shape [6, 128] cannot be broadcast to indexing result of shape [6, 92]
+
+===== Part 5 T19-R & T20b DiacUDA (part 2) (source: 08946570-9ce1-4d50-87bb-e4a75484a384/task-625.log) =====
+[P5-3FAM] vi_sms: already done.
+[P5-3FAM] vi_ocd: already done.
+[P5-3FAM] sst2: already done.
+[P5-3FAM] ag_news: already done.
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 22814.01it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic diacuda s=0 (214.8s): orig@0=0.6331 teencode@0=0.5732 nodiac@0=0.5538 orig@64=0.7133 teencode@64=0.5999 nodiac@64=0.5659
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 24127.72it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic diacuda s=1 (160.8s): orig@0=0.6151 teencode@0=0.5773 nodiac@0=0.5500 orig@64=0.7265 teencode@64=0.6418 nodiac@64=0.5890
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 14892.99it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic diacuda s=2 (173.7s): orig@0=0.6151 teencode@0=0.5702 nodiac@0=0.5589 orig@64=0.7116 teencode@64=0.6272 nodiac@64=0.6068
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 24077.10it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic diacuda s=3 (174.8s): orig@0=0.6293 teencode@0=0.5734 nodiac@0=0.5745 orig@64=0.6045 teencode@64=0.5287 nodiac@64=0.4640
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 16674.29it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic diacuda s=4 (186.2s): orig@0=0.6044 teencode@0=0.5664 nodiac@0=0.5553 orig@64=0.7130 teencode@64=0.6042 nodiac@64=0.5911
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10590.32it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsfc_topic diacuda s=5 (188.6s): orig@0=0.6143 teencode@0=0.5605 nodiac@0=0.5312 orig@64=0.7402 teencode@64=0.6287 nodiac@64=0.5690
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10484.70it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec diacuda s=0 (144.4s): orig@0=0.2590 teencode@0=0.2151 nodiac@0=0.2074 orig@64=0.4198 teencode@64=0.3231 nodiac@64=0.2589
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 6314.65it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec diacuda s=1 (141.3s): orig@0=0.2568 teencode@0=0.2102 nodiac@0=0.1891 orig@64=0.4667 teencode@64=0.3646 nodiac@64=0.2317
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9810.48it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec diacuda s=2 (143.4s): orig@0=0.3248 teencode@0=0.2548 nodiac@0=0.2392 orig@64=0.4134 teencode@64=0.3336 nodiac@64=0.2533
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10719.47it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec diacuda s=3 (143.2s): orig@0=0.2516 teencode@0=0.1935 nodiac@0=0.1966 orig@64=0.4199 teencode@64=0.3051 nodiac@64=0.2233
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8403.88it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec diacuda s=4 (136.4s): orig@0=0.2638 teencode@0=0.2062 nodiac@0=0.2052 orig@64=0.4266 teencode@64=0.2956 nodiac@64=0.2028
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9295.30it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vsmec diacuda s=5 (120.2s): orig@0=0.2667 teencode@0=0.2540 nodiac@0=0.2193 orig@64=0.4395 teencode@64=0.3317 nodiac@64=0.2289
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 18691.53it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+E:\CS114_Proj\scripts\p5_distill_3fam.py:212: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[P5-3FAM] vihsd diacuda s=0 (246.7s): orig@0=0.4665 teencode@0=0.4384 nodiac@0=0.4289 orig@64=0.5352 teencode@64=0.4874 nodiac@64=0.4500
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8742.11it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd diacuda s=1 (319.4s): orig@0=0.5047 teencode@0=0.4844 nodiac@0=0.4576 orig@64=0.5402 teencode@64=0.4962 nodiac@64=0.4663
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8640.54it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd diacuda s=2 (308.4s): orig@0=0.5792 teencode@0=0.5357 nodiac@0=0.4931 orig@64=0.5341 teencode@64=0.4824 nodiac@64=0.4621
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 6907.70it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd diacuda s=3 (325.3s): orig@0=0.4667 teencode@0=0.4398 nodiac@0=0.4265 orig@64=0.5325 teencode@64=0.4981 nodiac@64=0.4627
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9324.88it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd diacuda s=4 (380.8s): orig@0=0.4937 teencode@0=0.4796 nodiac@0=0.4504 orig@64=0.5160 teencode@64=0.4556 nodiac@64=0.3696
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8809.31it/s]
+[transformers] RobertaForSequenceClassification LOAD REPORT from: vinai/phobert-base-v2
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[P5-3FAM] vihsd diacuda s=5 (417.4s): orig@0=0.5783 teencode@0=0.5404 nodiac@0=0.5052 orig@64=0.5351 teencode@64=0.5130 nodiac@64=0.4741
+[P5-3FAM] banking77: already done.
+[P5-3FAM] dbpedia14: already done.
+Wrote E:\CS114_Proj\reports\part5.md (66 lines)
+  T17a  : **PASS**
+  T17b  : **PASS**
+  T18a  : **FAIL**
+  T19-Ra: **FAIL**
+  T19-Rb: **FAIL**
+  T20a  : **PASS**
+  T20b  : **FAIL**
