@@ -1,0 +1,3 @@
+train config: TrainConfig(lr=0.003, weight_decay=0.0001, min_steps=120, epochs=20, batch_size=256)
+1050 runs on 4 workers
+-> E:\CS114_Proj\results\longtrain_x4.csv

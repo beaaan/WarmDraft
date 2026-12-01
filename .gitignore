@@ -3,5 +3,13 @@ __pycache__/
 *.pyc
 data/raw/
 data/fresh/
-runs/
+runs/*
+!runs/PROVENANCE.md
+!runs/*.log
+!runs/p4_prereg_lock.txt
+!runs/omp_billing/
+!runs/replies/
+report/*.log
+report/*.blg
+report/__pycache__/
 *.pt

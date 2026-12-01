@@ -1,0 +1,271 @@
+
+vi_sms 16 0 0.6818
+
+vi_sms 16 1 0.7537
+
+vi_sms 16 2 0.7462
+
+vi_sms 16 3 0.7549
+
+vi_sms 16 4 0.7716
+
+vi_sms 64 0 0.8556
+
+vi_sms 64 1 0.8312
+
+vi_sms 64 2 0.6888
+
+vi_sms 64 3 0.7728
+
+vi_sms 64 4 0.8122
+
+vi_sms 256 0 0.8982
+
+vi_sms 256 1 0.8980
+
+vi_sms 256 2 0.9040
+
+vi_sms 256 3 0.8698
+
+vi_sms 256 4 0.8605
+
+vi_ocd 16 0 0.7279
+
+vi_ocd 16 1 0.7062
+
+vi_ocd 16 2 0.7950
+
+vi_ocd 16 3 0.8514
+
+vi_ocd 16 4 0.7814
+
+vi_ocd 64 0 0.8652
+
+vi_ocd 64 1 0.8630
+
+vi_ocd 64 2 0.8761
+
+vi_ocd 64 3 0.8887
+
+vi_ocd 64 4 0.8229
+
+vi_ocd 256 0 0.8962
+
+vi_ocd 256 1 0.9106
+
+vi_ocd 256 2 0.9144
+
+vi_ocd 256 3 0.9070
+
+vi_ocd 256 4 0.9088
+
+sst2 16 0 0.5392
+
+sst2 16 1 0.6195
+
+sst2 16 2 0.4058
+
+sst2 16 3 0.7540
+
+sst2 16 4 0.5053
+
+sst2 64 0 0.7952
+
+sst2 64 1 0.7860
+
+sst2 64 2 0.7057
+
+sst2 64 3 0.7853
+
+sst2 64 4 0.7398
+
+sst2 256 0 0.8303
+
+sst2 256 1 0.8119
+
+sst2 256 2 0.8130
+
+sst2 256 3 0.8023
+
+sst2 256 4 0.8209
+
+ag_news 16 0 0.7523
+
+ag_news 16 1 0.7498
+
+ag_news 16 2 0.7389
+
+ag_news 16 3 0.6409
+
+ag_news 16 4 0.7279
+
+ag_news 64 0 0.8408
+
+ag_news 64 1 0.8289
+
+ag_news 64 2 0.8240
+
+ag_news 64 3 0.7961
+
+ag_news 64 4 0.8408
+
+ag_news 256 0 0.8796
+
+ag_news 256 1 0.8732
+
+ag_news 256 2 0.8700
+
+ag_news 256 3 0.8646
+
+ag_news 256 4 0.8760
+
+vsfc_topic 16 0 0.2818
+
+vsfc_topic 16 1 0.4160
+
+vsfc_topic 16 2 0.2433
+
+vsfc_topic 16 3 0.2372
+
+vsfc_topic 16 4 0.2635
+
+vsfc_topic 64 0 0.4781
+
+vsfc_topic 64 1 0.5885
+
+vsfc_topic 64 2 0.5056
+
+vsfc_topic 64 3 0.4329
+
+vsfc_topic 64 4 0.4245
+
+vsfc_topic 256 0 0.6863
+
+vsfc_topic 256 1 0.7257
+
+vsfc_topic 256 2 0.7220
+
+  sched.step()
+vsfc_topic 256 3 0.6781
+
+vsfc_topic 256 4 0.6935
+
+vsmec 16 0 0.2277
+
+vsmec 16 1 0.2065
+
+vsmec 16 2 0.1831
+
+vsmec 16 3 0.1633
+
+vsmec 16 4 0.2511
+
+vsmec 64 0 0.3047
+
+vsmec 64 1 0.3053
+
+vsmec 64 2 0.2927
+
+vsmec 64 3 0.2885
+
+vsmec 64 4 0.2595
+
+vsmec 256 0 0.4135
+
+vsmec 256 1 0.4364
+
+vsmec 256 2 0.4098
+
+vsmec 256 3 0.3605
+
+vsmec 256 4 0.3957
+
+vihsd 16 0 0.3391
+
+vihsd 16 1 0.3024
+
+vihsd 16 2 0.3787
+
+vihsd 16 3 0.3856
+
+vihsd 16 4 0.3733
+
+vihsd 64 0 0.4778
+
+vihsd 64 1 0.4852
+
+vihsd 64 2 0.3721
+
+vihsd 64 3 0.4555
+
+vihsd 64 4 0.3756
+
+vihsd 256 0 0.5169
+
+vihsd 256 1 0.5041
+
+vihsd 256 2 0.5034
+
+vihsd 256 3 0.5020
+
+vihsd 256 4 0.4777
+
+banking77 16 0 0.0298
+
+banking77 16 1 0.0219
+
+banking77 16 2 0.0437
+
+banking77 16 3 0.0234
+
+banking77 16 4 0.0386
+
+banking77 64 0 0.1243
+
+banking77 64 1 0.1217
+
+banking77 64 2 0.1209
+
+banking77 64 3 0.0880
+
+banking77 64 4 0.1683
+
+banking77 256 0 0.3296
+
+banking77 256 1 0.3065
+
+banking77 256 2 0.3278
+
+banking77 256 3 0.3237
+
+banking77 256 4 0.3740
+
+dbpedia14 16 0 0.6699
+
+dbpedia14 16 1 0.6365
+
+dbpedia14 16 2 0.6871
+
+dbpedia14 16 3 0.5973
+
+dbpedia14 16 4 0.5560
+
+dbpedia14 64 0 0.9566
+
+dbpedia14 64 1 0.9520
+
+dbpedia14 64 2 0.9478
+
+dbpedia14 64 3 0.9503
+
+dbpedia14 64 4 0.9405
+
+dbpedia14 256 0 0.9811
+
+dbpedia14 256 1 0.9770
+
+dbpedia14 256 2 0.9830
+
+dbpedia14 256 3 0.9717
+
+dbpedia14 256 4 0.9799

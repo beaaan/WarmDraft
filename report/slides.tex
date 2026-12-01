@@ -1,0 +1,633 @@
+% ============================================================================
+% WarmDraft: Live Defense Presentation (23 Main + 6 Backup)
+% Look: stock beamer Madrid in its default blue, serif (Computer Modern) type,
+%       16:10 -- matched to the group's reference deck. 0 Overfull.
+% Presenter split: Khanh (1-7) | Phuong (8-19) | Quynh (20-23)
+% Figures are drawn at 5.83in (= \textwidth here) by make_figures.py and included 1:1.
+% ============================================================================
+\documentclass[aspectratio=1610,11pt]{beamer}
+
+\usetheme{Madrid}
+\usefonttheme{serif}
+% 6 mm margins keep \textwidth at 148 mm = 5.83 in, the width the slide figures are drawn at.
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage[vietnamese,main=english]{babel}
+  \newcommand{\vi}[1]{\foreignlanguage{vietnamese}{#1}}
+\else
+  \usepackage{fontspec} % its default, Latin Modern, is Computer Modern with Vietnamese glyphs
+  \newcommand{\vi}[1]{#1}
+\fi
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{appendixnumberbeamer}
+\usetikzlibrary{arrows.meta,positioning}
+
+\graphicspath{{figures/}{../reports/figures/}}
+
+% Chrome colours are Madrid's own (structure blue, green example blocks, red alert
+% blocks). The names below are only for emphasis inside slide bodies; the teal, amber
+% and red steps match make_figures.py so text and charts agree on what a colour means.
+\definecolor{uitblue}{rgb}{0.2,0.2,0.7}  % = beamer's default structure blue
+\definecolor{uitlight}{HTML}{2468B4}
+\definecolor{uitgreen}{HTML}{0A6B56}
+\definecolor{uitteal}{HTML}{0F9A7B}
+\definecolor{uitamber}{HTML}{96590A}
+\definecolor{uitamberfill}{HTML}{DB8A1C}
+\definecolor{uitred}{HTML}{C8323C}
+\definecolor{uitslate}{HTML}{5F6978}
+\definecolor{uitdark}{HTML}{000000}
+\definecolor{softbg}{HTML}{EBEBF7}
+\definecolor{greenbg}{HTML}{E6F2E6}
+\definecolor{redbg}{HTML}{F9E6E6}
+\definecolor{bordergray}{HTML}{CBD2DB}
+\definecolor{hairline}{HTML}{DDE2E8}
+
+\setbeamertemplate{navigation symbols}{}
+% The claim-style frame titles are long; \large keeps every one on a single line.
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{block title}{size=\normalsize}
+
+\newcommand{\term}[1]{\texttt{\small #1}}
+\newcommand{\citeinline}[1]{{\footnotesize\color{uitslate}(#1)}}
+\newcommand{\citehdr}[1]{{\footnotesize\color{white!82!black}(#1)}}
+\newcommand{\caveat}[1]{\vfill\centering{\scriptsize\color{uitslate}#1\par}}
+% One stage of the pipeline diagram: a deck block with a fixed-height body.
+\newcommand{\pipestage}[2]{%
+  \begin{minipage}{0.292\textwidth}
+    \begin{block}{#1}
+      \footnotesize
+      \begin{minipage}[t][3\baselineskip][t]{\linewidth}\raggedright #2\end{minipage}
+    \end{block}
+  \end{minipage}}
+% Full-width figure, drawn at slide size by make_figures.py.
+\newcommand{\slidefig}[1]{\vspace{0.6mm}{\centering\includegraphics[width=\textwidth]{#1}\par}}
+
+\title[WarmDraft]{WarmDraft: Weight-Space Programming as Initialization\\
+for Supervised Text Classification}
+\author[Khanh, Phuong, Quynh]{%
+  Vu Nguyen Viet Khanh -- 25520839\\
+  Phan Nhat Lam Phuong -- 25521478\\
+  Nguyen Thi Nhu Quynh -- 25521563
+}
+\institute[UIT -- VNU-HCM]{University of Information Technology -- VNU-HCM}
+\date[Dec 3, 2026]{December 3, 2026}
+
+\begin{document}
+
+% ============================================================================
+% SLIDE 1: TITLE (Member A: Slides 1-7)
+% ============================================================================
+\begin{frame}[c]
+  \titlepage
+\end{frame}
+
+% ============================================================================
+% SECTION 1: INTRODUCTION (Slides 2-3, Member A)
+% ============================================================================
+\section{Introduction}
+
+\begin{frame}{Random initialization stalls at 0--64 labels when raw text stays local}
+  \vspace{0.06cm}
+  \centering
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{5pt}
+  \fontsize{8.5}{10.4}\selectfont
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Baseline & Observed Failure & Root Cause & Privacy / Compute \\
+    \midrule
+    Random BoW / BERT & Banking77 0.03 F1 @16 & Unseen classes ($b < C$) & Local, needs labels \\
+    Plain PhoBERT & VSMEC 0.21, VSFC 0.28 @16 & High-variance overfitting & Local GPU \\
+    Local \term{E5-base} (278M) & 0.595--0.627 mean @0 & Weak VI / 77-intent spread & 1.1\,GB local \\
+    Live LLM API & \$0.80--\$1.49 per 1k msgs & Recurring per-text fee & Exports raw text \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.24cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.38\textwidth}
+      \begin{exampleblock}{Core Idea}
+        \footnotesize
+        Use an LLM \emph{offline} for weight-space programming: from class definitions and an unlabelled 2k vocabulary alone (zero raw texts), write sparse BoW-MLP weights to initialize CPU fine-tuning or single-GPU distillation.
+      \end{exampleblock}
+    \column{0.57\textwidth}
+      \begin{block}{Research Questions}
+        \footnotesize
+        \begin{enumerate}\setlength\itemsep{3pt}
+          \item \textbf{Efficiency:} How many labels does written initialization save on CPU and 1 GPU under matched draws?
+          \item \textbf{Scaling:} How do gains scale with class count, writer strength, and 1-layer linear collapse?
+          \item \textbf{Failure modes:} Where does it fail under SMS leakage, batch shift, unaccented VI, and E5/MLM controls?
+        \end{enumerate}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{WarmDraft brings weight-space programming to supervised text classification}
+  \vspace{0.10cm}
+  \centering
+  \renewcommand{\arraystretch}{1.26}
+  \setlength{\tabcolsep}{4pt}
+  \scriptsize
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.4cm}l>{\raggedright\arraybackslash}p{4.3cm}@{}}
+    \toprule
+    Related Area & Representative Work & Raw Docs & Relation to WarmDraft \\
+    \midrule
+    Weight-space prog. & Takehi et al.\ (2026); Elsayed et al.\ (2026) & None & Extended from synthetic circuits to noisy VI/EN NLP \\
+    Knowledge-based init & Towell \& Shavlik (1994); Druck et al.\ (2008) & None & Replaces hand-authored rules with offline LLM drafts \\
+    Weak supervision & Ratner et al.\ (2017); Meng et al.\ (2020) & None & Transfers priors directly in weight space, not regexes \\
+    Few-shot / dense & Tunstall et al.\ (2022); Wang et al.\ (2024) & None & Direct local comparator (\term{E5-base}, 278M) \\
+    Distill / DAPT / UDA & Hinton et al.\ (2015); Gururangan et al.\ (2020) & None & Path~B distilled init, MLM baseline, \term{DiacUDA} \\
+    \midrule
+    \textbf{WarmDraft} & \textbf{This work (81 drafts, 9 tasks)} & \textbf{None (vocab)} & \textbf{Written CPU init + 1-GPU distilled init} \\
+    \bottomrule
+  \end{tabular}
+  \caveat{UDA consistency training from Xie et al.\ (2020).}
+\end{frame}
+
+% ============================================================================
+% SECTION 2: DATA AND AUDIT (Slides 4-7, Member A)
+% ============================================================================
+\section{Data and Audit}
+
+\begin{frame}{Nine Vietnamese and English benchmarks span 2 to 77 classes}
+  \vspace{0.08cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.73\textwidth}
+      \renewcommand{\arraystretch}{1.20}
+      \setlength{\tabcolsep}{2.3pt}
+      \scriptsize
+      \begin{tabular}{@{}llrrrl@{}}
+        \toprule
+        Dataset & Lang & Cls & Train / Test & Leak & Source / Domain \\
+        \midrule
+        VI SMS & VI & 2 & 2,394 / 597 & {\color{uitred}\textbf{8.0\%}} & Tran (2026) · Scam SMS \\
+        UIT-ViOCD & VI & 2 & 4,387 / 549 & {\color{uitamber}\textbf{7.7\%}} & Nguyen et al.\ (2021) · Complaints \\
+        UIT-VSFC & VI & 4 & 11.4k / 3.2k & 0.0\% & Nguyen et al.\ (2018) · Feedback \\
+        UIT-VSMEC & VI & 7 & 5,548 / 693 & 0.0\% & Ho et al.\ (2020) · Emotion \\
+        UIT-ViHSD & VI & 3 & 24.0k / 6.7k & {\color{uitred}\textbf{12.3\%}} & Luu et al.\ (2021) · Hate speech \\
+        \midrule
+        SST-2 & EN & 2 & 67.3k / 872 & 0.0\% & Socher et al.\ (2013) · Sentiment \\
+        AG News & EN & 4 & 120k / 7.6k & 0.1\% & Zhang et al.\ (2015) · News \\
+        DBpedia-14 & EN & 14 & 112k / 14k & 0.0\% & Zhang et al.\ (2015) · Ontology \\
+        Banking77 & EN & 77 & 10.0k / 3.1k & 0.2\% & Casanueva et al.\ (2020) · Intent \\
+        \bottomrule
+      \end{tabular}
+    \column{0.26\textwidth}
+      \begin{block}{Fixed Setup}
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{7pt}
+          \item Tuned once on UCI SMS (Almeida et al., 2011), then frozen.
+          \item 2,000-term vocab fit on unlabelled train text only.
+          \item Same nested stratified label draws shared across all arms.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{VI SMS audit exposes date purity and carrier-inverted cues}
+  \slidefig{figS_audit.pdf}
+  \caveat{47/597 exact (48/597 = 8.0\% normalized) overlap; batch-probe AUC 0.92--0.93 ($p=.005$); \vi{truy cập} 97\% ham vs.\ 73.3\% base rate.}
+\end{frame}
+
+\begin{frame}{Leak-free evaluation splits isolate verbatim overlap and batch shift}
+  \vspace{0.12cm}
+  \centering
+  \renewcommand{\arraystretch}{1.28}
+  \setlength{\tabcolsep}{4pt}
+  \scriptsize
+  \begin{tabular}{@{}llrr>{\raggedright\arraybackslash}p{3.15cm}@{}}
+    \toprule
+    Benchmark Split & Construction & Train / Test & Overlap & What It Tests \\
+    \midrule
+    VI SMS (official) & Original Hugging Face split & 2,394 / 597 & 8.0\% & Published baseline reference \\
+    VI SMS (dedup-grouped) & Template clusters disjoint & 2,079 / 519 & \textbf{0.0\%} & Generalization without templates \\
+    VI SMS (batch shift) & Hold out Jul~5 \& Jul~18 & 2,006 / 741 & \textbf{0.0\%} & Train 35.3\% $\to$ test 11.6\% spam shift \\
+    \midrule
+    UIT-ViHSD (clean mask) & Drop 823 overlaps + 98 conflicts & 24,048 / 5,845 & \textbf{0.0\%} & Conflict-free sensitivity check \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.30cm}
+  \begin{block}{Why These Splits Matter}
+    \footnotesize
+    Roughly 40\% of all 2,991 VI SMS rows belong to multi-message template clusters, and Aug~3 contributes 627 ham / 0 spam in training. Evaluating all three SMS splits plus the clean ViHSD mask prevents leakage or batch cues from inflating low-label gains.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Experimental protocol pairs seeds, hardware, and seed- vs.\ draft-level CIs}
+  \vspace{0.10cm}
+  \centering
+  \renewcommand{\arraystretch}{1.26}
+  \footnotesize
+  \begin{tabular}{@{}lp{9.8cm}@{}}
+    \toprule
+    Aspect & Setup \\
+    \midrule
+    Offline Drafts & 81 accepted drafts: 3 Claude Opus~5.5 + 3 GPT-6.2-Astra + 3 Gemini~4~Neon $\times$ 9 tasks; blind vocabulary-only JSON prompt. \\
+    Logged API Spend & \$18.28 logged across 58 Opus+Astra attempts / 54 accepted (\$0.34 mean); 27 Neon (\term{xhigh}) drafts used 288k in / 2.49M out+thinking tokens = \$38.25 at \$3/\$15 per 1M (\$1.42 mean, \$1.08--\$2.26; 97.7\% thinking/output). \\
+    Hardware & Laptop CPU (BoW-MLP, $<1$\,s); Colab A100 (9-set Neon GPU); Colab T4 (leak-free VI SMS); RTX~3060 Laptop (earlier local GPU grids). \\
+    Statistical Inference & Stars ($^*$) mark unadjusted two-sided paired Student-$t$ 95\% CIs excluding 0; Holm--Bonferroni \citeinline{Holm, 1979} controls multi-dataset families. \\
+    Draft Replication & Because 6 GPU seeds reuse 3 Neon drafts twice, we report \emph{both} seed-level ($\mathrm{df}=5$) and draft-level ($\mathrm{df}=2$) inference. \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ============================================================================
+% SECTION 3: METHODOLOGY (Slides 8-12, Member B: Slides 8-19)
+% ============================================================================
+\section{Methodology}
+
+\begin{frame}{WarmDraft: weight-space initialization without exporting raw text}
+  % Drawn with the deck's own blocks so the diagram shares its type and block style.
+  \centering
+  \begin{tikzpicture}[
+      stage/.style={inner sep=0pt, outer sep=1.5pt},
+      flow/.style={-{Stealth[length=2.4mm,width=1.9mm]}, line width=0.9pt, draw=uitslate},
+      bus/.style={line width=0.9pt, draw=uitslate}]
+    \node[stage, anchor=north west] (s1) at (0,0) {\pipestage{1.\enspace Unlabelled inputs}{%
+      Class definitions and a 2k-term vocabulary: 0 labels, 0 raw documents.}};
+    \node[stage, anchor=north] (s2) at (0.5\textwidth,0) {\pipestage{2.\enspace Weight-space draft}{%
+      3 LLM families, 81 drafts; Opus/Astra cost \$0.34 mean per draft.}};
+    \node[stage, anchor=north east] (s3) at (\textwidth,0) {\pipestage{3.\enspace Initialized BoW-MLP}{%
+      0.2\,MB sparse weights ($H=16$); named units, usable at 0 labels.}};
+    \draw[flow] (s1.east) -- (s2.west);
+    \draw[flow] (s2.east) -- (s3.west);
+
+    \node[stage, anchor=north west] (pa) at (0,-30mm) {%
+      \begin{minipage}{0.482\textwidth}
+        \begin{block}{Path A · Direct CPU Initialization}
+          \footnotesize
+          \begin{minipage}[t][4\baselineskip][t]{\linewidth}\raggedright
+            Float32 footprint \textbf{0.2\,MB} ($H=16$) or \textbf{$\approx$0.64\,MB} (Banking77, $H=77$); sub-second supervised fine-tuning with optional 1-layer collapse ($\mathbf{W}_2\mathbf{W}_1$) and VI bigram aliasing.
+          \end{minipage}
+        \end{block}
+      \end{minipage}};
+    \node[stage, anchor=north east] (pb) at (\textwidth,-30mm) {%
+      \begin{minipage}{0.482\textwidth}
+        \begin{exampleblock}{Path B · 1-GPU Distilled Initialization}
+          \footnotesize
+          \begin{minipage}[t][4\baselineskip][t]{\linewidth}\raggedright
+            Stage-1 local distillation on $\le 4\text{k}$ unlabelled texts initializes PhoBERT-v2 (135M) or DistilBERT (66M) for Stage-2 supervised fine-tuning (KL replay when $b<C$).
+          \end{minipage}
+        \end{exampleblock}
+      \end{minipage}};
+
+    \coordinate (fork) at ([yshift=-4.5mm]s3.south);
+    \draw[bus]  (s3.south) -- (fork);
+    \draw[flow] (fork) -| ([yshift=-1.6mm]pa.north);
+    \draw[flow] (fork) -| ([yshift=-1.6mm]pb.north);
+    \fill[uitslate] (fork) circle (1.3pt);
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Named hidden units make lexical priors directly inspectable and editable}
+  \slidefig{figS_neurons.pdf}
+  \caveat{Weights loaded verbatim from \term{writes/vi\_sms/opus\_1.json}; carrier-inverted \vi{truy cập} and \vi{tặng} weights are immediately visible.}
+\end{frame}
+
+\begin{frame}{Sparse BoW-MLP formulation and exact 1-layer linear collapse}
+  \vspace{0.10cm}
+  \begin{block}{1. Sparse BoW-MLP}
+    \begin{equation*}
+      \mathbf{h}(\mathbf{x}) = \mathrm{ReLU}(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1), \qquad
+      \hat{\mathbf{p}}(\mathbf{x}) = \mathrm{softmax}(\mathbf{W}_2 \mathbf{h}(\mathbf{x}) + \mathbf{b}_2), \qquad
+      \mathbf{x} \in \{0,1\}^{2000}
+    \end{equation*}
+    \footnotesize Binary unigrams/bigrams ($\text{min\_df}=2$) with normalized \term{<url>}, \term{<email>}, \term{<phone>}, \term{<num>}, and bracket masks (\term{<tb>}, \term{<qc>}, \term{<time>}). For Banking77 ($C=77$), each hidden unit represents one intent with fixed identity output head $\mathbf{W}_2 = 2\mathbf{I}_{77}$.
+  \end{block}
+
+  \vspace{0.22cm}
+  \begin{block}{2. Linear Collapse Test ($\mathbf{W}_2\mathbf{W}_1$)}
+    \begin{equation*}
+      \mathbf{W}_{\mathrm{lin}} = \mathbf{W}_2 \mathbf{W}_1, \qquad
+      \mathbf{b}_{\mathrm{lin}} = \mathbf{b}_2 + \mathbf{W}_2\,\mathrm{ReLU}(\mathbf{b}_1)
+    \end{equation*}
+    \footnotesize Tests whether the hidden ReLU layer is needed at 0--64 labels or whether written priors act primarily as linear feature weights until larger budgets or gating-dependent tasks (VI SMS).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Stage-1 distillation initializes transformers; KL replay guards $b < C$}
+  \vspace{0.08cm}
+  \begin{block}{Stage 1: Zero-Label Distilled Initialization \citehdr{Hinton et al., 2015}}
+    \begin{equation*}
+      \mathcal{L}_{\mathrm{distill}}(\theta) = \mathbb{E}_{\mathbf{x}\sim\mathcal{U}} \Bigl[ T^2 \, \mathrm{CE}\!\bigl(\mathbf{z}_{\theta}(\tilde{\mathbf{x}})/T,\; \mathrm{softmax}(\mathbf{z}_{W@0}(\mathbf{x})/T)\bigr) \Bigr]
+    \end{equation*}
+    \footnotesize Trained on $\le 4\text{k}$ local unlabelled texts into PhoBERT-v2 \citeinline{Nguyen \& Nguyen, 2020} or DistilBERT \citeinline{Sanh et al., 2019}: 250 steps ($C\le 14$) or 1,000 steps + head LR $10^{-3}$ (Banking77).
+  \end{block}
+
+  \vspace{0.20cm}
+  \begin{exampleblock}{Stage 2: Conditional KL-Anchor Replay}
+    \begin{equation*}
+      \mathcal{L}_{\mathrm{stage2}}(\theta) = \mathrm{CE}\!\bigl(\mathbf{z}_{\theta}(\mathbf{x}_{\mathrm{lab}}),\, y_{\mathrm{lab}}\bigr) \;+\; \mathbb{I}[b < C]\,\lambda T^2\,\mathrm{CE}\!\bigl(\mathbf{z}_{\theta}(\mathbf{x}_{\mathrm{u}})/T,\; \mathbf{p}_T(\mathbf{x}_{\mathrm{u}})\bigr)
+    \end{equation*}
+    \footnotesize Active ($\lambda=1, T=2$) strictly at $b\in\{16, 64\}$ on Banking77 to preserve unrepresented intents; switched \textbf{off} at $b=256$, where plain Stage-2 fine-tuning runs directly.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Two zero-label remedies target unaccented Vietnamese text}
+  \vspace{0.15cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+      \begin{exampleblock}{CPU Bigram Feature Aliasing}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{7pt}
+          \item Inference-time lookup mapping stripped 2-syllable bigrams to accented vocabulary columns (\emph{giang vien} $\to$ \emph{\vi{giảng viên}}).
+          \item Excludes unigrams to prevent Vietnamese monosyllable homograph collisions (\emph{ma} $\to$ \vi{mã / mà / má}).
+          \item Zero retraining, zero GPU, deterministic.
+        \end{itemize}
+      \end{exampleblock}
+    \column{0.47\textwidth}
+      \begin{block}{GPU \term{DiacUDA} Multi-View \citehdr{Xie et al., 2020}}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{7pt}
+          \item Perturbs Stage-1 PhoBERT student views: 50\% clean, 25\% half-stripped, 25\% fully stripped Vietnamese.
+          \item Matches student logits to clean accented teacher probabilities.
+          \item Evaluated alongside \term{pyvi} word segmentation \citeinline{Tran, 2021}.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SECTION 4: EVALUATION (Slides 13-19, Member B)
+% ============================================================================
+\section{Evaluation}
+
+\begin{frame}{Written CPU priors lift 8-label F1 on 11/11 panels, yet drop VI SMS PR-AUC}
+  \slidefig{figS_cpu_gains.pdf}
+  \caveat{Opus+Astra F1 $+0.081^*$ to $+0.731^*$ ($\rho=+0.91$, exact $p=.0017$); official VI SMS PR-AUC $-0.065^*$ reversed by Neon (11/11).}
+\end{frame}
+
+\begin{frame}{One 0.2\,MB Neon draft outperforms 278M E5-base on 8/9 tasks at zero labels}
+  \slidefig{figS_e5_neon_dots.pdf}
+  \caveat{9-set mean 0.718 vs.\ 0.627 best-prompt E5 (0.595 fixed); E5 leads English SST-2 (0.881 vs.\ 0.744) and drafts straddle ViOCD.}
+\end{frame}
+
+\begin{frame}{Shuffling erases lift; 1-layer collapse holds on 8 tasks but fails on VI SMS}
+  \slidefig{figS_ablation_collapse.pdf}
+  \caveat{At 16 labels $\mathbf{W}_2\mathbf{W}_1$ stays within $-0.009..+0.029$ on 8 non-SMS tasks, drops $-0.045^*/-0.174^*$ on VI SMS; MLP leads 6/9 @all.}
+\end{frame}
+
+\begin{frame}{Single-Neon distillation beats MLM 9/9 at seed level (8/9 nominal at draft level)}
+  \slidefig{figS_gpu_forest.pdf}
+  \caveat{Seed-level ($\mathrm{df}=5$): 9/9 Holm; draft-level ($\mathrm{df}=2$): 8/9 nominal (SST-2 $p=.052$), 2/9 Holm. 1/3 calls vs.\ 3-Fam (1 loss @0 VSMEC $-0.039^*$).}
+\end{frame}
+
+\begin{frame}{KL replay scales to 77 intents; distillation survives leak-free VI SMS shift}
+  \slidefig{figS_b77_sms.pdf}
+  \caveat{B77 @256 plain FT hits 0.769 vs.\ 0.580 MLM / 0.557 \term{E\_hlr}; \term{dedup} @0 (0.871) comparable to Plain @64 (0.864, $p=.276$ n.s.).}
+\end{frame}
+
+\begin{frame}{Bigram aliasing recovers unaccented Vietnamese cleanly; DiacUDA hurts VSMEC}
+  \slidefig{figS_vi_diac.pdf}
+  \caveat{CPU aliasing: 4/5$^*$ stripped, 5/5 clean $>-0.005$. \term{DiacUDA}: 3/5$^*$ stripped @0, 2/5$^*$ teencode, clean VSMEC $-0.091^*$.}
+\end{frame}
+
+\begin{frame}{Direct $W_1$ edits expose carrier bias; PhoBERT overcomes batch-shift inertia}
+  \slidefig{figS_sms_failure.pdf}
+  \caveat{Zeroing \term{<url>} lifts official PR-AUC ($+0.042^*$ @0) but lowers F1 in 17/18 cells; distilled PhoBERT reaches 0.963$^*$ @256 under shift.}
+\end{frame}
+
+% ============================================================================
+% SECTION 5: INTERACTIVE DEMO (Slide 20, Member C: Slides 20-25)
+% ============================================================================
+\section{Interactive Demo}
+
+\begin{frame}{Offline Gradio app audits weights and flips carrier false positives in $<1$\,s}
+  \vspace{0.08cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.37\textwidth}
+      \begin{block}{Offline Demo (\term{app/demo.py})}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{6pt}
+          \item Built with Gradio \citeinline{Abid et al., 2019}; runs all 9 benchmarks offline on CPU ($<1$\,s, zero live API calls).
+          \item Side-by-side Written, Random, and Shuffled probabilities at $b\in\{0,16,64,256\}$.
+          \item Displays fired neurons, post-training $\Delta\mathbf{W}_1$ shifts, and live $\mathbf{W}_1$ edit toggles.
+        \end{itemize}
+        \vspace{4pt}
+        \centering\term{uv run python app/demo.py}
+      \end{block}
+    \column{0.58\textwidth}
+      \begin{exampleblock}{Verified Zero-Label VI SMS Presets (Opus~5.5 \#1)}
+        \scriptsize
+        \textbf{Preset 1 (Warranty URL):} \emph{``Quy khach da DKBH... pgi.com.vn''}
+        \vspace{2pt}
+        \begin{center}
+        \setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.10}
+        \begin{tabular}{@{}lcc@{}}
+          \toprule
+          $\mathbf{W}_1$ Diagnostic Mode & P(Ham) & P(Spam) \\
+          \midrule
+          Unmodified draft & 44.2\% & {\color{uitred}\textbf{55.8\%}} \\
+          Zero \term{<url>} column & {\color{uitgreen}\textbf{86.5\% (Ham)}} & 13.5\% \\
+          \bottomrule
+        \end{tabular}
+        \end{center}
+        \vspace{4pt}
+        \textbf{Preset 2 (\term{[TB]} MyMobiFone):} \emph{``[TB] MyMobiFone nang cap goi...''}
+        \vspace{2pt}
+        \begin{center}
+        \setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.10}
+        \begin{tabular}{@{}lcc@{}}
+          \toprule
+          $\mathbf{W}_1$ Diagnostic Mode & P(Ham) & P(Spam) \\
+          \midrule
+          Unmodified draft & 6.9\% & {\color{uitred}\textbf{93.1\%}} \\
+          Zero top-6 carrier terms & {\color{uitgreen}\textbf{95.3\% (Ham)}} & 4.7\% \\
+          \bottomrule
+        \end{tabular}
+        \end{center}
+      \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SECTION 6: CONCLUSION (Slides 21-22, Member C)
+% ============================================================================
+\section{Conclusion}
+
+\begin{frame}{Practical choices depend on hardware and label budget}
+  \vspace{0.16cm}
+  \centering
+  \renewcommand{\arraystretch}{1.30}
+  \footnotesize
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+    \toprule
+    Setting & Recommended Setup & Evidence \\
+    \midrule
+    Laptop CPU (0--64 labels) & One strong offline draft collapsed to 1-layer $\mathbf{W}_2\mathbf{W}_1$ + VI bigram aliasing & 0.2\,MB, $<1$\,s fit; matches MLP on 8 tasks, recovers unaccented VI with 5/5 clean safety. \\
+    VI SMS / Gated Tasks & Retain 2-layer written MLP (or distill PhoBERT) & 1-layer collapse drops $-0.045^*$ to $-0.223^*$ on VI SMS; Neon adds \term{<tb>}/\term{<qc>} gates. \\
+    Single GPU (0--64 labels) & Distill 1 Neon draft into PhoBERT / DistilBERT; enable KL replay if $b < C$ & Beats MLM 9/9 (seed) / 8/9 (draft nominal); scales to 77 intents (0.769 @256) and batch shift. \\
+    High Labels ($\ge 256$/class) & Plain supervised fine-tuning & Supervised baselines catch up; offline drafting offers diminishing returns. \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Limitations and future work}
+  \vspace{0.12cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.51\textwidth}
+      \begin{alertblock}{Limitations}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{5pt}
+          \item \textbf{Draft sample size ($n=3$):} Wide $\mathrm{df}=2$ critical values limit draft-level Holm power to 2/9 despite 9/9 seed-level Holm.
+          \item \textbf{Domain boundaries:} Local \term{E5-base} still leads English SST-2 (0.881); static 2k vocabularies miss unseen slang without re-drafting.
+          \item \textbf{Clean trade-off:} GPU \term{DiacUDA} degrades clean VSMEC ($-0.091^*$); direct API retains higher F1 than BoW on public tasks.
+          \item \textbf{Reasoning-token cost:} Neon (\term{xhigh}) has lower unit rates (\$3/\$15 vs.\ \$4/\$20 Opus, \$8/\$40 Astra) yet averages \$1.42/draft (97.7\% from 92k thinking/output tokens, 4.2$\times$ Opus+Astra); 1-draft distillation cuts spend 32--67\% vs.\ 3-draft ensembles.
+        \end{itemize}
+      \end{alertblock}
+    \column{0.44\textwidth}
+      \begin{exampleblock}{Future Directions}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{8pt}
+          \item Extend weight-space priors to transformer attention projections \citeinline{Elsayed et al., 2026}.
+          \item Evaluate on freshly collected post-cutoff Vietnamese SMS traffic.
+          \item Develop selective multi-view loss weighting to remove \term{DiacUDA}'s clean-text drop on nuanced emotion tasks.
+        \end{itemize}
+      \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[c]
+  \centering
+  \vspace{0.35cm}
+  {\Huge\bfseries\color{uitblue} Thank You --- Questions?\par}
+  \vspace{0.55cm}
+
+  \begin{minipage}{0.88\textwidth}
+    \footnotesize\color{uitdark}
+    \textbf{Selected References:}\\
+    \textbullet~Towell \& Shavlik (1994), \emph{Knowledge-Based Artificial Neural Networks}, AI.\quad
+    \textbullet~Hinton et al.\ (2015), \emph{Distilling the Knowledge in a Neural Network}, arXiv:1503.02531.\\
+    \textbullet~Nguyen \& Nguyen (2020), \emph{PhoBERT}, Findings EMNLP.\quad
+    \textbullet~Wang et al.\ (2024), \emph{Multilingual E5}, arXiv:2402.05672.\quad
+    \textbullet~Takehi et al.\ (2026), \emph{Weight-Space Programming}, MIT CSAIL.
+  \end{minipage}
+
+  \vspace{0.45cm}
+  {\footnotesize\color{uitslate}Offline demo: \term{uv run python app/demo.py}\par}
+\end{frame}
+
+% ============================================================================
+% BACKUP APPENDIX SLIDES (Unnumbered in main frame count)
+% ============================================================================
+\appendix
+
+\begin{frame}{Backup 1: Full 2$\times$3 CPU few-shot learning curves ($\pm 1$\,SE)}
+  \slidefig{figS_learning_curves.pdf}
+\end{frame}
+
+\begin{frame}{Backup 2: Seed-level ($\mathrm{df}=5$) vs.\ draft-level ($\mathrm{df}=2$) inference @16}
+  \vspace{0.10cm}
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{Seed-Level ($n=6$, $\mathrm{df}=5$)} & \multicolumn{3}{c}{Draft-Level ($n=3$, $\mathrm{df}=2$)} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    Dataset & Mean $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$ \\
+    \midrule
+    VI SMS (off.) & $+0.149$ & $[+0.075,+0.222]$ & $.0035$ & $.0105^*$ & $[+0.006,+0.291]$ & $.0462$ & $.1485$ \\
+    UIT-ViOCD & $+0.089$ & $[+0.020,+0.158]$ & $.0211$ & $.0219^*$ & $[+0.004,+0.173]$ & $.0456$ & $.1485$ \\
+    UIT-VSFC & $+0.368$ & $[+0.283,+0.453]$ & $.0001$ & $.0007^*$ & $[+0.291,+0.444]$ & $.0023$ & $.0187^*$ \\
+    UIT-VSMEC & $+0.160$ & $[+0.122,+0.199]$ & $.0001$ & $.0008^*$ & $[+0.089,+0.232]$ & $.0106$ & $.0637$ \\
+    UIT-ViHSD & $+0.154$ & $[+0.108,+0.201]$ & $.0004$ & $.0018^*$ & $[+0.078,+0.230]$ & $.0128$ & $.0640$ \\
+    SST-2 & $+0.198$ & $[+0.069,+0.327]$ & $.0109$ & $.0219^*$ & $[-0.004,+0.400]$ & $.0521$ & $.1485$ \\
+    AG News & $+0.097$ & $[+0.054,+0.141]$ & $.0023$ & $.0091^*$ & $[+0.014,+0.181]$ & $.0371$ & $.1485$ \\
+    DBpedia-14 & $+0.308$ & $[+0.250,+0.367]$ & $<.0001$ & $.0003^*$ & $[+0.193,+0.424]$ & $.0075$ & $.0527$ \\
+    Banking77 & $+0.646$ & $[+0.615,+0.677]$ & $<.0001$ & $<.0001^*$ & $[+0.568,+0.724]$ & $.0008$ & $.0071^*$ \\
+    \bottomrule
+  \end{tabular}
+  \caveat{Banking77 uses matched 1k-step head-LR MLM (\term{M1k\_hlr}); summary: 9/9 seed Holm, 8/9 draft nominal, 2/9 draft Holm.}
+\end{frame}
+
+\begin{frame}{Backup 3: Label efficiency and 90\% full-BoW spend comparison}
+  \slidefig{figS_budget_cost.pdf}
+  \caveat{Right panel shows Opus+Astra billed spend at 90\% full-BoW quality (305--430 msgs), not $\pm 0.02$ F1 parity with Direct API.}
+\end{frame}
+
+\begin{frame}{Backup 4: Secondary baselines and robustness controls}
+  \vspace{0.08cm}
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabular}{@{}llp{9.2cm}@{}}
+    \toprule
+    Control & Scope & Verified Outcome \\
+    \midrule
+    18 Tuned MLPs & 5 ext.\ sets & Varied LR, steps, class weighting at $b\in\{16,64,256\}$; Written beats test-selected oracle baseline in 15/15 cells. \\
+    TF-IDF LR/NB & 5 ext.\ sets & Written BoW wins 5/5 Holm on 8--512 AULC; 0-label Written $>$ best 256-label TF-IDF on 5/5 (point estimate). \\
+    LLM Keywords & 9 sets (CPU) & Up to 45--52\% OOV; Written BoW wins 4/9 ($t$-CI) and 6/9 (bootstrap). \\
+    Fusion / Residual & 9 sets (GPU) & Feature fusion (2/9 @16) and residual stacking (1/9 @64) trail KL distillation (6/9 @64). \\
+    Clean ViHSD & $n=5{,}845$ & Dropping 823 overlaps + 98 conflicts keeps CPU ($+0.218^*$ @8) and GPU ($+0.122^*$ @64) gains intact. \\
+    \term{pyvi} Segm. & VI SMS / VSFC & Helps formal VSFC ($+0.033^*$ @64), slightly hurts noisy GSM-7 SMS ($-0.028$ @16, n.s.). \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Backup 5: Full single-GPU distillation table across 9 benchmarks}
+  \vspace{0.08cm}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \renewcommand{\arraystretch}{1.16}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Dataset & W@0 / D@0 & Plain (16/64) & E5$_{\text{best}}$@0 / lr@16 & MLM (16/64) & D$_{\text{neon}}$ (0/16/64) & D$_{\text{3fam}}$ (0/16/64) & D$_{\text{n}}-$3F \\
+    \midrule
+    VI SMS (off.) & .583/.673$^*$ & .681/.773 & .568/.475 & .689/.755 & .819/.837/.856 & .819/.796/.836 & $+.041/+.020^*$ \\
+    UIT-ViOCD & .774/.807$^*$ & .787/.865 & .832/.775 & .794/.883 & .879/.883/.910 & .880/.863/.891 & $+.021^*/+.019^*$ \\
+    UIT-VSFC & .665/.671 & .280/.485 & .517/.211 & .323/.547 & .643/.691/.729 & .640/.703/.730 & $-.012/-.001$ \\
+    UIT-VSMEC & .399/.359$^*$ & .205/.292 & .315/.155 & .222/.302 & .323/.382/.450 & .362/.392/.452 & $-.010/-.002$ \\
+    UIT-ViHSD & .532/.490$^*$ & .335/.429 & .386/.302 & .346/.437 & .515/.500/.534 & .529/.506/.544 & $-.006/-.010$ \\
+    SST-2 & .680/.818$^*$ & .569/.749 & .881/.779 & .581/.784 & .828/.779/.811 & .829/.770/.806 & $+.009/+.005$ \\
+    AG News & .750/.863$^*$ & .750/.830 & .793/.748 & .753/.836 & .873/.850/.866 & .874/.852/.866 & $-.002/.000$ \\
+    DBpedia-14 & .887/.964$^*$ & .625/.946 & .759/.098 & .656/.951 & .972/.965/.972 & .968/.961/.967 & $+.004^*/+.005^*$ \\
+    Banking77 (6s) & .596/.636$^*$ & .032/.184 & .588/.049 & .033/.164 & .674/.679/.690 & .679/.685/.700 & $-.006/-.010$ \\
+    \midrule
+    9-Set Mean & .652/.698 & .474/.617 & .627/.399 & .489/.629 & .725/.730/.758 & .731/.725/.755 & $+.004/+.003$ \\
+    \bottomrule
+  \end{tabular}}
+\end{frame}
+
+\begin{frame}{Backup 6: Full CPU paired gains and Shuffled control (11 panels)}
+  \vspace{0.05cm}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4.5pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Written $-$ Random (F1)} & \multicolumn{2}{c}{Written $-$ Random (PR-AUC)} & \multicolumn{2}{c}{Shuffled $-$ Random (F1)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    Panel & 8 labels & 64 labels & 8 labels & 64 labels & 8 labels & 64 labels \\
+    \midrule
+    VI SMS (official) & $+0.086^*$ & $-0.019$ & $-0.065^*$ & $-0.069^*$ & $-0.025$ & $-0.075^*$ \\
+    VI SMS (dedup) & $+0.163^*$ & $+0.011$ & $+0.028$ & $+0.018^*$ & $-0.051$ & $-0.098^*$ \\
+    VI SMS (batch shift) & $+0.081^*$ & $+0.014$ & $-0.070$ & $+0.018$ & $+0.036$ & $-0.133^*$ \\
+    UIT-ViOCD & $+0.164^*$ & $+0.050^*$ & $+0.158^*$ & $+0.036^*$ & $-0.060^*$ & $-0.114^*$ \\
+    UIT-VSFC Topic & $+0.338^*$ & $+0.361^*$ & $+0.303^*$ & $+0.260^*$ & $-0.054^*$ & $+0.029$ \\
+    UIT-VSMEC & $+0.284^*$ & $+0.262^*$ & $+0.215^*$ & $+0.201^*$ & $+0.035^*$ & $+0.020^*$ \\
+    UIT-ViHSD & $+0.216^*$ & $+0.216^*$ & $+0.182^*$ & $+0.177^*$ & $+0.031^*$ & $+0.037^*$ \\
+    SST-2 & $+0.174^*$ & $+0.105^*$ & $+0.223^*$ & $+0.155^*$ & $+0.020$ & $-0.019^*$ \\
+    AG News & $+0.429^*$ & $+0.234^*$ & $+0.453^*$ & $+0.222^*$ & $-0.061^*$ & $-0.175^*$ \\
+    DBpedia-14 & $+0.731^*$ & $+0.387^*$ & $+0.672^*$ & $+0.300^*$ & $-0.071^*$ & $-0.349^*$ \\
+    Banking77 & $+0.575^*$ & $+0.440^*$ & $+0.613^*$ & $+0.488^*$ & $+0.001$ & $-0.146^*$ \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\end{document}

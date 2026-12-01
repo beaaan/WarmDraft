@@ -1,0 +1,212 @@
+# Data card: vi_sms
+
+- Source: [trannguyenthaituan/vietnamese_sms_dataset](https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset) at revision `a90e2bd7e8df`
+- Language: vi · classes: ham, spam_or_scam · role: eval
+- Vocabulary: 2000 uni/bigrams (min df 2) fitted on 1038 unlabelled train texts
+
+## Size, balance, length, coverage
+
+| split   |          n |   % ham |   % spam_or_scam |   tokens mean |   tokens median |   tokens p95 |   % n-grams in vocab |   % texts with no vocab hit |   % without diacritics |
+|:--------|-----------:|--------:|-----------------:|--------------:|----------------:|-------------:|---------------------:|----------------------------:|-----------------------:|
+| train   |   2.39e+03 |    73.3 |             26.7 |          42.6 |              38 |           82 |                 70.3 |                        0.04 |                   49.1 |
+| test    | 597        |    73.5 |             26.5 |          36   |              32 |           70 |                 62.8 |                        0    |                   65.8 |
+
+## Duplicates and leakage
+
+| check                                                                              |   count |   % of split |
+|:-----------------------------------------------------------------------------------|--------:|-------------:|
+| exact duplicates within train (rows beyond the first; case and whitespace ignored) |     333 |        13.9  |
+| test rows with an exact duplicate in train                                         |      48 |         8.04 |
+| test rows identical to a train row once numbers, links and masks are collapsed     |      54 |         9.05 |
+| test rows with a near duplicate in train (Jaccard ≥ 0.85, char 5-grams)            |     101 |        16.9  |
+ 
+
+# Data card: vi_ocd
+
+- Source: [tarudesu/ViOCD](https://huggingface.co/datasets/tarudesu/ViOCD) at revision `25e1851683eb`
+- Language: vi · classes: non_complaint, complaint · role: eval
+- Vocabulary: 2000 uni/bigrams (min df 2) fitted on 4387 unlabelled train texts
+
+## Size, balance, length, coverage
+
+| split   |          n |   % non_complaint |   % complaint |   tokens mean |   tokens median |   tokens p95 |   % n-grams in vocab |   % texts with no vocab hit |   % without diacritics |
+|:--------|-----------:|------------------:|--------------:|--------------:|----------------:|-------------:|---------------------:|----------------------------:|-----------------------:|
+| train   |   4.39e+03 |              47.8 |          52.2 |          28.7 |              18 |           76 |                 62.5 |                        0.16 |                   0.71 |
+| test    | 549        |              49.2 |          50.8 |          29.1 |              19 |           76 |                 61.5 |                        0    |                   0.18 |
+
+## Duplicates and leakage
+
+| check                                                                              |   count |   % of split |
+|:-----------------------------------------------------------------------------------|--------:|-------------:|
+| exact duplicates within train (rows beyond the first; case and whitespace ignored) |     154 |         3.51 |
+| test rows with an exact duplicate in train                                         |      42 |         7.65 |
+| test rows identical to a train row once numbers, links and masks are collapsed     |      42 |         7.65 |
+| test rows with a near duplicate in train (Jaccard ≥ 0.85, char 5-grams)            |      44 |         8.01 |
+
+## Train label by domain
+
+| domain   |   complaint |   non_complaint |
+|:---------|------------:|----------------:|
+| app      |        1206 |             407 |
+| cosmetic |         382 |             661 |
+| fashion  |         593 |             775 |
+| mobile   |         111 |             252 |
+ 
+
+# Data card: sst2
+
+- Source: [stanfordnlp/sst2](https://huggingface.co/datasets/stanfordnlp/sst2) at revision `8d51e7e4887a`
+- Language: en · classes: negative, positive · role: eval
+- Vocabulary: 2000 uni/bigrams (min df 2) fitted on 67349 unlabelled train texts
+
+## Size, balance, length, coverage
+
+| split   |          n |   % negative |   % positive |   tokens mean |   tokens median |   tokens p95 |   % n-grams in vocab |   % texts with no vocab hit |
+|:--------|-----------:|-------------:|-------------:|--------------:|----------------:|-------------:|---------------------:|----------------------------:|
+| train   |   6.73e+04 |         44.2 |         55.8 |           8.9 |               6 |           24 |                   49 |                        6.78 |
+| test    | 872        |         49.1 |         50.9 |          17.8 |              17 |           32 |                   48 |                        0    |
+
+## Duplicates and leakage
+
+| check                                                                              |   count |   % of split |
+|:-----------------------------------------------------------------------------------|--------:|-------------:|
+| exact duplicates within train (rows beyond the first; case and whitespace ignored) |     371 |         0.55 |
+| test rows with an exact duplicate in train                                         |       0 |         0    |
+| test rows identical to a train row once numbers, links and masks are collapsed     |       0 |         0    |
+| test rows with a near duplicate in train (Jaccard ≥ 0.85, char 5-grams)            |       0 |         0    |
+
+Note: SST-2 train holds phrases from the parse trees, so short sub-phrases of validation sentences can appear in train. Test = the 872-sentence validation split; Hub test labels are hidden.
+ 
+
+# Data card: ag_news
+
+- Source: [fancyzhx/ag_news](https://huggingface.co/datasets/fancyzhx/ag_news) at revision `eb185aade064`
+- Language: en · classes: world, sports, business, sci_tech · role: eval
+- Vocabulary: 2000 uni/bigrams (min df 2) fitted on 120000 unlabelled train texts
+
+## Size, balance, length, coverage
+
+| split   |       n |   % world |   % sports |   % business |   % sci_tech |   tokens mean |   tokens median |   tokens p95 |   % n-grams in vocab |   % texts with no vocab hit |
+|:--------|--------:|----------:|-----------:|-------------:|-------------:|--------------:|----------------:|-------------:|---------------------:|----------------------------:|
+| train   | 1.2e+05 |        25 |         25 |           25 |           25 |          39.5 |              39 |           57 |                 44.7 |                           0 |
+| test    | 7.6e+03 |        25 |         25 |           25 |           25 |          39.3 |              39 |           56 |                 44.7 |                           0 |
+
+## Duplicates and leakage
+
+| check                                                                              |   count |   % of split |
+|:-----------------------------------------------------------------------------------|--------:|-------------:|
+| exact duplicates within train (rows beyond the first; case and whitespace ignored) |     151 |         0.13 |
+| test rows with an exact duplicate in train                                         |      10 |         0.13 |
+| test rows identical to a train row once numbers, links and masks are collapsed     |      15 |         0.2  |
+| test rows with a near duplicate in train (Jaccard ≥ 0.85, char 5-grams)            |     274 |         3.61 |
+ 
+
+# Data card: en_sms
+
+- Source: [ucirvine/sms_spam](https://huggingface.co/datasets/ucirvine/sms_spam) at revision `cae486f927c2`
+- Language: en · classes: ham, spam · role: tune
+- Vocabulary: 2000 uni/bigrams (min df 2) fitted on 4459 unlabelled train texts
+
+## Size, balance, length, coverage
+
+| split                 |        n |   % ham |   % spam |   tokens mean |   tokens median |   tokens p95 |   % n-grams in vocab |   % texts with no vocab hit |
+|:----------------------|---------:|--------:|---------:|--------------:|----------------:|-------------:|---------------------:|----------------------------:|
+| train                 | 4.46e+03 |    86.6 |     13.4 |          16.4 |              13 |         34.1 |                 56.7 |                        0.2  |
+| test (dev for en_sms) | 1.12e+03 |    86.5 |     13.4 |          16.5 |              13 |         35   |                 54.1 |                        0.54 |
+
+## Duplicates and leakage
+
+| check                                                                              |   count |   % of split |
+|:-----------------------------------------------------------------------------------|--------:|-------------:|
+| exact duplicates within train (rows beyond the first; case and whitespace ignored) |     329 |         7.38 |
+| test rows with an exact duplicate in train                                         |       0 |         0    |
+| test rows identical to a train row once numbers, links and masks are collapsed     |       0 |         0    |
+| test rows with a near duplicate in train (Jaccard ≥ 0.85, char 5-grams)            |       0 |         0    |
+ 
+
+# Vietnamese SMS: deep audit
+
+Source: trannguyenthaituan/vietnamese_sms_dataset @ a90e2bd7e8df (CC BY 4.0, repo created 2026-08-03).
+
+## 1. Train/test leakage in the official split
+
+| check                                                       |   count |   % of test (597) |
+|:------------------------------------------------------------|--------:|------------------:|
+| test rows verbatim in train                                 |      47 |               7.9 |
+| distinct verbatim messages                                  |      27 |               4.5 |
+| test rows equal ignoring case and whitespace                |      48 |               8   |
+| test rows equal once numbers, links and masks are collapsed |      54 |               9   |
+| test rows with a near duplicate in train (Jaccard ≥ 0.85)   |     101 |              16.9 |
+
+The card's 94–96% baselines are 5-fold CV after Jaccard ≥ 0.85 dedup, not scores on this released split.
+
+## 2. Near-duplicate (template) groups
+
+- 2092 groups for 2991 messages; 308 groups have more than one member, covering 1207 messages.
+- Largest groups: 75, 67, 37, 29, 24 messages.
+- Share of messages in multi-member groups: ham 41.1%, spam/scam 38.2%.
+
+## 3. Label by collection batch (`date`, parsed day-first)
+
+`date` is undocumented and takes only 21 values, so it marks collection batches, not send dates. Most batches are close to a single class.
+
+| date             |   ham |   spam_or_scam |
+|:-----------------|------:|---------------:|
+| (blank/unparsed) |    14 |              1 |
+| 2026-05-28       |     5 |             44 |
+| 2026-06-04       |     0 |             14 |
+| 2026-06-11       |     0 |              1 |
+| 2026-06-18       |    72 |             19 |
+| 2026-06-23       |   104 |              1 |
+| 2026-06-26       |    57 |              0 |
+| 2026-06-29       |    82 |              1 |
+| 2026-07-05       |   476 |             61 |
+| 2026-07-06       |    59 |              2 |
+| 2026-07-10       |   100 |             11 |
+| 2026-07-12       |   132 |              9 |
+| 2026-07-18       |   179 |             25 |
+| 2026-07-21       |     0 |             33 |
+| 2026-07-22       |     0 |            253 |
+| 2026-07-24       |     1 |            275 |
+| 2026-07-25       |    13 |             48 |
+| 2026-07-27       |    16 |              0 |
+| 2026-07-28       |   219 |              0 |
+| 2026-07-29       |     4 |              0 |
+| 2026-07-30       |    33 |              0 |
+| 2026-08-03       |   627 |              0 |
+
+## 4. Surface cues by label
+
+Carrier and lawful-ad tags are almost always ham, so a model can score well by spotting tags rather than scam content. Error analysis should check predictions on untagged ham.
+
+|                          |   ham |   spam_or_scam |
+|:-------------------------|------:|---------------:|
+| [TB] tag                 |   432 |              1 |
+| [QC] tag                 |   184 |              1 |
+| contains a link          |  1138 |            464 |
+| no Vietnamese diacritics |  1329 |            239 |
+| message_id prefix COM    |  2189 |            760 |
+| message_id prefix TE     |     4 |             23 |
+| message_id prefix NEW    |     0 |             15 |
+
+## 5. Batch-confound probe (within one class)
+
+TF-IDF + logistic regression predicts the collection batch from text, inside a single class, with 5-fold CV grouped by template and a 200-permutation null. AUC well above the null means batches differ in source or style, so part of what a spam classifier learns on this data may be batch identity rather than scam content.
+
+|                                                |          n |   positives |   cv ROC-AUC |   null mean AUC |   null 95th pct |   p-value |
+|:-----------------------------------------------|-----------:|------------:|-------------:|----------------:|----------------:|----------:|
+| ham only: 2026-08-03 vs other ham batches      |   2.18e+03 |         627 |        0.928 |           0.499 |            0.53 |     0.005 |
+| spam only: 2026-07-22/24 vs other spam batches | 797        |         528 |        0.92  |           0.498 |            0.55 |     0.005 |
+
+## 6. Evaluation splits
+
+| scheme        |   train |   train % spam |   test |   test % spam |
+|:--------------|--------:|---------------:|-------:|--------------:|
+| official      |    2394 |           26.7 |    597 |          26.5 |
+| dedup_grouped |    2079 |           27.3 |    519 |          27.4 |
+| heldout_batch |    2006 |           35.3 |    741 |          11.6 |
+
+- `dedup_grouped`: dropped 393 exact duplicates, then 80/20 stratified by label and grouped by template.
+- `heldout_batch`: test = batches 2026-07-05, 2026-07-18; dropped 244 train messages sharing a template with the test batches.
+- Vocabulary for all three: fitted on the 1038 messages that are in train under every scheme.
+
