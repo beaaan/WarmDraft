@@ -1,249 +1,223 @@
-"""WarmDraft demo: paste a text to compare LLM-written, random, and shuffled starts side by side,
-inspect the named written units that fired, and see which written weights training kept or shifted.
+"""WarmDraft interactive web workbench (FastAPI + bespoke frontend).
 
-Pick a dataset, one of its accepted LLM writes, and how many human labels the models train on
-(0 = untrained starting points). All models train on CPU in <1 s on first use and are cached.
-Zero live API calls.
+Serves a fast, offline, zero-API-call inspection and auditing workbench over
+all 9 datasets, 4 LLM draft families (Opus, Astra, Gemini 4 Neon, Neon-Comp),
+guided auto-demo, smart test pickers, side-by-side comparison, live batch
+evaluation, unit brain scan, and saved multi-seed benchmark curves.
 
 Run: uv run python app/demo.py
 """
 
 from __future__ import annotations
 
-import json
-from functools import cache
+import os
+import sys
+from pathlib import Path
+from typing import Any
 
-import gradio as gr
-import numpy as np
-import pandas as pd
-import torch
+_APP_DIR = Path(__file__).resolve().parent
+if str(_APP_DIR) not in sys.path:
+    sys.path.insert(0, str(_APP_DIR))
 
-from warmdraft import data, runner, writer
-from warmdraft.features import featurise
-from warmdraft.model import random_init, train
+import uvicorn
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
-WRITES = data.ROOT / "writes"
-BUDGETS = [0, 16, 64, 256]
-WRONG6_VI_SMS = ("<url>", "tại <url>", "truy cap", "truy cập", "lh", "lh <num>")
-REPAIR_MODES = ["None (unmodified draft)", "Zero <url> in W1", "Zero top-6 carrier terms in W1"]
+import backend as bk
 
+STATIC_DIR = _APP_DIR / "static"
 
-def write_stems(name: str) -> list[str]:
-    files = sorted(WRITES.glob(f"{name}/*_[0-9]*.json"))
-    return [f.stem for f in files if json.loads(f.read_text(encoding="utf-8")).get("status") == "ok"]
-
-
-def default_stem(name: str) -> str:
-    stems = write_stems(name)
-    if name == "vi_sms" and "opus_1" in stems:
-        return "opus_1"
-    return stems[0]
+app = FastAPI(title="WarmDraft Workbench")
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
-@cache
-def prep(name: str):
-    return runner.prepare(name)
+class InspectReq(BaseModel):
+    text: str
+    dataset: str = "vi_sms"
+    scheme: str = "official"
+    stem: str | None = None
+    budget: str = "0"
+    repair: str = bk.REPAIR_MODES[0]
+    custom_mute: str = ""
+    perturb: str = bk.PERTURB_MODES[0]
+    clone_mode: str = bk.CLONE_MODES[0]
+    extra_arm: str = "ens3"
+    true_label_idx: int | None = None
 
 
-@cache
-def parsed_write(name: str, stem: str) -> writer.Written:
-    p = prep(name)
-    rec = json.loads((WRITES / name / f"{stem}.json").read_text(encoding="utf-8"))
-    return writer.parse(rec["reply"], p.vocab, data.SPECS[name].label_names)
+class PickReq(BaseModel):
+    dataset: str = "vi_sms"
+    scheme: str = "official"
+    stem: str = "opus_1"
+    budget: str = "0"
+    repair: str = bk.REPAIR_MODES[0]
+    custom_mute: str = ""
+    class_filter: str = "Any class"
+    mode: str = "any"  # any | win | error | borderline | step
+    exclude_idx: int | None = None
+    step_delta: int = 0
 
 
-def _repair_terms(name: str, repair: str) -> tuple[str, ...]:
-    if name != "vi_sms":
-        return ()
-    if repair == "Zero <url> in W1":
-        return ("<url>",)
-    if repair == "Zero top-6 carrier terms in W1":
-        return WRONG6_VI_SMS
-    return ()
+class CompareReq(BaseModel):
+    text: str
+    dataset: str = "vi_sms"
+    scheme: str = "official"
+    stem_a: str = "opus_1"
+    arm_a: str = "written"
+    budget_a: str = "0"
+    repair_a: str = bk.REPAIR_MODES[0]
+    clone_a: str = bk.CLONE_MODES[0]
+    stem_b: str = "neon_comp_1"
+    arm_b: str = "written"
+    budget_b: str = "0"
+    repair_b: str = bk.REPAIR_MODES[0]
+    clone_b: str = bk.CLONE_MODES[0]
+    perturb: str = bk.PERTURB_MODES[0]
+    true_label_idx: int | None = None
 
 
-@cache
-def load_arm(name: str, stem: str, arm: str, budget: int, repair: str = "None (unmodified draft)"):
-    """Build and optionally train one arm (written, random, shuffled) on seed 0."""
-    p = prep(name)
-    if arm == "random":
-        m = random_init(len(p.vocab), p.n_classes, 0)
-    else:
-        w = parsed_write(name, stem)
-        if arm == "shuffled":
-            w = writer.shuffled(w, p.vocab, 0)
-        m = writer.build_model(w, 0)
-        if arm == "written":
-            terms_to_zero = _repair_terms(name, repair)
-            if terms_to_zero:
-                with torch.no_grad():
-                    for t in terms_to_zero:
-                        if t in p.vocab.index:
-                            m.hidden.weight[:, p.vocab.index[t]] = 0.0
-    if budget:
-        idx = runner.labelled(p, budget, 0)
-        train(m, p.X_train[idx], p.y_train[idx], runner.frozen()["mlp"], 0)
-    m.eval()
-    return m
+class DisagreementReq(BaseModel):
+    dataset: str = "vi_sms"
+    scheme: str = "official"
+    stem_a: str = "opus_1"
+    arm_a: str = "written"
+    budget_a: str = "0"
+    repair_a: str = bk.REPAIR_MODES[0]
+    stem_b: str = "neon_comp_1"
+    arm_b: str = "written"
+    budget_b: str = "0"
+    repair_b: str = bk.REPAIR_MODES[0]
+    exclude_idx: int | None = None
 
 
-@cache
-def examples(name: str, k: int = 4) -> list[str]:
-    test = data.load(name, "official").test
-    y = prep(name).y_test
-    rng = np.random.default_rng(0)
-    picks = [rng.choice(np.flatnonzero(y == c)) for c in rng.permutation(np.unique(y))[:k]]
-    out = [test["text"].iloc[i][:320] for i in picks]
-    # On VI SMS, prepend two genuine carrier/service ham messages whose zero-label predictions flip
-    # from spam -> ham when toggling "Zero <url> in W1" (#1) or "Zero top-6 carrier terms in W1" (#2).
-    if name == "vi_sms":
-        ham_texts = test.loc[test["label"] == 0, "text"].tolist()
-        url_flip = next(
-            (t for t in ham_texts if len(t) <= 340 and "https://" in t.lower()
-             and _probs(load_arm("vi_sms", "opus_1", "written", 0, REPAIR_MODES[0]),
-                        torch.from_numpy(featurise([t], prep("vi_sms").vocab).toarray()))[1] > 0.5
-             and _probs(load_arm("vi_sms", "opus_1", "written", 0, REPAIR_MODES[1]),
-                        torch.from_numpy(featurise([t], prep("vi_sms").vocab).toarray()))[0] > 0.65),
-            None,
-        )
-        top6_flip = next(
-            (t for t in ham_texts if len(t) <= 340 and t.startswith("[TB]")
-             and _probs(load_arm("vi_sms", "opus_1", "written", 0, REPAIR_MODES[0]),
-                        torch.from_numpy(featurise([t], prep("vi_sms").vocab).toarray()))[1] > 0.8
-             and _probs(load_arm("vi_sms", "opus_1", "written", 0, REPAIR_MODES[2]),
-                        torch.from_numpy(featurise([t], prep("vi_sms").vocab).toarray()))[0] > 0.8),
-            None,
-        )
-        presets = [t for t in (url_flip, top6_flip) if t]
-        if presets:
-            out = presets + [t for t in out if t not in presets][: max(0, k - len(presets))]
-    return out
+class SweepReq(BaseModel):
+    text: str
+    dataset: str = "vi_sms"
+    scheme: str = "official"
+    stem: str = "opus_1"
+    repair: str = bk.REPAIR_MODES[0]
+    perturb: str = bk.PERTURB_MODES[0]
+    clone_mode: str = bk.CLONE_MODES[0]
+    true_label_idx: int | None = None
 
 
-def _probs(m, x: torch.Tensor) -> np.ndarray:
-    with torch.no_grad():
-        return torch.softmax(m(x)[0], dim=0).numpy()
+class BatchReq(BaseModel):
+    dataset: str = "vi_sms"
+    scheme: str = "official"
+    stem: str = "opus_1"
+    budget: str = "0"
+    repair: str = bk.REPAIR_MODES[0]
+    sample_cap: str = "300"
+    row_filter: str = "Written Wins only"
 
 
-def predict(text: str, name: str, stem: str, budget: int, repair: str = "None (unmodified draft)"):
-    if not text.strip():
-        return {}, {}, {}, pd.DataFrame(), pd.DataFrame(), "Paste a text."
-    b = int(budget)
-    p = prep(name)
-    w0 = parsed_write(name, stem)
-    m_w = load_arm(name, stem, "written", b, repair)
-    m_r = load_arm(name, stem, "random", b)
-    m_s = load_arm(name, stem, "shuffled", b)
-    x = torch.from_numpy(featurise([text], p.vocab).toarray())
+@app.get("/")
+def index() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
 
-    labels = data.SPECS[name].label_names
-    pw, pr, ps = _probs(m_w, x), _probs(m_r, x), _probs(m_s, x)
-    pred = int(pw.argmax())
-    present = np.flatnonzero(x[0].numpy())
 
-    with torch.no_grad():
-        h = torch.relu(m_w.hidden(x))[0]
-    W1, W2 = m_w.hidden.weight.detach().numpy(), m_w.out.weight.detach().numpy()
-    W1_init = w0.W1
+@app.get("/api/metadata")
+def get_metadata() -> dict[str, Any]:
+    return bk.api_metadata()
 
-    unit_rows = []
-    for j in np.flatnonzero(h.numpy() > 0):
-        terms = sorted(present, key=lambda t: -abs(W1[j, t]))[:5]
-        unit_rows.append({
-            "unit": w0.unit_names[j] if j < len(w0.unit_names) else f"unit {j}",
-            "activation": round(float(h[j]), 2),
-            f"push toward '{labels[pred]}'": round(float(W2[pred, j] * h[j]), 2),
-            "active terms (current weight; Δ vs 0-label draft)": ", ".join(
-                f"{p.vocab.terms[t]} ({W1[j, t]:+.2f}; Δ{W1[j, t] - W1_init[j, t]:+.2f})"
-                for t in terms if abs(W1[j, t]) > 0.05 or abs(W1_init[j, t]) > 0.05
-            ),
-        })
-    units_df = (pd.DataFrame(unit_rows).sort_values(f"push toward '{labels[pred]}'", ascending=False, key=abs)
-                if unit_rows else pd.DataFrame())
 
-    # Show active written terms whose weight shifted most during supervised training or surgical edit
-    shift_rows = []
-    for t in present:
-        j_best = int(np.argmax(np.abs(W1[:, t] - W1_init[:, t]) + 0.01 * np.abs(W1_init[:, t])))
-        if abs(W1_init[j_best, t]) > 0.05 or abs(W1[j_best, t] - W1_init[j_best, t]) > 0.02:
-            shift_rows.append({
-                "term": p.vocab.terms[t],
-                "unit": w0.unit_names[j_best] if j_best < len(w0.unit_names) else f"unit {j_best}",
-                "draft weight (0 labels)": round(float(W1_init[j_best, t]), 3),
-                f"current weight ({b} labels)": round(float(W1[j_best, t]), 3),
-                "Δ": round(float(W1[j_best, t] - W1_init[j_best, t]), 3),
-            })
-    shift_df = (pd.DataFrame(shift_rows).sort_values("Δ", ascending=False, key=abs).head(10)
-                if shift_rows else pd.DataFrame())
+@app.get("/api/curated")
+def get_curated(dataset: str = "vi_sms", scheme: str = "official") -> dict[str, Any]:
+    return {"items": bk.api_curated_list(dataset, scheme)}
 
-    repair_tag = f" · Diagnostic weight edit: `{repair}`" if _repair_terms(name, repair) else ""
-    note = (f"**{len(present)}** terms matched the {len(p.vocab)}-term vocabulary. "
-            f"Write `{stem}`, trained on **{b}** human labels (seed 0){repair_tag}. "
-            f"Predicted: Written=`{labels[pred]}` · Random=`{labels[int(pr.argmax())]}` · Shuffled=`{labels[int(ps.argmax())]}`."
-            if present.size else
-            "None of the text's terms are in the vocabulary: predictions come from biases alone.")
-    to_dict = lambda probs: {lab: float(v) for lab, v in zip(labels, probs)}
-    return to_dict(pw), to_dict(pr), to_dict(ps), units_df, shift_df, note
+
+@app.post("/api/inspect")
+def post_inspect(req: InspectReq) -> dict[str, Any]:
+    return bk.api_inspect(
+        req.text, req.dataset, req.scheme, req.stem, req.budget,
+        req.repair, req.custom_mute, req.perturb, req.clone_mode,
+        req.extra_arm, req.true_label_idx,
+    )
+
+
+@app.post("/api/pick")
+def post_pick(req: PickReq) -> dict[str, Any]:
+    labels = bk.data.SPECS[req.dataset].label_names
+    if req.mode == "step":
+        sp = bk.load_split(req.dataset, req.scheme)
+        n = len(sp.test)
+        idx = (int(req.exclude_idx or 0) + int(req.step_delta)) % n
+        txt = sp.test["text"].iloc[idx]
+        gt = int(sp.test["label"].iloc[idx])
+        return {"idx": idx, "text": txt, "true_label_idx": gt, "true_label": labels[gt], "note": ""}
+
+    idx, txt, gt, note = bk.pick_random_test_index(
+        req.dataset, req.scheme, req.stem, req.budget, req.repair, req.custom_mute,
+        class_filter=req.class_filter, mode=req.mode, exclude_idx=req.exclude_idx,
+    )
+    return {"idx": idx, "text": txt, "true_label_idx": gt, "true_label": labels[gt], "note": note}
+
+
+@app.get("/api/guided/{step_idx}")
+def get_guided(step_idx: int) -> dict[str, Any]:
+    return bk.api_guided_step(step_idx)
+
+
+@app.post("/api/compare")
+def post_compare(req: CompareReq) -> dict[str, Any]:
+    return bk.api_compare(
+        req.text, req.dataset, req.scheme,
+        req.stem_a, req.arm_a, req.budget_a, req.repair_a, req.clone_a,
+        req.stem_b, req.arm_b, req.budget_b, req.repair_b, req.clone_b,
+        req.perturb, req.true_label_idx,
+    )
+
+
+@app.post("/api/disagreement")
+def post_disagreement(req: DisagreementReq) -> dict[str, Any]:
+    labels = bk.data.SPECS[req.dataset].label_names
+    idx, txt, gt, msg = bk.pick_disagreement_index(
+        req.dataset, req.scheme,
+        req.stem_a, req.arm_a, req.budget_a, req.repair_a,
+        req.stem_b, req.arm_b, req.budget_b, req.repair_b,
+        req.exclude_idx,
+    )
+    return {"idx": idx, "text": txt, "true_label_idx": gt, "true_label": labels[gt], "note": msg}
+
+
+@app.post("/api/sweep")
+def post_sweep(req: SweepReq) -> dict[str, Any]:
+    return bk.api_sweep(
+        req.text, req.dataset, req.scheme, req.stem, req.repair,
+        req.perturb, req.clone_mode, req.true_label_idx,
+    )
+
+
+@app.post("/api/batch")
+def post_batch(req: BatchReq) -> dict[str, Any]:
+    return bk.api_batch(
+        req.dataset, req.scheme, req.stem, req.budget,
+        req.repair, req.sample_cap, req.row_filter,
+    )
+
+
+@app.get("/api/units")
+def get_units(dataset: str = "vi_sms", stem: str = "opus_1", budget: str = "0", unit_id: int = 0) -> dict[str, Any]:
+    return bk.api_units(dataset, stem, budget, unit_id)
+
+
+@app.get("/api/search_term")
+def get_search_term(dataset: str = "vi_sms", stem: str = "opus_1", budget: str = "0", query: str = "") -> dict[str, Any]:
+    return {"matches": bk.api_search_term(dataset, stem, budget, query)}
+
+
+@app.get("/api/benchmarks")
+def get_benchmarks(dataset: str = "vi_sms", metric: str = "macro_f1", scheme: str = "official") -> dict[str, Any]:
+    return bk.api_benchmarks(dataset, metric, scheme)
 
 
 def main() -> None:
-    names = list(data.EVAL_DATASETS)
-    default_ds = "vi_sms"
-    init_stems = write_stems(default_ds)
-    init_stem = default_stem(default_ds)
-    init_exs = examples(default_ds)
-    with gr.Blocks(title="WarmDraft") as demo:
-        gr.Markdown(
-            "# WarmDraft\nAn LLM writes the first-layer weights of a small bag-of-words MLP from a task "
-            "description and unlabelled vocabulary (zero raw customer texts sent to external APIs). Compare **Written**, "
-            "**Random**, and **Shuffled-words** starts side by side, change the label budget to inspect weight shifts, "
-            "or toggle **direct $W_1$ causal weight diagnostics** on VI SMS carrier links."
-        )
-        with gr.Row():
-            ds = gr.Dropdown(names, value=default_ds, label="Dataset")
-            stem = gr.Dropdown(init_stems, value=init_stem, label="LLM write")
-            budget = gr.Radio(BUDGETS, value=0, label="Human labels used for training")
-        repair = gr.Radio(
-            REPAIR_MODES,
-            value=REPAIR_MODES[0],
-            visible=(default_ds == "vi_sms"),
-            label="Direct W1 diagnostic edit (VI SMS only: lifts official PR-AUC, lowers Macro-F1 — audit before pruning)",
-        )
-        text = gr.Textbox(lines=4, label="Text (try removing a cue like a URL/keyword or toggling W1 diagnostic edit above)",
-                          value=init_exs[0])
-        ex = gr.Dropdown(init_exs, label="Or pick a test example (VI SMS #1–#2 are genuine carrier/service ham presets for opus_1)",
-                         value=None)
-        go = gr.Button("Classify", variant="primary")
-        note = gr.Markdown()
-        with gr.Row():
-            lbl_w = gr.Label(num_top_classes=5, label="LLM-written start")
-            lbl_r = gr.Label(num_top_classes=5, label="Random start")
-            lbl_s = gr.Label(num_top_classes=5, label="Shuffled-words control")
-        units = gr.Dataframe(label="Written hidden units that fired")
-        shifts = gr.Dataframe(label="Active terms: draft weights vs current weights (Δ)")
-
-        outputs = [lbl_w, lbl_r, lbl_s, units, shifts, note]
-        inputs = [text, ds, stem, budget, repair]
-
-        def on_dataset(name):
-            stems = write_stems(name)
-            exs = examples(name)
-            return (
-                gr.Dropdown(choices=stems, value=default_stem(name)),
-                gr.Dropdown(choices=exs, value=None),
-                exs[0],
-                gr.Radio(value=REPAIR_MODES[0], visible=(name == "vi_sms")),
-            )
-
-        ds.change(on_dataset, ds, [stem, ex, text, repair]).then(predict, inputs, outputs)
-        ex.change(lambda e: e or gr.skip(), ex, text).then(predict, inputs, outputs)
-        stem.change(predict, inputs, outputs)
-        go.click(predict, inputs, outputs)
-        text.submit(predict, inputs, outputs)
-        repair.change(predict, inputs, outputs)
-        budget.change(predict, inputs, outputs)
-        demo.load(predict, inputs, outputs)
-    demo.launch()
+    host = os.environ.get("WARMDRAFT_HOST", "127.0.0.1")
+    port = int(os.environ.get("WARMDRAFT_PORT", "7860"))
+    print(f"WarmDraft Workbench -> http://{host}:{port}/")
+    uvicorn.run(app, host=host, port=port, log_level="warning")
 
 
 if __name__ == "__main__":

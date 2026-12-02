@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WarmDraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">WarmDraft</span>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="demo">Demo</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="compare">Compare</button>
+      </nav>
+
+      <div class="auto-bar">
+        <button id="btn-auto" class="btn-primary btn-sm" type="button">Auto-demo</button>
+        <button id="btn-step" class="btn-ghost btn-sm" type="button">Next</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ===============================================================
+         VIEW 1: DEMO
+         =============================================================== -->
+    <section id="view-demo" data-view="demo">
+      <div class="controls-bar" id="d-controls-bar">
+        <div class="ctrl">
+          <label for="d-dataset">Dataset</label>
+          <select id="d-dataset"></select>
+        </div>
+        <div class="ctrl">
+          <label for="d-stem">LLM draft</label>
+          <select id="d-stem"></select>
+        </div>
+        <div class="ctrl ctrl-budget">
+          <label>Labels</label>
+          <div id="d-budget" class="seg" role="radiogroup"></div>
+        </div>
+        <div class="ctrl">
+          <label for="d-mode">Mode</label>
+          <select id="d-mode"></select>
+        </div>
+      </div>
+
+      <div class="input-box" id="d-input-box">
+        <div class="picker-row">
+          <select id="d-list" aria-label="Pick test example"></select>
+          <div class="picker-btns">
+            <button id="btn-rand" class="btn-ghost btn-sm" type="button">Random</button>
+            <button id="btn-win" class="btn-ghost btn-sm" type="button">Random win</button>
+            <button id="btn-err" class="btn-ghost btn-sm" type="button">Random miss</button>
+          </div>
+        </div>
+        <textarea id="d-text" rows="3" spellcheck="false" placeholder="Type, paste, or pick a text..."></textarea>
+        <div class="perturbed-line" id="d-perturbed" hidden></div>
+        <div class="input-foot">
+          <span id="d-meta" class="meta">Loading...</span>
+          <div class="foot-actions">
+            <button id="btn-unmute" class="btn-link" type="button" hidden>Restore muted terms</button>
+            <button id="btn-clear" class="btn-link" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-grid" id="d-preds"></div>
+
+      <div class="cues-box" id="d-cues-box">
+        <div class="box-head">
+          <span class="box-title">Active cues for <strong id="d-target" class="mono">...</strong></span>
+          <span class="box-hint">Click any cue to mute it in W1</span>
+        </div>
+        <div id="d-cues" class="cues-flow"></div>
+        <div id="d-cloned" class="cloned-line" hidden></div>
+      </div>
+
+      <details class="units-details" id="d-units-box" open>
+        <summary>
+          <span>Fired hidden units</span>
+          <span id="d-units-count" class="box-hint">0 active</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="tbl" id="d-units-table">
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th class="num">Act</th>
+                <th class="num">Push</th>
+                <th>Matched terms (weight; Δ)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===============================================================
+         VIEW 2: COMPARE
+         =============================================================== -->
+    <section id="view-compare" data-view="compare" hidden>
+      <div class="controls-bar">
+        <div class="ctrl">
+          <label for="c-dataset">Dataset</label>
+          <select id="c-dataset"></select>
+        </div>
+        <div class="ctrl">
+          <label for="c-a-stem">Model A</label>
+          <div class="pair">
+            <select id="c-a-stem"></select>
+            <select id="c-a-budget" class="sel-narrow"></select>
+          </div>
+        </div>
+        <div class="ctrl">
+          <label for="c-b-stem">Model B</label>
+          <div class="pair">
+            <select id="c-b-stem"></select>
+            <select id="c-b-budget" class="sel-narrow"></select>
+          </div>
+        </div>
+        <div class="ctrl ctrl-actions">
+          <button id="btn-c-disagree" class="btn-primary btn-sm" type="button">Find disagreement</button>
+          <button id="btn-c-rand" class="btn-ghost btn-sm" type="button">Random</button>
+        </div>
+      </div>
+
+      <div class="input-box">
+        <textarea id="c-text" rows="2" spellcheck="false" placeholder="Text to compare across Model A and Model B..."></textarea>
+        <div class="input-foot">
+          <span id="c-verdict" class="meta">Select two models to compare.</span>
+          <button id="btn-c-sync" class="btn-link" type="button">Use Demo text</button>
+        </div>
+      </div>
+
+      <div class="compare-chart-box">
+        <div class="box-head">
+          <span class="box-title">Probability comparison</span>
+          <span class="box-hint">Blue = Model A · Amber = Model B</span>
+        </div>
+        <div id="c-chart" class="svg-wrap"></div>
+      </div>
+
+      <div class="compare-tables">
+        <div class="mini-panel">
+          <div class="box-head"><span class="box-title">Model A fired units</span></div>
+          <table class="tbl" id="c-units-a">
+            <thead><tr><th>Unit</th><th class="num">Push</th><th>Terms</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="mini-panel">
+          <div class="box-head"><span class="box-title">Model B fired units</span></div>
+          <table class="tbl" id="c-units-b">
+            <thead><tr><th>Unit</th><th class="num">Push</th><th>Terms</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="tour-scrim" id="tour-scrim" hidden></div>
+
+  <aside class="tour-overlay" id="auto-ribbon" role="dialog" aria-label="Guided auto-demo narration" hidden>
+    <div class="n3d-stage">
+      <canvas id="n3d-canvas"></canvas>
+      <div id="n3d-labels" class="n3d-labels" aria-hidden="true"></div>
+      <div class="n3d-axis" aria-hidden="true">
+        <span>Vocab cues (x)</span>
+        <span>Written ReLU units (h)</span>
+        <span>Classes (y)</span>
+      </div>
+    </div>
+    <div class="tour-body">
+      <div class="tour-head">
+        <strong class="tour-title" id="auto-title"></strong>
+        <div class="tour-dots" id="tour-dots" role="tablist" aria-label="Tour steps"></div>
+      </div>
+      <p class="tour-caption" id="auto-caption"></p>
+      <div class="tour-foot">
+        <span class="tour-keys">Arrows to step · Space to pause · Esc to close</span>
+        <div class="tour-actions">
+          <button id="btn-auto-prev" class="btn-dark btn-sm" type="button">Prev</button>
+          <button id="btn-auto-pause" class="btn-dark btn-sm" type="button">Pause</button>
+          <button id="btn-auto-next" class="btn-primary btn-sm" type="button">Next</button>
+          <button id="btn-auto-close" class="btn-dark-link" type="button">Exit</button>
+        </div>
+      </div>
+    </div>
+    <div class="auto-track"><div class="auto-fill" id="auto-fill"></div></div>
+  </aside>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
